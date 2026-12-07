@@ -72,22 +72,22 @@ const FAQItem = ({ q, a }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={`border-b border-[#F5F6F8] last:border-b-0 ${open ? 'bg-[#FAFBFC]' : 'bg-white'}`}>
+    <div className={`border-b border-line-subtle last:border-b-0 ${open ? 'bg-canvas' : 'bg-white'}`}>
       <button
         onClick={() => setOpen((prev) => !prev)}
         className="w-full flex items-center justify-between px-5 py-4 text-left cursor-pointer bg-transparent border-none"
       >
-        <span className="text-[#333D4B] text-sm font-medium pr-3 leading-relaxed">Q. {q}</span>
+        <span className="text-ink-body text-sm font-medium pr-3 leading-relaxed">Q. {q}</span>
         <span
-          className={`text-[#C5CDD6] text-xl font-light flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-90' : ''}`}
+          className={`text-ink-faint text-xl font-light flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-90' : ''}`}
         >
           ›
         </span>
       </button>
       {open && (
         <div className="px-5 pb-4">
-          <div className="bg-[#F5F6F8] rounded-xl px-4 py-3">
-            <p className="text-[#6B7684] text-sm leading-relaxed m-0 whitespace-pre-line">A. {a}</p>
+          <div className="bg-fill-subtle rounded-xl px-4 py-3">
+            <p className="text-ink-sub text-sm leading-relaxed m-0 whitespace-pre-line">A. {a}</p>
           </div>
         </div>
       )}
@@ -97,14 +97,14 @@ const FAQItem = ({ q, a }) => {
 
 const FAQPage = () => {
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F6F8] pb-20">
+    <div className="flex flex-col min-h-screen bg-fill-subtle pb-20">
       <TabBar Title="FAQ" />
 
       <div className="flex flex-col gap-2 mt-2">
         {faqs.map(({ category, items }) => (
-          <div key={category} className="bg-white border-t border-b border-[#F0F2F5] overflow-hidden">
-            <div className="px-5 py-3 border-b border-[#F5F6F8]">
-              <span className="text-[#3182F6] text-xs font-bold tracking-wide">{category}</span>
+          <div key={category} className="bg-white border-t border-b border-line-subtle overflow-hidden">
+            <div className="px-5 py-3 border-b border-line-subtle">
+              <span className="text-primary text-xs font-bold tracking-wide">{category}</span>
             </div>
             {items.map((item) => (
               <FAQItem key={item.q} q={item.q} a={item.a} />

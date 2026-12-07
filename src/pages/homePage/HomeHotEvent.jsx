@@ -51,7 +51,7 @@ export default function HomeHotEvent() {
         />
       ))}
       {isError && (
-        <p className="text-[#F04452] text-sm px-5 py-4 font-medium">데이터를 불러오지 못했습니다</p>
+        <p className="text-danger text-sm px-5 py-4 font-medium">데이터를 불러오지 못했습니다</p>
       )}
     </div>
   );

@@ -36,47 +36,47 @@ function EventDetailSkeleton() {
       <TabBar Title="공지사항" />
 
       <div className="flex flex-col md:flex-row md:flex-1 md:overflow-hidden">
-        <div className="w-full h-[75vh] md:h-auto md:w-2/5 flex-shrink-0 bg-[#F2F4F6] animate-pulse" />
+        <div className="w-full h-[75vh] md:h-auto md:w-2/5 flex-shrink-0 bg-fill animate-pulse" />
 
-        <div className="w-full md:w-3/5 flex flex-col md:overflow-hidden border-t border-[#F0F2F5] md:border-t-0 md:border-l">
+        <div className="w-full md:w-3/5 flex flex-col md:overflow-hidden border-t border-line-subtle md:border-t-0 md:border-l">
           <div className="flex-1 px-5 pt-5 pb-32 md:pb-5 space-y-3">
-            <div className="h-5 w-16 bg-[#F2F4F6] rounded-lg animate-pulse" />
+            <div className="h-5 w-16 bg-fill rounded-lg animate-pulse" />
 
             <div className="space-y-2">
-              <div className="h-7 w-full bg-[#F2F4F6] rounded animate-pulse" />
-              <div className="h-7 w-3/4 bg-[#F2F4F6] rounded animate-pulse" />
+              <div className="h-7 w-full bg-fill rounded animate-pulse" />
+              <div className="h-7 w-3/4 bg-fill rounded animate-pulse" />
             </div>
 
             <div className="flex items-center justify-between pt-2 pb-2">
-              <div className="h-4 w-32 bg-[#F2F4F6] rounded animate-pulse" />
+              <div className="h-4 w-32 bg-fill rounded animate-pulse" />
               <div className="flex gap-3">
-                <div className="h-4 w-12 bg-[#F2F4F6] rounded animate-pulse" />
-                <div className="h-4 w-12 bg-[#F2F4F6] rounded animate-pulse" />
+                <div className="h-4 w-12 bg-fill rounded animate-pulse" />
+                <div className="h-4 w-12 bg-fill rounded animate-pulse" />
               </div>
             </div>
 
-            <div className="h-px bg-[#F2F4F6]" />
+            <div className="h-px bg-fill" />
 
             <div className="space-y-2 pt-2">
               {[100, 92, 96, 78, 88, 65, 93, 72, 85].map((w, i) => (
                 <div
                   key={i}
-                  className="h-4 bg-[#F2F4F6] rounded animate-pulse"
+                  className="h-4 bg-fill rounded animate-pulse"
                   style={{ width: `${w}%` }}
                 />
               ))}
             </div>
 
-            <div className="h-3 w-28 bg-[#F2F4F6] rounded animate-pulse pt-1" />
+            <div className="h-3 w-28 bg-fill rounded animate-pulse pt-1" />
           </div>
         </div>
       </div>
 
-      <div className="w-full z-[5] fixed md:static bottom-0 flex items-center bg-white/95 backdrop-blur-xl border-t border-[#F0F2F5] px-4 py-2 gap-2 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
-        <div className="w-12 h-12 bg-[#F2F4F6] rounded-xl animate-pulse flex-shrink-0" />
+      <div className="w-full z-[5] fixed md:static bottom-0 flex items-center bg-white/95 backdrop-blur-xl border-t border-line-subtle px-4 py-2 gap-2 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+        <div className="w-12 h-12 bg-fill rounded-xl animate-pulse flex-shrink-0" />
         <div className="flex gap-2 flex-1">
-          <div className="flex-1 h-12 bg-[#F2F4F6] rounded-xl animate-pulse" />
-          <div className="flex-1 h-12 bg-[#F2F4F6] rounded-xl animate-pulse" />
+          <div className="flex-1 h-12 bg-fill rounded-xl animate-pulse" />
+          <div className="flex-1 h-12 bg-fill rounded-xl animate-pulse" />
         </div>
       </div>
     </div>
@@ -166,21 +166,21 @@ export default function EventDetailPage() {
           <TabBar Title="공지사항" />
 
           <div className="flex flex-col md:flex-row md:flex-1 md:overflow-hidden">
-            <div className="w-full h-[75vh] md:h-full md:w-2/5 flex-shrink-0 bg-[#F8F9FA]">
+            <div className="w-full h-[75vh] md:h-full md:w-2/5 flex-shrink-0 bg-canvas">
               <EventBanner images={event.imgUrl} onImageClick={handleImageClick} />
             </div>
 
-            <div className="w-full md:w-3/5 flex flex-col md:overflow-hidden border-t border-[#F0F2F5] md:border-t-0 md:border-l">
+            <div className="w-full md:w-3/5 flex flex-col md:overflow-hidden border-t border-line-subtle md:border-t-0 md:border-l">
               <div className="flex-1 md:overflow-y-auto px-5 pt-5 pb-32 md:pb-5">
-                <span className="inline-flex px-2 py-0.5 rounded-lg bg-[#F2F4F6] text-xs text-[#6B7684] font-semibold mb-3">
+                <span className="inline-flex px-2 py-0.5 rounded-lg bg-fill text-xs text-ink-sub font-semibold mb-3">
                   {event.subject}
                 </span>
-                <h2 className="text-[#191F28] text-xl font-bold leading-[1.4] tracking-tight mb-3">
+                <h2 className="text-ink text-xl font-bold leading-[1.4] tracking-tight mb-3">
                   {event.title}
                 </h2>
 
                 <div className="flex items-center justify-between mb-5">
-                  <time className="text-[#B0B8C1] text-xs font-medium">
+                  <time className="text-ink-faint text-xs font-medium">
                     {formatDate(event.createdAt)}
                   </time>
                   <div className="flex items-center gap-3">
@@ -191,7 +191,7 @@ export default function EventDetailPage() {
                         className="w-3 h-3 object-contain opacity-50"
                         loading="lazy"
                       />
-                      <span className="text-xs text-[#6B7684]">{event.viewCount}</span>
+                      <span className="text-xs text-ink-sub">{event.viewCount}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <img
@@ -200,29 +200,29 @@ export default function EventDetailPage() {
                         className="w-3 h-3 object-contain opacity-50"
                         loading="lazy"
                       />
-                      <span className="text-xs text-[#6B7684]">{event.likesCount}</span>
+                      <span className="text-xs text-ink-sub">{event.likesCount}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="h-px bg-[#F2F4F6] mb-5" />
+                <div className="h-px bg-fill mb-5" />
 
-                <div className="text-[#333D4B] text-sm leading-relaxed mb-4">
+                <div className="text-ink-body text-sm leading-relaxed mb-4">
                   {content.map((line, index) => (
                     <div key={index}>{line}</div>
                   ))}
                 </div>
 
-                <p className="text-xs text-[#B0B8C1] mt-4">작성자: {event.writer}</p>
+                <p className="text-xs text-ink-faint mt-4">작성자: {event.writer}</p>
               </div>
             </div>
           </div>
 
-          <div className="w-full z-[5] fixed md:static bottom-0 flex items-center bg-white/95 backdrop-blur-xl border-t border-[#F0F2F5] px-4 py-2 gap-2 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+          <div className="w-full z-[5] fixed md:static bottom-0 flex items-center bg-white/95 backdrop-blur-xl border-t border-line-subtle px-4 py-2 gap-2 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
             <button
               onClick={handleStarClick}
               className={`w-12 h-12 flex items-center justify-center rounded-xl transition-colors flex-shrink-0 ${
-                event.star ? 'bg-[#FFF0F1] hover:bg-[#FFE0E3]' : 'hover:bg-[#F2F4F6] active:bg-[#E5E8EB]'
+                event.star ? 'bg-danger-soft hover:bg-danger-soft-hover' : 'hover:bg-fill active:bg-fill-strong'
               }`}
             >
               <img
@@ -239,13 +239,13 @@ export default function EventDetailPage() {
             <div className="flex gap-2 flex-1">
               <button
                 onClick={handleRedirect}
-                className="flex-1 h-12 text-sm text-[#3182F6] font-bold bg-[#EBF4FE] hover:bg-[#D6ECFE] active:bg-[#C5E4FD] border-none rounded-xl cursor-pointer flex justify-center items-center transition-colors"
+                className="flex-1 h-12 text-sm text-primary font-bold bg-primary-soft hover:bg-primary-soft-hover active:bg-primary-soft-hover border-none rounded-xl cursor-pointer flex justify-center items-center transition-colors"
               >
                 사이트 바로가기
               </button>
               <button
                 onClick={handleCalendarClick}
-                className="flex-1 h-12 text-sm text-[#003876] font-bold bg-[#EEF3FA] hover:bg-[#D5E2F2] active:bg-[#C0D5EC] border-none rounded-xl cursor-pointer flex justify-center items-center transition-colors"
+                className="flex-1 h-12 text-sm text-ajou font-bold bg-ajou-50 hover:bg-ajou-100 active:bg-ajou-200 border-none rounded-xl cursor-pointer flex justify-center items-center transition-colors"
               >
                 캘린더에 추가
               </button>

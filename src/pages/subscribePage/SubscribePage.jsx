@@ -52,19 +52,19 @@ export default function SubscribePage() {
   };
 
   return (
-    <div className="flex items-center flex-col bg-[#F9FAFB] min-h-screen">
+    <div className="flex items-center flex-col bg-canvas min-h-screen">
       {accessToken ? (
         <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
           <LocationBar location="구독" />
 
           {showGuide && (
-            <div className="w-full px-5 py-3 bg-[#EBF4FE] text-sm text-[#3182F6] text-center font-medium leading-relaxed break-keep">
+            <div className="w-full px-5 py-3 bg-primary-soft text-sm text-primary text-center font-medium leading-relaxed break-keep">
               {getGuideMessage(activeTab)}
             </div>
           )}
 
-          <div className="flex w-full bg-white px-4 py-2.5 border-b border-[#F0F2F5]">
-            <div className="flex w-full bg-[#F2F4F6] rounded-xl p-1 gap-1">
+          <div className="flex w-full bg-white px-4 py-2.5 border-b border-line-subtle">
+            <div className="flex w-full bg-fill rounded-xl p-1 gap-1">
               {[
                 { key: 'subscribe', label: '구독 알림' },
                 { key: 'keyword', label: '키워드 알림' },
@@ -73,17 +73,17 @@ export default function SubscribePage() {
                   key={key}
                   className={`relative flex-1 py-2 text-center text-sm font-semibold border-none cursor-pointer transition-all rounded-lg ${
                     activeTab === key
-                      ? 'bg-white text-[#191F28] shadow-sm'
-                      : 'bg-transparent text-[#B0B8C1] hover:text-[#6B7684]'
+                      ? 'bg-white text-ink shadow-sm'
+                      : 'bg-transparent text-ink-faint hover:text-ink-sub'
                   }`}
                   onClick={() => setActiveTab(key)}
                 >
                   {label}
                   {key === 'subscribe' && subscribeItems.some((item) => !item.isRead) && (
-                    <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-[#F04452] rounded-full" />
+                    <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-danger rounded-full" />
                   )}
                   {key === 'keyword' && subscribedKeywords.some((item) => !item.isRead) && (
-                    <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-[#F04452] rounded-full" />
+                    <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-danger rounded-full" />
                   )}
                 </button>
               ))}
@@ -103,10 +103,10 @@ export default function SubscribePage() {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center min-h-screen gap-4">
-          <p className="text-[#6B7684] text-sm m-0">로그인이 필요한 서비스입니다</p>
+          <p className="text-ink-sub text-sm m-0">로그인이 필요한 서비스입니다</p>
           <Link
             to="/login"
-            className="flex items-center justify-center bg-[#3182F6] hover:bg-[#1B6EE8] rounded-xl px-6 py-3 text-white text-sm font-semibold no-underline transition-colors"
+            className="flex items-center justify-center bg-primary hover:bg-primary-hover rounded-xl px-6 py-3 text-white text-sm font-semibold no-underline transition-colors"
           >
             로그인
           </Link>

@@ -30,23 +30,23 @@ const NotificationPage = () => {
         RightComponent={
           <button
             onClick={handleReadAllNotifications}
-            className="border border-[#D5E2F2] text-[#003876] bg-[#EEF3FA] hover:bg-[#D5E2F2] active:bg-[#C0D5EC] px-3.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer transition-colors"
+            className="border border-ajou-100 text-ajou bg-ajou-50 hover:bg-ajou-100 active:bg-ajou-200 px-3.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer transition-colors"
           >
             모두 읽음
           </button>
         }
       />
 
-      <div className="flex w-full bg-white px-4 py-2.5 border-b border-[#F0F2F5]">
-        <div className="flex w-full bg-[#F2F4F6] rounded-xl p-1 gap-1">
+      <div className="flex w-full bg-white px-4 py-2.5 border-b border-line-subtle">
+        <div className="flex w-full bg-fill rounded-xl p-1 gap-1">
           {['topic', 'keyword'].map((tab) => (
             <button
               key={tab}
               onClick={() => handleTabChange(tab)}
               className={`flex-1 py-2 text-center text-sm border-none cursor-pointer transition-all rounded-lg font-semibold ${
                 currentTab === tab
-                  ? 'bg-white text-[#191F28] shadow-sm'
-                  : 'bg-transparent text-[#B0B8C1] hover:text-[#6B7684]'
+                  ? 'bg-white text-ink shadow-sm'
+                  : 'bg-transparent text-ink-faint hover:text-ink-sub'
               }`}
             >
               {tab === 'topic' ? '구독 알림' : '키워드 알림'}

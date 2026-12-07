@@ -71,20 +71,20 @@ const MyPage = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F6F8] pb-20">
+    <div className="flex flex-col min-h-screen bg-fill-subtle pb-20">
       <div className="flex bg-white">
         <LocationBar  location="프로필"  />
         <div className="flex items-center justify-end bg-white px-5">
           <button
             onClick={handleLogoutBtnClick}
-            className="flex items-center justify-center bg-[#F2F4F6] hover:bg-[#E5E8EB] active:bg-[#DDE0E5] rounded-xl px-3.5 py-2 mt-2 text-[#6B7684] text-xs font-semibold transition-colors border-0 cursor-pointer whitespace-nowrap"
+            className="flex items-center justify-center bg-fill hover:bg-fill-strong active:bg-fill-strong rounded-xl px-3.5 py-2 mt-2 text-ink-sub text-xs font-semibold transition-colors border-0 cursor-pointer whitespace-nowrap"
             >
             로그아웃
           </button>
         </div>
       </div>
 
-      <div className="bg-white px-5 pt-6 pb-5 border-b border-[#F0F2F5]">
+      <div className="bg-white px-5 pt-6 pb-5 border-b border-line-subtle">
         <div className="flex items-center gap-4">
           <Avatar className="w-[60px] h-[60px] shadow-md flex-shrink-0">
             <AvatarImage src={user.profileImage} alt={user.name} />
@@ -93,25 +93,25 @@ const MyPage = () => {
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="text-[#191F28] font-bold text-[17px] m-0 mb-0.5 tracking-tight">{user.name || '-'}</p>
-            <p className="text-[#6B7684] text-sm m-0 mb-0.5 truncate">{user.major || '-'}</p>
-            <p className="text-[#B0B8C1] text-xs m-0 truncate">{user.email || '-'}</p>
+            <p className="text-ink font-bold text-[17px] m-0 mb-0.5 tracking-tight">{user.name || '-'}</p>
+            <p className="text-ink-sub text-sm m-0 mb-0.5 truncate">{user.major || '-'}</p>
+            <p className="text-ink-faint text-xs m-0 truncate">{user.email || '-'}</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-2 bg-white overflow-hidden border-t border-b border-[#F0F2F5]">
+      <div className="mt-2 bg-white overflow-hidden border-t border-b border-line-subtle">
         <ul className="list-none m-0 p-0">
           {menuItems.map(({ label, onClick }, idx) => (
             <li
               key={label}
               onClick={onClick}
-              className={`px-5 py-4 flex justify-between items-center cursor-pointer hover:bg-[#FAFBFC] active:bg-[#F5F6F8] transition-colors ${
-                idx < menuItems.length - 1 ? 'border-b border-[#F5F6F8]' : ''
+              className={`px-5 py-4 flex justify-between items-center cursor-pointer hover:bg-canvas active:bg-fill-subtle transition-colors ${
+                idx < menuItems.length - 1 ? 'border-b border-line-subtle' : ''
               }`}
             >
-              <span className="text-[#333D4B] text-sm font-medium">{label}</span>
-              <span className="text-[#C5CDD6] text-lg font-light">›</span>
+              <span className="text-ink-body text-sm font-medium">{label}</span>
+              <span className="text-ink-faint text-lg font-light">›</span>
             </li>
           ))}
         </ul>

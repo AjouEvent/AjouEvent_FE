@@ -57,7 +57,7 @@ export default function LikedEventPage() {
   }, [loading, hasMore, fetchData]);
 
   return (
-    <div className="flex items-center flex-col bg-[#F9FAFB] min-h-screen">
+    <div className="flex items-center flex-col bg-canvas min-h-screen">
       {accessToken ? (
         <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
           <LocationBar location="내가 찜한 이벤트" />
@@ -95,7 +95,7 @@ export default function LikedEventPage() {
               </>
             )}
             {!loading && events.length === 0 && (
-              <div className="flex justify-center items-center w-full text-sm text-[#B0B8C1] font-medium p-12">
+              <div className="flex justify-center items-center w-full text-sm text-ink-faint font-medium p-12">
                 불러올 이벤트가 없습니다.
               </div>
             )}
@@ -103,10 +103,10 @@ export default function LikedEventPage() {
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center min-h-screen gap-4">
-          <p className="text-[#6B7684] text-sm m-0">로그인이 필요한 서비스입니다</p>
+          <p className="text-ink-sub text-sm m-0">로그인이 필요한 서비스입니다</p>
           <Link
             to="/login"
-            className="flex items-center justify-center bg-[#3182F6] hover:bg-[#1B6EE8] rounded-xl px-6 py-3 text-white text-sm font-semibold no-underline transition-colors"
+            className="flex items-center justify-center bg-primary hover:bg-primary-hover rounded-xl px-6 py-3 text-white text-sm font-semibold no-underline transition-colors"
           >
             로그인
           </Link>

@@ -69,24 +69,24 @@ export default function PrivacyAgreementPage() {
   return (
     <div className="flex flex-col items-center justify-center bg-white overflow-x-hidden">
       <div className="flex flex-col min-h-screen bg-white px-8 py-12">
-        <h1 className="text-[#191F28] text-2xl font-bold tracking-tight mb-2">
+        <h1 className="text-ink text-2xl font-bold tracking-tight mb-2">
           AjouEvent 서비스 이용 약관에<br />동의해주세요
         </h1>
-        <p className="text-[#B0B8C1] text-xs mb-8 leading-relaxed">
+        <p className="text-ink-faint text-xs mb-8 leading-relaxed">
           AjouEvent는 2024-1학기 아주대학교 파란학기제로 진행한 프로젝트로 아주대학교 공식 서비스가 아닙니다.<br />
           AjouEvent 계정은 아주대학교 포탈 계정과 무관합니다.
         </p>
 
         <form onSubmit={handleFormSubmit} className="flex flex-col gap-3 flex-1">
-          <div className="flex items-center gap-3 py-3 border-b border-[#E5E8EB]">
+          <div className="flex items-center gap-3 py-3 border-b border-line">
             <input
               type="checkbox"
               id="select-all"
               checked={isSelectAll}
               onChange={handleSelectAll}
-              className="w-5 h-5 accent-[#3182F6] cursor-pointer"
+              className="w-5 h-5 accent-primary cursor-pointer"
             />
-            <label htmlFor="select-all" className="text-[#191F28] text-sm font-bold cursor-pointer">
+            <label htmlFor="select-all" className="text-ink text-sm font-bold cursor-pointer">
               약관 전체 동의하기
             </label>
           </div>
@@ -98,14 +98,14 @@ export default function PrivacyAgreementPage() {
                 id={id}
                 checked={checked}
                 onChange={(e) => setter(e.target.checked)}
-                className="w-5 h-5 accent-[#3182F6] cursor-pointer flex-shrink-0"
+                className="w-5 h-5 accent-primary cursor-pointer flex-shrink-0"
               />
-              <label htmlFor={id} className="flex items-center flex-1 text-sm text-[#333D4B] cursor-pointer">
+              <label htmlFor={id} className="flex items-center flex-1 text-sm text-ink-body cursor-pointer">
                 {label}
                 {filePath && (
                   <span
                     onClick={(e) => openModal(e, filePath, setter)}
-                    className="ml-auto text-[#3182F6] text-xs cursor-pointer font-medium"
+                    className="ml-auto text-primary text-xs cursor-pointer font-medium"
                   >
                     보기
                   </span>
@@ -120,8 +120,8 @@ export default function PrivacyAgreementPage() {
               disabled={!isAllChecked}
               className={`w-full rounded-xl text-white font-bold border-none h-14 text-base transition-all ${
                 !isAllChecked
-                  ? 'bg-[#E5E8EB] text-[#B0B8C1] cursor-not-allowed'
-                  : 'bg-[#3182F6] hover:bg-[#1B6EE8] cursor-pointer'
+                  ? 'bg-fill-strong text-ink-faint cursor-not-allowed'
+                  : 'bg-primary hover:bg-primary-hover cursor-pointer'
               }`}
             >
               다음
@@ -137,7 +137,7 @@ export default function PrivacyAgreementPage() {
             <DialogFooter>
               <button
                 onClick={handleModalConfirm}
-                className="w-full bg-[#3182F6] hover:bg-[#1B6EE8] rounded-xl text-white font-bold border-none h-12 text-base cursor-pointer transition-colors"
+                className="w-full bg-primary hover:bg-primary-hover rounded-xl text-white font-bold border-none h-12 text-base cursor-pointer transition-colors"
               >
                 확인
               </button>

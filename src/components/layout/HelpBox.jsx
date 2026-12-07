@@ -24,12 +24,12 @@ const HelpBox = () => {
         <button
           onClick={handleBellClick}
           title="알림"
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-[#3182F6] hover:bg-[#2070E8] active:bg-[#1560D4] transition-colors text-white shadow-md"
+          className="w-10 h-10 flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover active:bg-primary-pressed transition-colors text-white shadow-md"
         >
           <Bell size={18} />
         </button>
         {unreadNotificationCount > 0 && (
-          <span className="absolute top-0.5 right-0.5 bg-[#F04452] text-white text-[8px] font-bold rounded-full min-w-[14px] h-[14px] flex items-center justify-center px-0.5 pointer-events-none leading-none">
+          <span className="absolute top-0.5 right-0.5 bg-danger text-white text-[8px] font-bold rounded-full min-w-[14px] h-[14px] flex items-center justify-center px-0.5 pointer-events-none leading-none">
             {unreadNotificationCount < LIMITS.NOTIFICATION_BADGE_MAX
               ? unreadNotificationCount
               : '99+'}
@@ -39,7 +39,7 @@ const HelpBox = () => {
       <button
         onClick={handleDownloadClick}
         title="앱 다운로드"
-        className="w-10 h-10 flex items-center justify-center rounded-full bg-[#3182F6] hover:bg-[#2070E8] active:bg-[#1560D4] transition-colors text-white shadow-md"
+        className="w-10 h-10 flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover active:bg-primary-pressed transition-colors text-white shadow-md"
       >
         <Download size={18} />
       </button>

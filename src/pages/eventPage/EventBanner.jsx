@@ -69,8 +69,8 @@ export default function EventBanner({ images, onImageClick }) {
               onClick={() => setIndex(idx)}
               className={`rounded-full transition-all ${
                 index === idx
-                  ? 'bg-[#434a52] w-5 h-[10px] opacity-100'
-                  : 'bg-gray-400 w-2.5 h-1.5 opacity-50'
+                  ? 'bg-ink-body w-5 h-[10px] opacity-100'
+                  : 'bg-ink-faint w-2.5 h-1.5 opacity-50'
               }`}
             />
           ))}

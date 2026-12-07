@@ -76,7 +76,7 @@ export default function KeywordTab({ showGuide }) {
         </>
       )}
       {isError && (
-        <div className="flex justify-center items-center w-full text-sm text-[#F04452] font-medium p-6">
+        <div className="flex justify-center items-center w-full text-sm text-danger font-medium p-6">
           서버 에러
         </div>
       )}

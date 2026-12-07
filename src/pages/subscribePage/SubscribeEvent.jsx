@@ -25,12 +25,12 @@ const SubscribeEvent = ({ events, bottomRef, loading, hasMore, isError }) => {
         </>
       )}
       {!loading && !hasMore && events.length === 0 && (
-        <div className="flex justify-center items-center w-full text-sm text-[#B0B8C1] font-medium p-12">
+        <div className="flex justify-center items-center w-full text-sm text-ink-faint font-medium p-12">
           불러올 이벤트가 없습니다.
         </div>
       )}
       {isError && (
-        <div className="flex justify-center items-center w-full text-sm text-[#F04452] font-medium p-6">
+        <div className="flex justify-center items-center w-full text-sm text-danger font-medium p-6">
           서버 에러
         </div>
       )}

@@ -13,7 +13,7 @@ function Stat({ iconSrc, value, altText }) {
         loading="lazy"
         className="w-3 h-3 object-contain opacity-40"
       />
-      <span className="text-[11px] text-[#8B95A1] font-medium">{value}</span>
+      <span className="text-[11px] text-ink-mute font-medium">{value}</span>
     </div>
   );
 }
@@ -100,12 +100,12 @@ const EventCard = ({
     return (
       <div
         onClick={handleCardClick}
-        className={`relative flex items-start gap-3.5 w-full cursor-pointer px-5 py-4 border-b border-[#F5F6F8] hover:bg-[#FAFBFC] active:bg-[#F5F6F8] transition-colors ${
-          isRead ? 'bg-white' : 'bg-[#EEF5FF]'
+        className={`relative flex items-start gap-3.5 w-full cursor-pointer px-5 py-4 border-b border-line-subtle hover:bg-canvas active:bg-fill-subtle transition-colors ${
+          isRead ? 'bg-white' : 'bg-primary-soft'
         }`}
       >
         <div className="shrink-0">
-          <div className="w-[54px] h-[54px] rounded-2xl overflow-hidden bg-[#F2F4F6]">
+          <div className="w-[54px] h-[54px] rounded-2xl overflow-hidden bg-fill">
             <img
               src={getSafeImageUrl(effectiveImageUrl)}
               alt={title}
@@ -116,7 +116,7 @@ const EventCard = ({
         </div>
         <div className="flex flex-col flex-1 min-w-0 gap-1.5">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <div className="flex w-fit items-center gap-1 px-2 py-0.5 rounded-full bg-[#EEF3FA] text-[#003876] text-[11px] font-bold">
+            <div className="flex w-fit items-center gap-1 px-2 py-0.5 rounded-full bg-ajou-50 text-ajou text-[11px] font-bold">
               <img
                 src={`${process.env.PUBLIC_URL}/icons/notification.svg`}
                 alt="notification"
@@ -124,12 +124,12 @@ const EventCard = ({
               />
               <span>{topicName}</span>
               {keywordName && (
-                <span className="text-[#3182F6]">· {keywordName}</span>
+                <span className="text-primary">· {keywordName}</span>
               )}
             </div>
           </div>
           <div
-            className={`text-[14px] font-semibold leading-snug overflow-hidden ${isRead ? 'text-[#333D4B]' : 'text-[#191F28]'}`}
+            className={`text-[14px] font-semibold leading-snug overflow-hidden ${isRead ? 'text-ink-body' : 'text-ink'}`}
             style={{
               display: '-webkit-box',
               WebkitLineClamp: 2,
@@ -139,7 +139,7 @@ const EventCard = ({
           >
             {title}
           </div>
-          <div className="text-[11px] text-[#B0B8C1] font-medium">
+          <div className="text-[11px] text-ink-faint font-medium">
             {getTimeAgo(notifiedAt)}
           </div>
         </div>
@@ -149,10 +149,10 @@ const EventCard = ({
 
   return (
     <div
-      className="flex cursor-pointer items-center gap-3.5 w-full py-4 border-b border-[#F5F6F8] hover:bg-[#FAFBFC] active:bg-[#F5F6F8] transition-colors px-5"
+      className="flex cursor-pointer items-center gap-3.5 w-full py-4 border-b border-line-subtle hover:bg-canvas active:bg-fill-subtle transition-colors px-5"
       onClick={handleCardClick}
     >
-      <div className="w-[62px] h-[62px] flex-shrink-0 rounded-xl overflow-hidden bg-[#F2F4F6]">
+      <div className="w-[62px] h-[62px] flex-shrink-0 rounded-xl overflow-hidden bg-fill">
         <img
           className="w-full h-full object-cover"
           src={getSafeImageUrl(effectiveImageUrl)}
@@ -162,12 +162,12 @@ const EventCard = ({
       </div>
 
       <div className="flex flex-col flex-1 min-w-0 gap-1">
-        <div className="text-[#191F28] font-semibold text-sm leading-[1.4] line-clamp-2 break-keep">
+        <div className="text-ink font-semibold text-sm leading-[1.4] line-clamp-2 break-keep">
           {title}
         </div>
-        <div className="text-[#B0B8C1] text-xs truncate leading-snug">{formattedContent}</div>
+        <div className="text-ink-faint text-xs truncate leading-snug">{formattedContent}</div>
         <div className="flex items-center gap-2 mt-0.5">
-          <span className="inline-flex px-1.5 py-0.5 rounded-md bg-[#F2F4F6] text-[10px] text-[#6B7684] font-semibold">
+          <span className="inline-flex px-1.5 py-0.5 rounded-md bg-fill text-[10px] text-ink-sub font-semibold">
             {subject}
           </span>
           <Stat
@@ -184,11 +184,11 @@ const EventCard = ({
       </div>
 
       <div
-        className="flex-shrink-0 w-8 h-8 flex items-center justify-center cursor-pointer rounded-xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] transition-colors"
+        className="flex-shrink-0 w-8 h-8 flex items-center justify-center cursor-pointer rounded-xl hover:bg-fill active:bg-fill-strong transition-colors"
         onClick={handleStarClick}
       >
         <Heart
-          className={`w-5 h-5 transition-colors ${cardStar ? 'fill-[#FF4D6D] text-[#FF4D6D]' : 'text-[#C4C9D4]'}`}
+          className={`w-5 h-5 transition-colors ${cardStar ? 'fill-like text-like' : 'text-ink-faint'}`}
         />
       </div>
     </div>
@@ -197,14 +197,14 @@ const EventCard = ({
 
 export function EventCardSkeleton() {
   return (
-    <div className="flex items-center gap-3.5 w-full py-4 border-b border-[#F5F6F8] px-5">
-      <div className="w-[62px] h-[62px] flex-shrink-0 rounded-xl bg-[#F2F4F6] animate-pulse" />
+    <div className="flex items-center gap-3.5 w-full py-4 border-b border-line-subtle px-5">
+      <div className="w-[62px] h-[62px] flex-shrink-0 rounded-xl bg-fill animate-pulse" />
       <div className="flex flex-col flex-1 min-w-0 gap-1.5">
-        <div className="h-3.5 bg-[#F2F4F6] rounded-lg animate-pulse w-4/5" />
-        <div className="h-3.5 bg-[#F2F4F6] rounded-lg animate-pulse w-3/5" />
-        <div className="h-3 bg-[#F2F4F6] rounded-md animate-pulse w-2/5 mt-0.5" />
+        <div className="h-3.5 bg-fill rounded-lg animate-pulse w-4/5" />
+        <div className="h-3.5 bg-fill rounded-lg animate-pulse w-3/5" />
+        <div className="h-3 bg-fill rounded-md animate-pulse w-2/5 mt-0.5" />
       </div>
-      <div className="flex-shrink-0 w-8 h-8 rounded-xl bg-[#F2F4F6] animate-pulse" />
+      <div className="flex-shrink-0 w-8 h-8 rounded-xl bg-fill animate-pulse" />
     </div>
   );
 }

@@ -152,10 +152,10 @@ export default function KeywordSubscribePage() {
         <div className="flex w-full overflow-x-hidden items-center flex-col px-5 pb-24">
           {/* 헤더 */}
           <div className="w-full flex items-center py-4 gap-2">
-            <button onClick={arrowBackClicked} className="p-1 rounded-lg hover:bg-[#F2F4F6] transition-colors">
-              <ArrowLeft className="w-5 h-5 text-[#333D4B]" />
+            <button onClick={arrowBackClicked} className="p-1 rounded-lg hover:bg-fill transition-colors">
+              <ArrowLeft className="w-5 h-5 text-ink-body" />
             </button>
-            <h1 className="text-[#191F28] text-lg font-bold">키워드 구독</h1>
+            <h1 className="text-ink text-lg font-bold">키워드 구독</h1>
           </div>
 
           <div className="flex flex-col w-full gap-4 mt-2">
@@ -166,18 +166,18 @@ export default function KeywordSubscribePage() {
                     <button
                       className={`flex h-9 px-3 justify-center items-center gap-1.5 rounded-full border cursor-pointer text-sm font-semibold whitespace-nowrap transition-colors ${
                         selectedTopic
-                          ? 'bg-[#EBF4FE] border-[#3182F6] text-[#3182F6]'
-                          : 'border-[#E5E8EB] bg-[#F2F4F6] text-[#333D4B] hover:bg-[#E5E8EB]'
+                          ? 'bg-primary-soft border-primary text-primary'
+                          : 'border-line bg-fill text-ink-body hover:bg-fill-strong'
                       }`}
                     >
-                      <Settings className="w-4 h-4 text-[#6B7684]" />
+                      <Settings className="w-4 h-4 text-ink-sub" />
                       <span>{selectedTopic ? selectedTopic.koreanTopic : '게시판 선택'}</span>
                     </button>
                   </DialogTrigger>
 
                   <DialogContent className="h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
-                    <DialogHeader className="px-5 py-4 border-b border-[#F0F2F5] flex-shrink-0">
-                      <DialogTitle className="text-[#191F28] text-lg font-bold tracking-tight">
+                    <DialogHeader className="px-5 py-4 border-b border-line-subtle flex-shrink-0">
+                      <DialogTitle className="text-ink text-lg font-bold tracking-tight">
                         게시판 선택
                       </DialogTitle>
                     </DialogHeader>
@@ -187,11 +187,11 @@ export default function KeywordSubscribePage() {
                         {Object.keys(categorizedItems).map((category) => (
                           <div key={category} className="mb-1">
                             <button
-                              className="w-full text-left text-base font-bold py-3.5 border-b border-[#E5E8EB] flex justify-between items-center cursor-pointer bg-transparent text-[#191F28]"
+                              className="w-full text-left text-base font-bold py-3.5 border-b border-line flex justify-between items-center cursor-pointer bg-transparent text-ink"
                               onClick={() => handleCategoryClick(category)}
                             >
                               <span>{category}</span>
-                              <ChevronDown className={`w-5 h-5 text-[#8B95A1] transition-transform duration-200 ${
+                              <ChevronDown className={`w-5 h-5 text-ink-mute transition-transform duration-200 ${
                                 openCategory === category ? 'rotate-0' : '-rotate-90'
                               }`} />
                             </button>
@@ -202,15 +202,15 @@ export default function KeywordSubscribePage() {
                                   return (
                                     <div
                                       key={item.id}
-                                      className="flex justify-between items-center py-3 border-b border-[#F2F4F6]"
+                                      className="flex justify-between items-center py-3 border-b border-fill"
                                     >
-                                      <span className="text-[#333D4B] text-sm font-medium">{item.koreanTopic}</span>
+                                      <span className="text-ink-body text-sm font-medium">{item.koreanTopic}</span>
                                       <button
                                         onClick={() => handleTopicSelect(item)}
                                         className={`px-4 py-2 text-xs font-semibold rounded-xl border-none cursor-pointer transition-colors ${
                                           isSelected
-                                            ? 'bg-[#EBF4FE] text-[#3182F6] hover:bg-[#D6ECFE]'
-                                            : 'bg-[#3182F6] text-white hover:bg-[#1B6EE8]'
+                                            ? 'bg-primary-soft text-primary hover:bg-primary-soft-hover'
+                                            : 'bg-primary text-white hover:bg-primary-hover'
                                         }`}
                                       >
                                         {isSelected ? '선택 해제' : '선택'}
@@ -243,37 +243,37 @@ export default function KeywordSubscribePage() {
                 </Button>
               </div>
               {errorMessage && (
-                <p className="text-xs text-[#F04452] pl-1">{errorMessage}</p>
+                <p className="text-xs text-danger pl-1">{errorMessage}</p>
               )}
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center justify-between py-2 border-b border-[#E5E8EB]">
-                <span className="text-base font-bold text-[#191F28]">알림 설정한 키워드</span>
+              <div className="flex items-center justify-between py-2 border-b border-line">
+                <span className="text-base font-bold text-ink">알림 설정한 키워드</span>
                 <Badge variant="outline" className="text-xs">
                   {keywords.length} / {LIMITS.MAX_KEYWORDS}
                 </Badge>
               </div>
 
               {keywords.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 gap-2 text-[#B0B8C1]">
+                <div className="flex flex-col items-center justify-center py-12 gap-2 text-ink-faint">
                   <p className="text-sm">구독한 키워드가 없습니다.</p>
                   <p className="text-xs">게시판을 선택하고 키워드를 추가해보세요.</p>
                 </div>
               ) : (
                 <div className="flex flex-col gap-2 pt-1">
                   {keywords.map((item, index) => (
-                    <div key={index} className="flex justify-between items-center bg-[#F8F9FA] rounded-xl px-4 py-3.5">
+                    <div key={index} className="flex justify-between items-center bg-canvas rounded-xl px-4 py-3.5">
                       <div className="flex flex-col gap-1">
-                        <span className="text-base font-bold text-[#191F28]">{item.koreanKeyword}</span>
+                        <span className="text-base font-bold text-ink">{item.koreanKeyword}</span>
                         <Badge variant="secondary" className="w-fit text-xs">{item.topicName}</Badge>
                       </div>
                       <button
                         onClick={() => handleDeleteKeyword(item)}
                         disabled={isProcessing}
-                        className="p-2 rounded-lg hover:bg-[#FFE8EA] transition-colors disabled:opacity-50"
+                        className="p-2 rounded-lg hover:bg-danger-soft transition-colors disabled:opacity-50"
                       >
-                        <Trash2 className="w-4 h-4 text-[#F04452]" />
+                        <Trash2 className="w-4 h-4 text-danger" />
                       </button>
                     </div>
                   ))}
@@ -284,7 +284,7 @@ export default function KeywordSubscribePage() {
         </div>
       ) : (
         <div className="flex items-center justify-center flex-col bg-white h-screen gap-3">
-          <p className="text-sm text-[#6B7684]">로그인이 필요한 서비스입니다</p>
+          <p className="text-sm text-ink-sub">로그인이 필요한 서비스입니다</p>
           <Link to="/login">
             <Button variant="outline" size="sm">로그인</Button>
           </Link>

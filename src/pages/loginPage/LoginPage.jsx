@@ -46,43 +46,43 @@ export default function LoginPage() {
         )}
 
         <div className="flex-1 w-3/4 max-w-[600px] flex flex-col items-center justify-center gap-3">
-          <h1 className="text-[#191F28] text-3xl font-bold tracking-tight mb-2 w-full">로그인</h1>
-          <p className="text-[#6B7684] text-sm leading-relaxed w-full mb-6">
+          <h1 className="text-ink text-3xl font-bold tracking-tight mb-2 w-full">로그인</h1>
+          <p className="text-ink-sub text-sm leading-relaxed w-full mb-6">
             기본 로그인이{' '}
-            <span className="text-[#3182F6] font-semibold">구글 로그인</span>으로 통합되었습니다.
+            <span className="text-primary font-semibold">구글 로그인</span>으로 통합되었습니다.
           </p>
 
           <button
             onClick={handleGoogleButtonClicked}
-            className="flex items-center justify-center w-full h-14 bg-white border border-[#E5E8EB] rounded-xl cursor-pointer shadow-sm hover:bg-[#F9FAFB] transition-colors gap-3"
+            className="flex items-center justify-center w-full h-14 bg-white border border-line rounded-xl cursor-pointer shadow-sm hover:bg-canvas transition-colors gap-3"
           >
             <FcGoogle className="w-5 h-5 flex-shrink-0" />
-            <span className="text-[#333D4B] text-sm font-semibold">Google 계정으로 로그인</span>
+            <span className="text-ink-body text-sm font-semibold">Google 계정으로 로그인</span>
           </button>
 
           <div className="flex items-center my-6 w-full">
-            <div className="flex-1 h-px bg-[#E5E8EB]" />
+            <div className="flex-1 h-px bg-fill-strong" />
           </div>
 
-          <p className="text-[#B0B8C1] text-xs text-center leading-relaxed">
+          <p className="text-ink-faint text-xs text-center leading-relaxed">
             AjouEvent는 2024-1학기 아주대학교 파란학기제에서<br />
             진행한 프로젝트로 아주대학교 공식 서비스가 아닙니다.
           </p>
-          <p className="text-[#B0B8C1] text-xs text-center">
+          <p className="text-ink-faint text-xs text-center">
             AjouEvent 계정은 아주대학교 포탈 계정과 무관합니다.
           </p>
 
-          <p className="text-[#B0B8C1] text-xs font-semibold">서비스 문의</p>
+          <p className="text-ink-faint text-xs font-semibold">서비스 문의</p>
           <div className="flex gap-4">
             <a
               href="mailto:jysim0326@ajou.ac.kr?subject=ajouevent 서비스 문의"
-              className="text-[#B0B8C1] text-xs no-underline hover:text-[#6B7684] transition-colors"
+              className="text-ink-faint text-xs no-underline hover:text-ink-sub transition-colors"
             >
               BE: 심재엽
             </a>
             <a
               href="mailto:ysc0731@ajou.ac.kr?subject=ajouevent 서비스 문의"
-              className="text-[#B0B8C1] text-xs no-underline hover:text-[#6B7684] transition-colors"
+              className="text-ink-faint text-xs no-underline hover:text-ink-sub transition-colors"
             >
               FE: 윤석찬
             </a>

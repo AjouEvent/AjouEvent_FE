@@ -18,7 +18,7 @@ const DailyModal = ({ show, onClose }) => {
 
   return (
     <div className="fixed z-[1000] left-0 top-0 w-full h-full flex justify-center items-center bg-black/50">
-      <div className="flex flex-col items-center bg-white p-5 border border-[#888] w-[80%] max-w-[500px] rounded-[20px]">
+      <div className="flex flex-col items-center bg-white p-5 border border-ink-mute w-[80%] max-w-[500px] rounded-[20px]">
         <div className="flex flex-col items-center text-center mt-2.5 gap-5">
           <img src={`${process.env.PUBLIC_URL}/logo196.png`} alt="Modal" className="w-1/2" />
           <p className="m-0">
@@ -28,7 +28,7 @@ const DailyModal = ({ show, onClose }) => {
         </div>
         <Link
           to="/guide"
-          className="inline-block px-5 py-2.5 bg-[#0066b3] text-white no-underline rounded-[50px] font-bold text-center mt-4 hover:bg-[#004f8a] transition-colors"
+          className="inline-block px-5 py-2.5 bg-primary text-white no-underline rounded-[50px] font-bold text-center mt-4 hover:bg-primary-hover transition-colors"
         >
           설치없이 앱으로 열기
         </Link>

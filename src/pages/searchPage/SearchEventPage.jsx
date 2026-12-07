@@ -75,10 +75,10 @@ export default function SearchEventPage() {
   }, [loading, hasMore, fetchData]);
 
   return (
-    <div className="flex items-center flex-col bg-[#F5F6F8] min-h-screen">
+    <div className="flex items-center flex-col bg-fill-subtle min-h-screen">
       <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
         <LocationBar location="공지사항 검색" />
-        <div className="w-full bg-white border-b border-[#F0F2F5]">
+        <div className="w-full bg-white border-b border-line-subtle">
           <SearchDropBox
             setPage={setPage}
             setEvents={setEvents}
@@ -106,7 +106,7 @@ export default function SearchEventPage() {
             setHasMore={setHasMore}
           />
         </div>
-        <div className="w-full bg-white mt-1.5 border-t border-[#F0F2F5]">
+        <div className="w-full bg-white mt-1.5 border-t border-line-subtle">
           <div className="w-full">
             {events.map((event, index) => (
               <EventCard
@@ -130,12 +130,12 @@ export default function SearchEventPage() {
               </>
             )}
             {!loading && !hasMore && events.length === 0 && (
-              <div className="flex justify-center items-center w-full text-sm text-[#B0B8C1] font-medium p-12">
+              <div className="flex justify-center items-center w-full text-sm text-ink-faint font-medium p-12">
                 더 이상 불러올 이벤트가 없습니다.
               </div>
             )}
             {isError && (
-              <div className="flex justify-center items-center w-full text-sm text-[#F04452] font-medium p-6">
+              <div className="flex justify-center items-center w-full text-sm text-danger font-medium p-6">
                 서버 에러
               </div>
             )}

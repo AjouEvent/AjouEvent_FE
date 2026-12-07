@@ -3,54 +3,69 @@
 @tailwind utilities;
 
 @layer base {
+  /*
+   * 디자인 토큰의 단일 출처.
+   * 값은 "R G B" 형식이며 tailwind.config.js 가 rgb(var(--x) / <alpha-value>) 로 읽는다.
+   * 색을 바꿀 때는 이 블록만 수정한다. 컴포넌트에 hex 값을 직접 쓰지 않는다.
+   */
   :root {
-    /* Toss Design Tokens */
-    --background: 220 14% 96%;       /* #F9FAFB */
-    --foreground: 222 47% 11%;       /* #191F28 */
-    --card: 0 0% 100%;               /* #FFFFFF */
-    --card-foreground: 222 47% 11%;  /* #191F28 */
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 213 91% 57%;          /* #3182F6 */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 213 100% 95%;       /* #EBF4FE */
-    --secondary-foreground: 213 91% 40%;
-    --muted: 220 14% 96%;
-    --muted-foreground: 218 11% 47%; /* #6B7684 */
-    --accent: 213 100% 95%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 355 91% 61%;      /* #F04452 */
-    --destructive-foreground: 0 0% 100%;
-    --border: 216 17% 91%;           /* #E5E8EB */
-    --input: 220 14% 96%;
-    --ring: 213 91% 57%;
-    --radius: 0.75rem;
+    /* 배경 */
+    --canvas: 249 250 251;            /* 화면 바탕 */
+    --card: 255 255 255;              /* 카드·시트 */
+    --fill-subtle: 245 246 248;       /* 눌림·호버 바탕 */
+    --fill: 242 244 246;              /* 입력창·칩·스켈레톤 */
+    --fill-strong: 229 232 235;       /* 눌린 칩·진한 바탕 */
 
-    /* Extended Toss Tokens */
-    --toss-blue: #3182F6;
-    --toss-bg: #F9FAFB;
-    --toss-card: #FFFFFF;
-    --toss-title: #191F28;
-    --toss-body: #333D4B;
-    --toss-secondary: #6B7684;
-    --toss-disabled: #B0B8C1;
-    --toss-border: #E5E8EB;
-    --toss-red: #F04452;
-    --toss-green: #00B493;
-    --toss-input-bg: #F2F4F6;
+    /* 글자 */
+    --ink: 25 31 40;                  /* 제목 */
+    --ink-body: 51 61 75;             /* 본문 */
+    --ink-sub: 107 118 132;           /* 보조 설명 (흰 바탕 대비 4.6:1) */
+    --ink-mute: 139 149 161;          /* 시각·개수 같은 부가 정보 */
+    --ink-faint: 176 184 193;         /* placeholder·비활성 */
+
+    /* 선 */
+    --line: 229 232 235;
+    --line-subtle: 240 242 245;
+
+    /* 강조 */
+    --primary: 49 130 246;
+    --primary-hover: 27 110 232;
+    --primary-pressed: 23 96 209;
+    --primary-soft: 235 244 254;
+    --primary-soft-hover: 214 236 254;
+    --primary-foreground: 255 255 255;
+
+    /* 아주대 네이비 */
+    --ajou: 0 56 118;
+    --ajou-50: 238 243 250;
+    --ajou-100: 213 226 242;
+    --ajou-200: 192 213 236;
+
+    /* 상태 */
+    --danger: 240 68 82;
+    --danger-hover: 217 55 70;
+    --danger-soft: 255 240 241;
+    --danger-soft-hover: 255 224 227;
+    --success: 0 180 147;
+    --success-soft: 230 251 246;
+    --warning: 224 122 18;
+    --warning-soft: 254 243 226;
+    --like: 255 77 109;
+
+    --radius: 0.75rem;
   }
 }
 
 @layer base {
   * {
-    border-color: hsl(var(--border));
+    border-color: rgb(var(--line));
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: #F9FAFB;
-    color: #191F28;
+    background-color: rgb(var(--canvas));
+    color: rgb(var(--ink));
     font-family: 'Pretendard Variable', Pretendard, -apple-system,
       BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI',
       'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;

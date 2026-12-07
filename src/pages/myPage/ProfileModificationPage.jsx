@@ -49,20 +49,20 @@ export default function ProfileModificationPage() {
       <TabBar Title="회원정보 수정" onBack={arrowBackClicked} />
       <div className="flex flex-col w-full bg-white px-5 pt-4">
 
-        <h3 className="text-[#191F28] text-base font-bold tracking-tight mb-4">로그인 정보</h3>
+        <h3 className="text-ink text-base font-bold tracking-tight mb-4">로그인 정보</h3>
 
         <div className="flex flex-col gap-1.5 mb-4">
-          <label className="text-[#6B7684] text-xs font-semibold">아이디 (이메일)</label>
+          <label className="text-ink-sub text-xs font-semibold">아이디 (이메일)</label>
           <Input
             type="text"
             value={user?.email || ''}
             readOnly
-            className="text-[#B0B8C1] cursor-default"
+            className="text-ink-faint cursor-default"
           />
         </div>
 
         <div className="flex flex-col gap-1.5 mb-4">
-          <label className="text-[#6B7684] text-xs font-semibold">이름</label>
+          <label className="text-ink-sub text-xs font-semibold">이름</label>
           <Input
             type="text"
             value={name}
@@ -72,7 +72,7 @@ export default function ProfileModificationPage() {
         </div>
 
         <div className="flex flex-col gap-1.5 mb-8">
-          <label className="text-[#6B7684] text-xs font-semibold">학과</label>
+          <label className="text-ink-sub text-xs font-semibold">학과</label>
           <Input
             type="text"
             value={major}
@@ -91,7 +91,7 @@ export default function ProfileModificationPage() {
 
         <button
           onClick={handleDeleteAccount}
-          className="text-[#F04452] text-sm font-medium bg-transparent border-none cursor-pointer text-right hover:text-[#D93746] transition-colors p-0"
+          className="text-danger text-sm font-medium bg-transparent border-none cursor-pointer text-right hover:text-danger-hover transition-colors p-0"
         >
           회원 탈퇴하기
         </button>
