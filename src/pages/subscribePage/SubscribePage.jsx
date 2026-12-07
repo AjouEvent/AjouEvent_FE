@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import useSubscriptionStore from '../../store/useSubscriptionStore';
 import NavigationBar from '../../components/layout/NavigationBar';
 import LocationBar from '../../components/layout/LocationBar';
 import SubscribeTab from './SubscribeTab';
 import KeywordTab from './KeywordTab';
+import SegmentedTabs from '../../components/SegmentedTabs';
+import LoginRequired from '../../components/LoginRequired';
 import { STORAGE_KEYS } from '../../constants/appConstants';
 
 export default function SubscribePage() {
@@ -28,67 +30,40 @@ export default function SubscribePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const getGuideMessage = (tab) => {
-    if (tab === 'subscribe')
-      return (
-        <>
-          아직 구독한 항목이 없습니다.<br />
-          아래의 <strong>⚙️ 구독 설정</strong>에서 관심있는 공지를 구독해보세요!
-        </>
-      );
-    if (tab === 'keyword')
-      return (
-        <>
-          아직 구독한 키워드가 없습니다.<br />
-          아래의 <strong>🔔 키워드 설정</strong>에서 관심있는 키워드를 구독해보세요!
-        </>
-      );
-    return (
-      <>
-        아직 구독한 항목이 없습니다.<br />
-        아래의 톱니바퀴/종 모양의 <strong>'설정'</strong>에서 관심있는 공지를 구독해보세요!
-      </>
-    );
-  };
+  const guideMessage =
+    activeTab === 'keyword'
+      ? '아직 구독한 키워드가 없어요. 아래 키워드 설정에서 알림 받을 키워드를 추가해 보세요.'
+      : '아직 구독한 게시판이 없어요. 아래 구독 설정에서 관심 있는 게시판을 골라 보세요.';
 
   return (
-    <div className="flex items-center flex-col bg-canvas min-h-screen">
+    <div className="flex items-center flex-col bg-white min-h-[100dvh]">
       {accessToken ? (
         <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
           <LocationBar location="구독" />
 
           {showGuide && (
-            <div className="w-full px-5 py-3 bg-primary-soft text-sm text-primary text-center font-medium leading-relaxed break-keep">
-              {getGuideMessage(activeTab)}
+            <div className="mx-5 mb-1 px-4 py-3 rounded-xl bg-primary-soft text-sm text-primary font-medium leading-relaxed break-keep">
+              {guideMessage}
             </div>
           )}
 
-          <div className="flex w-full bg-white px-4 py-2.5 border-b border-line-subtle">
-            <div className="flex w-full bg-fill rounded-xl p-1 gap-1">
-              {[
-                { key: 'subscribe', label: '구독 알림' },
-                { key: 'keyword', label: '키워드 알림' },
-              ].map(({ key, label }) => (
-                <button
-                  key={key}
-                  className={`relative flex-1 py-2 text-center text-sm font-semibold border-none cursor-pointer transition-all rounded-lg ${
-                    activeTab === key
-                      ? 'bg-white text-ink shadow-sm'
-                      : 'bg-transparent text-ink-faint hover:text-ink-sub'
-                  }`}
-                  onClick={() => setActiveTab(key)}
-                >
-                  {label}
-                  {key === 'subscribe' && subscribeItems.some((item) => !item.isRead) && (
-                    <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-danger rounded-full" />
-                  )}
-                  {key === 'keyword' && subscribedKeywords.some((item) => !item.isRead) && (
-                    <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-danger rounded-full" />
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
+          <SegmentedTabs
+            label="구독 종류"
+            value={activeTab}
+            onChange={setActiveTab}
+            tabs={[
+              {
+                key: 'subscribe',
+                label: '구독 알림',
+                hasUnread: subscribeItems.some((item) => !item.isRead),
+              },
+              {
+                key: 'keyword',
+                label: '키워드 알림',
+                hasUnread: subscribedKeywords.some((item) => !item.isRead),
+              },
+            ]}
+          />
 
           {activeTab === 'subscribe' && (
             <div className="w-full">
@@ -102,15 +77,7 @@ export default function SubscribePage() {
           )}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center min-h-screen gap-4">
-          <p className="text-ink-sub text-sm m-0">로그인이 필요한 서비스입니다</p>
-          <Link
-            to="/login"
-            className="flex items-center justify-center bg-primary hover:bg-primary-hover rounded-xl px-6 py-3 text-white text-sm font-semibold no-underline transition-colors"
-          >
-            로그인
-          </Link>
-        </div>
+        <LoginRequired description="로그인하면 관심 있는 게시판과 키워드의 새 글 알림을 받을 수 있어요." />
       )}
       <NavigationBar />
     </div>

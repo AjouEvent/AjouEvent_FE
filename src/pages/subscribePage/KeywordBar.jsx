@@ -27,7 +27,7 @@ const KeywordBar = ({ onKeywordSelect, showGuide }) => {
   };
 
   return (
-    <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-4 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-5 py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <div className="flex items-center gap-2">
         <button
           onClick={() => navigate('/subscribe/keywordSubscribe', { state: { tab: 'keyword' } })}
@@ -37,14 +37,14 @@ const KeywordBar = ({ onKeywordSelect, showGuide }) => {
         >
           <img
             src={`${process.env.PUBLIC_URL}/icons/alarm_filled.svg`}
-            alt="bell"
+            alt=""
             className="w-4 h-4 opacity-60"
           />
           <span>키워드 설정</span>
         </button>
         {showGuide && (
-          <span className="bg-primary text-white px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap">
-            클릭해서 구독하기
+          <span className="bg-primary text-white px-2 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap">
+            눌러서 구독하기
           </span>
         )}
       </div>

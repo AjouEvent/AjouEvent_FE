@@ -117,7 +117,7 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
 
   return (
     <div className="flex flex-col items-center justify-center w-full">
-      <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-4 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-5 py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <div className="flex items-center gap-2 flex-shrink-0">
           <Dialog open={showModal} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
@@ -187,8 +187,8 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
           </Dialog>
 
           {showGuide && (
-            <span className="bg-primary text-white px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap">
-              클릭해서 구독하기
+            <span className="bg-primary text-white px-2 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap">
+              눌러서 구독하기
             </span>
           )}
         </div>

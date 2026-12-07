@@ -1,6 +1,8 @@
 import React from 'react';
 import EventCard, { EventCardSkeleton } from '../../components/EventCard';
 import usePagination from '../../hooks/usePagination';
+import ListStatus from '../../components/ListStatus';
+import { BellOff } from 'lucide-react';
 
 const NotificationList = ({ apiUrl }) => {
   const { data, loading, isError, observerRef, hasNext } = usePagination(apiUrl);
@@ -21,28 +23,15 @@ const NotificationList = ({ apiUrl }) => {
         <EventCard key={notification.id} {...notification} />
       ))}
       <div ref={observerRef} style={{ height: 10 }} />
-      {loading && (
-        <div className="flex justify-center items-center w-full text-sm text-ink-mute font-medium p-8">
-          알림 불러오는 중...
-        </div>
-      )}
-      {!loading && isError && (
-        <div className="flex justify-center items-center w-full text-sm text-danger font-medium p-8">
-          알림을 불러오지 못했습니다.
-        </div>
-      )}
-      {!loading && !isError && !hasNext && data.length === 0 && (
-        <div className="flex flex-col justify-center items-center w-full py-20 gap-3">
-          <div className="w-14 h-14 rounded-full bg-fill flex items-center justify-center">
-            <img
-              src={`${process.env.PUBLIC_URL}/icons/notification.svg`}
-              alt="empty"
-              className="w-6 h-6 opacity-30"
-            />
-          </div>
-          <p className="text-ink-faint text-sm font-semibold m-0">알림이 없습니다</p>
-        </div>
-      )}
+      <ListStatus
+        loading={loading}
+        isError={isError}
+        isEmpty={!hasNext && data.length === 0}
+        emptyIcon={BellOff}
+        emptyTitle="받은 알림이 없어요"
+        emptyDescription="게시판이나 키워드를 구독하면 새 글 알림이 여기에 쌓입니다."
+        errorTitle="알림을 불러오지 못했어요"
+      />
     </div>
   );
 };

@@ -65,7 +65,7 @@ function Stat({ icon: Icon, value, label }) {
 const STRETCHED_LINK =
   'no-underline after:absolute after:inset-0 after:content-[""] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary';
 
-const ROW = 'relative flex w-full gap-3.5 px-5 py-4 border-b border-line-subtle transition-colors hover:bg-canvas active:bg-fill-subtle';
+const ROW = 'relative isolate flex w-full gap-3.5 px-5 py-4 border-b border-line-subtle transition-colors hover:bg-canvas active:bg-fill-subtle';
 
 function NotificationCard({ id, title, imageUrl, isRead: initialIsRead, topicName, keywordName, notifiedAt, clickUrl }) {
   const [isRead, setIsRead] = useState(initialIsRead);

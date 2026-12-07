@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
 import KeywordBar from './KeywordBar';
 import SearchBar from '../../components/layout/SearchBar';
-import EventCard, { EventCardSkeleton } from '../../components/EventCard';
+import EventCard from '../../components/EventCard';
+import ListStatus from '../../components/ListStatus';
 import { getPostsByKeyword } from '../../services/api/event';
 import { LIMITS } from '../../constants/appConstants';
 
@@ -68,18 +69,15 @@ export default function KeywordTab({ showGuide }) {
           />
         ))}
       </div>
-      {loading && (
-        <>
-          <EventCardSkeleton />
-          <EventCardSkeleton />
-          <EventCardSkeleton />
-        </>
-      )}
-      {isError && (
-        <div className="flex justify-center items-center w-full text-sm text-danger font-medium p-6">
-          서버 에러
-        </div>
-      )}
+      <div className="w-full">
+        <ListStatus
+          loading={loading}
+          isError={isError}
+          isEmpty={!hasMore && events.length === 0}
+          emptyTitle="키워드에 맞는 글이 아직 없어요"
+          emptyDescription="키워드가 포함된 공지사항이 올라오면 여기에 모입니다."
+        />
+      </div>
       <div ref={bottomRef} style={{ height: '1px' }} />
     </div>
   );

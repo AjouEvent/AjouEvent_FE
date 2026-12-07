@@ -5,9 +5,11 @@ import SearchBar from '../../components/layout/SearchBar';
 import useUIStore from '../../store/useUIStore';
 import { KtoECodes } from '../../constants/departmentCodes';
 import LocationBar from '../../components/layout/LocationBar';
-import EventCard, { EventCardSkeleton } from '../../components/EventCard';
+import EventCard from '../../components/EventCard';
 import { LIMITS } from '../../constants/appConstants';
 import { getEventsByCategory } from '../../services/api/event';
+import { SearchX } from 'lucide-react';
+import ListStatus from '../../components/ListStatus';
 
 export default function SearchEventPage() {
   const {
@@ -75,10 +77,10 @@ export default function SearchEventPage() {
   }, [loading, hasMore, fetchData]);
 
   return (
-    <div className="flex items-center flex-col bg-fill-subtle min-h-screen">
+    <div className="flex items-center flex-col bg-white min-h-[100dvh]">
       <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
         <LocationBar location="공지사항 검색" />
-        <div className="w-full bg-white border-b border-line-subtle">
+        <div className="w-full bg-white">
           <SearchDropBox
             setPage={setPage}
             setEvents={setEvents}
@@ -106,7 +108,7 @@ export default function SearchEventPage() {
             setHasMore={setHasMore}
           />
         </div>
-        <div className="w-full bg-white mt-1.5 border-t border-line-subtle">
+        <div className="w-full bg-white border-t border-line-subtle">
           <div className="w-full">
             {events.map((event, index) => (
               <EventCard
@@ -122,23 +124,14 @@ export default function SearchEventPage() {
               />
             ))}
             <div ref={bottomRef} style={{ height: '1px' }} />
-            {loading && (
-              <>
-                <EventCardSkeleton />
-                <EventCardSkeleton />
-                <EventCardSkeleton />
-              </>
-            )}
-            {!loading && !hasMore && events.length === 0 && (
-              <div className="flex justify-center items-center w-full text-sm text-ink-faint font-medium p-12">
-                더 이상 불러올 이벤트가 없습니다.
-              </div>
-            )}
-            {isError && (
-              <div className="flex justify-center items-center w-full text-sm text-danger font-medium p-6">
-                서버 에러
-              </div>
-            )}
+            <ListStatus
+              loading={loading}
+              isError={isError}
+              isEmpty={!hasMore && events.length === 0}
+              emptyIcon={SearchX}
+              emptyTitle="검색 결과가 없어요"
+              emptyDescription="다른 검색어를 입력하거나 게시판을 바꿔 보세요."
+            />
           </div>
         </div>
       </div>

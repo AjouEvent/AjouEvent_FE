@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
+import TabBar from '../../components/layout/TabBar';
 import NavigationBar from '../../components/layout/NavigationBar';
 import { toast } from 'sonner';
 import { getTopicSubscriptionsStatus, getUserKeywords, subscribeKeyword, unsubscribeKeyword } from '../../services/api/subscription';
@@ -10,7 +11,9 @@ import { Input } from '../../components/ui/input';
 import { Badge } from '../../components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../../components/ui/dialog';
 import { ScrollArea } from '../../components/ui/scroll-area';
-import { ArrowLeft, Settings, Trash2, ChevronDown } from 'lucide-react';
+import { Settings, Tag, Trash2, ChevronDown } from 'lucide-react';
+import StateMessage from '../../components/StateMessage';
+import LoginRequired from '../../components/LoginRequired';
 
 const handleError = (error) => {
   const { status, data } = error;
@@ -147,18 +150,11 @@ export default function KeywordSubscribePage() {
   const categorizedItems = categorizeAndSortItems(menuItems);
 
   return (
-    <div className="flex items-center flex-col bg-white min-h-screen">
+    <div className="flex items-center flex-col bg-white min-h-[100dvh]">
+      <TabBar Title="키워드 구독" onBack={arrowBackClicked} />
       {accessToken ? (
         <div className="flex w-full overflow-x-hidden items-center flex-col px-5 pb-24">
-          {/* 헤더 */}
-          <div className="w-full flex items-center py-4 gap-2">
-            <button onClick={arrowBackClicked} className="p-1 rounded-lg hover:bg-fill transition-colors">
-              <ArrowLeft className="w-5 h-5 text-ink-body" />
-            </button>
-            <h1 className="text-ink text-lg font-bold">키워드 구독</h1>
-          </div>
-
-          <div className="flex flex-col w-full gap-4 mt-2">
+          <div className="flex flex-col w-full gap-4 mt-4">
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
                 <Dialog open={dialogOpen} onOpenChange={handleDialogOpenChange}>
@@ -256,10 +252,11 @@ export default function KeywordSubscribePage() {
               </div>
 
               {keywords.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 gap-2 text-ink-faint">
-                  <p className="text-sm">구독한 키워드가 없습니다.</p>
-                  <p className="text-xs">게시판을 선택하고 키워드를 추가해보세요.</p>
-                </div>
+                <StateMessage
+                  icon={Tag}
+                  title="아직 구독한 키워드가 없어요"
+                  description="게시판을 고르고 키워드를 입력하면, 그 키워드가 들어간 새 글을 알려 드려요."
+                />
               ) : (
                 <div className="flex flex-col gap-2 pt-1">
                   {keywords.map((item, index) => (
@@ -271,9 +268,10 @@ export default function KeywordSubscribePage() {
                       <button
                         onClick={() => handleDeleteKeyword(item)}
                         disabled={isProcessing}
-                        className="p-2 rounded-lg hover:bg-danger-soft transition-colors disabled:opacity-50"
+                        aria-label={`${item.koreanKeyword} 키워드 삭제`}
+                        className="w-10 h-10 -mr-2 flex items-center justify-center rounded-full text-ink-mute hover:bg-danger-soft hover:text-danger transition-colors disabled:opacity-50"
                       >
-                        <Trash2 className="w-4 h-4 text-danger" />
+                        <Trash2 className="w-[18px] h-[18px]" aria-hidden="true" />
                       </button>
                     </div>
                   ))}
@@ -283,12 +281,7 @@ export default function KeywordSubscribePage() {
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-center flex-col bg-white h-screen gap-3">
-          <p className="text-sm text-ink-sub">로그인이 필요한 서비스입니다</p>
-          <Link to="/login">
-            <Button variant="outline" size="sm">로그인</Button>
-          </Link>
-        </div>
+        <LoginRequired description="로그인하면 원하는 키워드가 들어간 새 글 알림을 받을 수 있어요." />
       )}
       <NavigationBar />
     </div>
