@@ -57,6 +57,11 @@ module.exports = {
         accent: { DEFAULT: 'rgb(var(--fill) / <alpha-value>)', foreground: 'rgb(var(--ink) / <alpha-value>)' },
       },
       keyframes: {
+        'like-pop': {
+          '0%': { transform: 'scale(1)' },
+          '40%': { transform: 'scale(1.25)' },
+          '100%': { transform: 'scale(1)' },
+        },
         'dropdown-in': {
           '0%': { opacity: '0', transform: 'scale(0.95) translateY(-4px)' },
           '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
@@ -75,6 +80,7 @@ module.exports = {
         },
       },
       animation: {
+        'like-pop': 'like-pop 0.3s ease-out',
         'dropdown-in': 'dropdown-in 0.15s ease-out',
         'dropdown-out': 'dropdown-out 0.12s ease-in forwards',
         'accordion-down': 'accordion-down 0.2s ease-out',

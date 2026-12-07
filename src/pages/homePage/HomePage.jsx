@@ -4,7 +4,6 @@ import NavigationBar from '../../components/layout/NavigationBar';
 import HelpBox from '../../components/layout/HelpBox';
 import GetUserPermission from '../../services/fcm/GetUserPermission';
 import { registerFcmToken } from '../../services/api/fcm';
-import LocationBar from '../../components/layout/LocationBar';
 import HomeBanner from './HomeBanner';
 import HomeHotEvent from './HomeHotEvent';
 import DailyModal from '../../components/DailyModal';
@@ -124,13 +123,13 @@ export default function HomePage() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-canvas overflow-hidden">
+    <div className="h-[100dvh] flex flex-col bg-white overflow-hidden">
       {showInstallPrompt && (
         <div className="fixed z-[1000] left-0 top-0 w-full h-full flex justify-center items-center bg-black/50">
           <div className="flex flex-col items-center bg-white px-6 py-8 w-[85%] max-w-[400px] rounded-2xl shadow-lg">
             <img
               src={`${process.env.PUBLIC_URL}/logo196.png`}
-              alt="Modal"
+              alt=""
               className="w-20 h-20 rounded-2xl mb-5"
             />
             <h2 className="text-ink text-xl font-bold mb-2 text-center tracking-tight">
@@ -158,7 +157,7 @@ export default function HomePage() {
       {showPushNotificationPrompt && (
         <div className="flex flex-col items-center justify-center min-h-screen w-screen fixed top-0 left-0 bg-white text-ink z-[1000] p-6 text-center">
           <img
-            alt="알람"
+            alt=""
             src={`${process.env.PUBLIC_URL}/icons/notiOn.svg`}
             className="w-20 h-20 mb-6"
           />
@@ -182,18 +181,25 @@ export default function HomePage() {
       )}
 
       <HelpBox />
-      <main className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden">
-        <div className="w-full md:w-2/5 bg-white flex-shrink-0 md:flex-shrink md:overflow-hidden border-b md:border-b-0 md:border-r border-line-subtle">
+      <main className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden bg-white">
+        <div className="w-full md:w-2/5 flex-shrink-0 md:flex-shrink md:overflow-hidden md:border-r border-line-subtle">
           <HomeBanner images={bannerImages} />
         </div>
-        <div className="w-full md:w-3/5 bg-white flex flex-col md:overflow-hidden">
-          <LocationBar location="이번주 인기글" />
+        <section
+          aria-labelledby="home-popular-heading"
+          className="w-full md:w-3/5 flex flex-col md:overflow-hidden pb-20"
+        >
+          <h2
+            id="home-popular-heading"
+            className="m-0 px-5 pt-6 pb-2 text-ink text-[19px] font-bold tracking-tight"
+          >
+            이번 주 인기 글
+          </h2>
           <div className="md:flex-1 md:overflow-y-auto md:min-h-0">
             <HomeHotEvent />
           </div>
-        </div>
+        </section>
       </main>
-      <div className="h-16 flex-shrink-0" />
       <NavigationBar />
       {showModal && <DailyModal onClose={handleCloseModal} />}
     </div>

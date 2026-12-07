@@ -1,23 +1,34 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { LIMITS } from '../../constants/appConstants';
+
+const AUTOPLAY_MS = 4000;
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 export default function HomeBanner({ images }) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef(null);
   const intervalRef = useRef(null);
+  const count = Array.isArray(images) ? images.length : 0;
 
-  const next = useCallback(() => {
-    setIndex((i) => (i + 1) % Math.max(images.length, 1));
-  }, [images.length]);
+  const next = useCallback(() => setIndex((i) => (i + 1) % Math.max(count, 1)), [count]);
+  const prev = useCallback(
+    () => setIndex((i) => (i - 1 + Math.max(count, 1)) % Math.max(count, 1)),
+    [count],
+  );
 
-  const prev = useCallback(() => {
-    setIndex((i) => (i - 1 + Math.max(images.length, 1)) % Math.max(images.length, 1));
-  }, [images.length]);
+  const startAutoplay = useCallback(() => {
+    clearInterval(intervalRef.current);
+    if (count <= 1 || prefersReducedMotion()) return;
+    intervalRef.current = setInterval(next, AUTOPLAY_MS);
+  }, [count, next]);
 
   useEffect(() => {
-    if (images.length <= 1) return;
-    intervalRef.current = setInterval(next, 3000);
+    startAutoplay();
     return () => clearInterval(intervalRef.current);
-  }, [images.length, next]);
+  }, [startAutoplay]);
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX;
@@ -26,70 +37,61 @@ export default function HomeBanner({ images }) {
   const handleTouchEnd = (e) => {
     if (touchStartX.current === null) return;
     const delta = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(delta) > 50) {
+    if (Math.abs(delta) > LIMITS.SWIPE_THRESHOLD) {
       delta > 0 ? next() : prev();
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(next, 3000);
+      startAutoplay();
     }
     touchStartX.current = null;
   };
 
-  const handleClick = (url) => {
-    window.location.href = url;
-  };
-
-  if (!Array.isArray(images) || images.length === 0) {
+  if (count === 0) {
     return (
-      <div className="w-full px-4 pt-3 pb-1 bg-white">
-        <div className="w-full aspect-square md:aspect-[4/3] bg-gradient-to-br from-fill to-fill-strong rounded-2xl animate-pulse" />
+      <div className="w-full px-5 pt-1 pb-1">
+        <div className="w-full aspect-square md:aspect-[4/3] bg-fill rounded-2xl animate-pulse" />
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full bg-white px-4 pt-3 pb-1">
+    <div className="w-full h-full px-5 pt-1 pb-1">
       <div
-        className="relative h-full w-full aspect-square md:aspect-[4/3] overflow-hidden rounded-2xl shadow-sm"
+        role="region"
+        aria-roledescription="캐러셀"
+        aria-label="주요 행사 배너"
+        className="relative h-full w-full aspect-square md:aspect-[4/3] overflow-hidden rounded-2xl bg-fill"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
         <div
-          className="flex h-full transition-transform duration-300 ease-in-out"
+          className="flex h-full transition-transform duration-300 ease-out"
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {images.map((image, idx) => (
-            <div
+            <a
               key={idx}
-              className="min-w-full h-full flex-shrink-0 cursor-pointer"
-              onClick={() => handleClick(image.siteUrl)}
+              href={image.siteUrl}
+              aria-label={`배너 ${idx + 1} / ${count} 자세히 보기`}
+              aria-hidden={idx !== index}
+              tabIndex={idx === index ? 0 : -1}
+              className="block min-w-full h-full flex-shrink-0"
             >
               <img
                 src={image.imgUrl}
-                alt={`Slide ${idx + 1}`}
+                alt=""
                 className="w-full h-full object-cover"
                 fetchpriority={idx === 0 ? 'high' : 'low'}
                 loading={idx === 0 ? 'eager' : 'lazy'}
               />
-            </div>
+            </a>
           ))}
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none rounded-2xl" />
-
-        <div className="absolute bottom-3 right-3 bg-black/35 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg text-[11px] font-semibold">
-          {index + 1} / {images.length}
-        </div>
-
-        {images.length > 1 && (
-          <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex gap-1.5">
-            {images.map((_, idx) => (
-              <div
-                key={idx}
-                className={`rounded-full transition-all duration-300 ${
-                  idx === index ? 'w-5 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/50'
-                }`}
-              />
-            ))}
+        {count > 1 && (
+          <div
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 bg-black/45 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums pointer-events-none"
+          >
+            {index + 1} / {count}
           </div>
         )}
       </div>

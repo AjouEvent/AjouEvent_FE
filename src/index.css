@@ -91,9 +91,42 @@
   button {
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* 키보드로 이동할 때만 초점 테두리를 보여 준다 */
+  :focus-visible {
+    outline: 2px solid rgb(var(--primary));
+    outline-offset: 2px;
+  }
+
+  /* iOS Safari 는 16px 미만 입력창에 초점이 가면 화면을 확대한다 */
+  @media (hover: none) and (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer utilities {
+  /* 누르면 살짝 줄어드는 반응. 버튼·카드처럼 눌리는 요소에 쓴다 */
+  .pressable {
+    transition: transform 0.12s ease-out, background-color 0.15s ease-out;
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
