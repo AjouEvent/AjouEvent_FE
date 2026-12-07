@@ -1,45 +1,70 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { CloudOff, Newspaper } from 'lucide-react';
 import EventCard, { EventCardSkeleton } from '../../components/EventCard';
+import StateMessage from '../../components/StateMessage';
+import { Button } from '../../components/ui/button';
 import { getPopularEvents } from '../../services/api/event';
 
 export default function HomeHotEvent() {
   const [events, setEvents] = useState([]);
-  const [isError, setIsError] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState('loading'); // loading | ready | error
 
-  useEffect(() => {
-    const loadHotEvent = async () => {
-      if (isError || loading) return;
-      setLoading(true);
-      try {
-        const response = await getPopularEvents();
-        setEvents(response.data);
-      } catch (error) {
-        console.error('Error fetching events:', error);
-        setIsError(true);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadHotEvent();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const load = useCallback(async () => {
+    setStatus('loading');
+    try {
+      const response = await getPopularEvents();
+      setEvents(Array.isArray(response.data) ? response.data : []);
+      setStatus('ready');
+    } catch (error) {
+      console.error('Error fetching events:', error);
+      setStatus('error');
+    }
   }, []);
 
-  if (loading) {
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  if (status === 'loading') {
     return (
-      <div className="w-full bg-white mt-2">
-        {[1, 2, 3].map((i) => (
+      <div className="w-full" aria-busy="true">
+        {[1, 2, 3, 4].map((i) => (
           <EventCardSkeleton key={i} />
         ))}
       </div>
     );
   }
 
+  if (status === 'error') {
+    return (
+      <StateMessage
+        icon={CloudOff}
+        title="인기 글을 불러오지 못했어요"
+        description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
+        action={
+          <Button variant="secondary" size="sm" onClick={load}>
+            다시 시도
+          </Button>
+        }
+      />
+    );
+  }
+
+  if (events.length === 0) {
+    return (
+      <StateMessage
+        icon={Newspaper}
+        title="이번 주 인기 글이 아직 없어요"
+        description="검색 탭에서 최신 공지사항을 확인해 보세요."
+      />
+    );
+  }
+
   return (
-    <div className="w-full bg-white mt-2">
-      {events.map((event, index) => (
+    <div className="w-full">
+      {events.map((event) => (
         <EventCard
-          key={`${event.eventId}-${index}`}
+          key={event.eventId}
           id={event.eventId}
           title={event.title}
           subject={event.subject}
@@ -50,9 +75,6 @@ export default function HomeHotEvent() {
           star={event.star}
         />
       ))}
-      {isError && (
-        <p className="text-[#F04452] text-sm px-5 py-4 font-medium">데이터를 불러오지 못했습니다</p>
-      )}
     </div>
   );
 }

@@ -117,23 +117,23 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
 
   return (
     <div className="flex flex-col items-center justify-center w-full">
-      <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-4 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-5 py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <div className="flex items-center gap-2 flex-shrink-0">
           <Dialog open={showModal} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>
               <button
-                className={`flex h-9 px-3 justify-center items-center gap-1.5 rounded-full border border-[#E5E8EB] bg-[#F2F4F6] cursor-pointer text-sm font-semibold whitespace-nowrap text-[#333D4B] hover:bg-[#E5E8EB] transition-colors ${
-                  showGuide ? 'ring-2 ring-[#3182F6]' : ''
+                className={`flex h-9 px-3 justify-center items-center gap-1.5 rounded-full border border-line bg-fill cursor-pointer text-sm font-semibold whitespace-nowrap text-ink-body hover:bg-fill-strong transition-colors ${
+                  showGuide ? 'ring-2 ring-primary' : ''
                 }`}
               >
-                <Settings className="w-4 h-4 text-[#6B7684]" />
+                <Settings className="w-4 h-4 text-ink-sub" />
                 <span>구독 설정</span>
               </button>
             </DialogTrigger>
 
             <DialogContent className="h-[80vh] flex flex-col p-0 gap-0 overflow-hidden">
-              <DialogHeader className="px-5 py-4 border-b border-[#F0F2F5] flex-shrink-0">
-                <DialogTitle className="text-[#191F28] text-lg font-bold tracking-tight">
+              <DialogHeader className="px-5 py-4 border-b border-line-subtle flex-shrink-0">
+                <DialogTitle className="text-ink text-lg font-bold tracking-tight">
                   전체 구독 항목
                 </DialogTitle>
               </DialogHeader>
@@ -143,11 +143,11 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
                 {Object.keys(categorizedItems).map((category) => (
                   <div key={category} className="mb-1">
                     <button
-                      className="w-full text-left text-base font-bold py-3.5 border-b border-[#E5E8EB] flex justify-between items-center cursor-pointer bg-transparent text-[#191F28]"
+                      className="w-full text-left text-base font-bold py-3.5 border-b border-line flex justify-between items-center cursor-pointer bg-transparent text-ink"
                       onClick={() => handleCategoryClick(category)}
                     >
                       <span>{category}</span>
-                      <ChevronDown className={`w-5 h-5 text-[#8B95A1] transition-transform duration-200 ${
+                      <ChevronDown className={`w-5 h-5 text-ink-mute transition-transform duration-200 ${
                         openCategory === category ? 'rotate-0' : '-rotate-90'
                       }`} />
                     </button>
@@ -156,9 +156,9 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
                         {categorizedItems[category].map((item) => (
                           <div
                             key={item.id}
-                            className="flex justify-between items-center py-3 border-b border-[#F2F4F6]"
+                            className="flex justify-between items-center py-3 border-b border-fill"
                           >
-                            <span className="text-[#333D4B] text-sm font-medium">{item.koreanTopic}</span>
+                            <span className="text-ink-body text-sm font-medium">{item.koreanTopic}</span>
                             <div>
                               {item.subscribed ? (
                                 <SubscribeStatusDropdown
@@ -169,7 +169,7 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
                               ) : (
                                 <button
                                   onClick={() => handleSubscribe(item)}
-                                  className="px-4 py-2 bg-[#3182F6] hover:bg-[#1B6EE8] text-white text-xs font-semibold rounded-xl border-none cursor-pointer transition-colors"
+                                  className="px-4 py-2 bg-primary hover:bg-primary-hover text-white text-xs font-semibold rounded-xl border-none cursor-pointer transition-colors"
                                 >
                                   구독
                                 </button>
@@ -187,8 +187,8 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
           </Dialog>
 
           {showGuide && (
-            <span className="bg-[#3182F6] text-white px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap">
-              클릭해서 구독하기
+            <span className="bg-primary text-white px-2 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap">
+              눌러서 구독하기
             </span>
           )}
         </div>
@@ -201,18 +201,18 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
                 onClick={() => handleTopicClick(item.englishTopic)}
                 className={`flex h-9 px-3 justify-center items-center gap-1 rounded-full border text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
                   selectedTopic === item.englishTopic
-                    ? 'bg-[#3182F6] border-[#3182F6] text-white'
-                    : 'bg-white border-[#E5E8EB] text-[#333D4B] hover:bg-[#F9FAFB]'
+                    ? 'bg-primary border-primary text-white'
+                    : 'bg-white border-line text-ink-body hover:bg-canvas'
                 }`}
               >
                 <span>{item.koreanTopic}</span>
                 {item.isRead === false && (
-                  <div className="w-1.5 h-1.5 bg-[#F04452] rounded-full" />
+                  <div className="w-1.5 h-1.5 bg-danger rounded-full" />
                 )}
               </button>
             ))
           ) : (
-            <p className="text-sm text-[#B0B8C1]">구독 항목이 없습니다</p>
+            <p className="text-sm text-ink-faint">구독 항목이 없습니다</p>
           )}
         </div>
       </div>

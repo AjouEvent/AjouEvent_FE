@@ -62,21 +62,21 @@ export default function DeleteAccountPage() {
       <div className="flex flex-col min-h-screen justify-center bg-white px-5 pt-4">
         {!nextStep ? (
           <div className="flex flex-col gap-5">
-            <h2 className="text-[#191F28] text-xl font-bold tracking-tight m-0">정말 떠나시는 건가요?</h2>
-            <p className="text-[#6B7684] text-sm leading-relaxed m-0">
+            <h2 className="text-ink text-xl font-bold tracking-tight m-0">정말 떠나시는 건가요?</h2>
+            <p className="text-ink-sub text-sm leading-relaxed m-0">
               알림이 자주 온다면 필요없는 토픽, 키워드 구독을 해지해보시는 게 어떤가요?
             </p>
             <button
               onClick={() => setNextStep(true)}
-              className="w-full h-14 bg-[#3182F6] hover:bg-[#1B6EE8] text-white rounded-xl font-bold text-base border-none cursor-pointer transition-colors mt-20"
+              className="w-full h-14 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-base border-none cursor-pointer transition-colors mt-20"
             >
               다음
             </button>
           </div>
         ) : (
           <div className="flex flex-col gap-5">
-            <h2 className="text-[#191F28] text-xl font-bold tracking-tight m-0">탈퇴 절차</h2>
-            <p className="text-[#6B7684] text-sm leading-relaxed m-0">
+            <h2 className="text-ink text-xl font-bold tracking-tight m-0">탈퇴 절차</h2>
+            <p className="text-ink-sub text-sm leading-relaxed m-0">
               탈퇴 전 구독 중인 토픽과 키워드를 초기화하고, 탈퇴 사유를 선택해주세요.
             </p>
 
@@ -86,10 +86,10 @@ export default function DeleteAccountPage() {
                 disabled={isTopicReset || isLoadingTopic}
                 className={`w-full h-12 rounded-xl font-semibold text-sm border-none cursor-pointer transition-colors ${
                   isTopicReset
-                    ? 'bg-[#F2F4F6] text-[#B0B8C1] cursor-not-allowed'
+                    ? 'bg-fill text-ink-faint cursor-not-allowed'
                     : isLoadingTopic
-                    ? 'bg-[#E5E8EB] text-[#6B7684] cursor-not-allowed'
-                    : 'bg-[#EBF4FE] text-[#3182F6] hover:bg-[#D6ECFE]'
+                    ? 'bg-fill-strong text-ink-sub cursor-not-allowed'
+                    : 'bg-primary-soft text-primary hover:bg-primary-soft-hover'
                 }`}
               >
                 {isLoadingTopic ? '토픽 초기화 중...' : isTopicReset ? '✓ 토픽 초기화 완료' : '구독한 토픽 초기화'}
@@ -100,10 +100,10 @@ export default function DeleteAccountPage() {
                 disabled={isKeywordReset || isLoadingKeyword}
                 className={`w-full h-12 rounded-xl font-semibold text-sm border-none cursor-pointer transition-colors ${
                   isKeywordReset
-                    ? 'bg-[#F2F4F6] text-[#B0B8C1] cursor-not-allowed'
+                    ? 'bg-fill text-ink-faint cursor-not-allowed'
                     : isLoadingKeyword
-                    ? 'bg-[#E5E8EB] text-[#6B7684] cursor-not-allowed'
-                    : 'bg-[#EBF4FE] text-[#3182F6] hover:bg-[#D6ECFE]'
+                    ? 'bg-fill-strong text-ink-sub cursor-not-allowed'
+                    : 'bg-primary-soft text-primary hover:bg-primary-soft-hover'
                 }`}
               >
                 {isLoadingKeyword ? '키워드 초기화 중...' : isKeywordReset ? '✓ 키워드 초기화 완료' : '구독한 키워드 초기화'}
@@ -126,8 +126,8 @@ export default function DeleteAccountPage() {
               disabled={!isTopicReset || !isKeywordReset || !reason}
               className={`w-full h-14 rounded-xl font-bold text-base border-none cursor-pointer transition-colors mt-10 ${
                 !isTopicReset || !isKeywordReset || !reason
-                  ? 'bg-[#E5E8EB] text-[#B0B8C1] cursor-not-allowed'
-                  : 'bg-[#F04452] hover:bg-[#D93746] text-white'
+                  ? 'bg-fill-strong text-ink-faint cursor-not-allowed'
+                  : 'bg-danger hover:bg-danger-hover text-white'
               }`}
             >
               탈퇴하기

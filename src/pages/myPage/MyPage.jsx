@@ -7,7 +7,7 @@ import { getUserInfo, logout } from '../../services/api/user';
 import { toast } from 'sonner';
 import { STORAGE_KEYS } from '../../constants/appConstants';
 import { Avatar, AvatarFallback, AvatarImage } from '../../components/ui/avatar';
-import { User } from 'lucide-react';
+import { User, ChevronRight } from 'lucide-react';
 
 const MyPage = () => {
   const [user, setUser] = useState({});
@@ -58,7 +58,7 @@ const MyPage = () => {
       // 서버 오류여도 클라이언트 측 인증 정보는 제거
     }
     clearAuth();
-    toast.success('로그아웃 성공', { description: '로그아웃 했습니다.' });
+    toast.success('로그아웃했어요');
     navigate('/login');
   };
 
@@ -71,51 +71,52 @@ const MyPage = () => {
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F5F6F8] pb-20">
-      <div className="flex bg-white">
-        <LocationBar  location="프로필"  />
-        <div className="flex items-center justify-end bg-white px-5">
+    <div className="flex flex-col min-h-[100dvh] bg-fill-subtle pb-20">
+      <LocationBar
+        location="프로필"
+        RightComponent={
           <button
+            type="button"
             onClick={handleLogoutBtnClick}
-            className="flex items-center justify-center bg-[#F2F4F6] hover:bg-[#E5E8EB] active:bg-[#DDE0E5] rounded-xl px-3.5 py-2 mt-2 text-[#6B7684] text-xs font-semibold transition-colors border-0 cursor-pointer whitespace-nowrap"
-            >
+            className="h-9 px-3 text-sm font-semibold text-ink-sub bg-transparent hover:bg-fill active:bg-fill-strong border-none rounded-lg cursor-pointer transition-colors"
+          >
             로그아웃
           </button>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="bg-white px-5 pt-6 pb-5 border-b border-[#F0F2F5]">
+      <div className="bg-white px-5 pt-3 pb-6">
         <div className="flex items-center gap-4">
-          <Avatar className="w-[60px] h-[60px] shadow-md flex-shrink-0">
+          <Avatar className="w-[60px] h-[60px] flex-shrink-0">
             <AvatarImage src={user.profileImage} alt={user.name} />
             <AvatarFallback>
               <User className="w-7 h-7 text-white" />
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="text-[#191F28] font-bold text-[17px] m-0 mb-0.5 tracking-tight">{user.name || '-'}</p>
-            <p className="text-[#6B7684] text-sm m-0 mb-0.5 truncate">{user.major || '-'}</p>
-            <p className="text-[#B0B8C1] text-xs m-0 truncate">{user.email || '-'}</p>
+            <p className="text-ink font-bold text-[17px] m-0 mb-0.5 tracking-tight">{user.name || '-'}</p>
+            <p className="text-ink-sub text-sm m-0 mb-0.5 truncate">{user.major || '-'}</p>
+            <p className="text-ink-mute text-[13px] m-0 truncate">{user.email || '-'}</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-2 bg-white overflow-hidden border-t border-b border-[#F0F2F5]">
+      <nav aria-label="프로필 메뉴" className="mt-2 bg-white">
         <ul className="list-none m-0 p-0">
           {menuItems.map(({ label, onClick }, idx) => (
-            <li
-              key={label}
-              onClick={onClick}
-              className={`px-5 py-4 flex justify-between items-center cursor-pointer hover:bg-[#FAFBFC] active:bg-[#F5F6F8] transition-colors ${
-                idx < menuItems.length - 1 ? 'border-b border-[#F5F6F8]' : ''
-              }`}
-            >
-              <span className="text-[#333D4B] text-sm font-medium">{label}</span>
-              <span className="text-[#C5CDD6] text-lg font-light">›</span>
+            <li key={label} className={idx < menuItems.length - 1 ? 'border-b border-line-subtle' : ''}>
+              <button
+                type="button"
+                onClick={onClick}
+                className="w-full h-14 px-5 flex justify-between items-center bg-transparent border-none cursor-pointer text-left hover:bg-canvas active:bg-fill-subtle transition-colors"
+              >
+                <span className="text-ink-body text-[15px] font-medium">{label}</span>
+                <ChevronRight className="w-[18px] h-[18px] text-ink-faint" aria-hidden="true" />
+              </button>
             </li>
           ))}
         </ul>
-      </div>
+      </nav>
       <NavigationBar />
     </div>
   );

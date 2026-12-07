@@ -27,24 +27,24 @@ const KeywordBar = ({ onKeywordSelect, showGuide }) => {
   };
 
   return (
-    <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-4 py-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+    <div className="w-full flex items-center overflow-x-auto whitespace-nowrap bg-white px-5 py-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <div className="flex items-center gap-2">
         <button
           onClick={() => navigate('/subscribe/keywordSubscribe', { state: { tab: 'keyword' } })}
-          className={`flex h-9 px-3 justify-center items-center gap-1.5 rounded-full border border-[#E5E8EB] bg-[#F2F4F6] cursor-pointer text-sm font-semibold whitespace-nowrap text-[#333D4B] hover:bg-[#E5E8EB] transition-colors ${
-            showGuide ? 'ring-2 ring-[#3182F6]' : ''
+          className={`flex h-9 px-3 justify-center items-center gap-1.5 rounded-full border border-line bg-fill cursor-pointer text-sm font-semibold whitespace-nowrap text-ink-body hover:bg-fill-strong transition-colors ${
+            showGuide ? 'ring-2 ring-primary' : ''
           }`}
         >
           <img
             src={`${process.env.PUBLIC_URL}/icons/alarm_filled.svg`}
-            alt="bell"
+            alt=""
             className="w-4 h-4 opacity-60"
           />
           <span>키워드 설정</span>
         </button>
         {showGuide && (
-          <span className="bg-[#3182F6] text-white px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap">
-            클릭해서 구독하기
+          <span className="bg-primary text-white px-2 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap">
+            눌러서 구독하기
           </span>
         )}
       </div>
@@ -56,13 +56,13 @@ const KeywordBar = ({ onKeywordSelect, showGuide }) => {
             onClick={() => handleKeywordClick(item)}
             className={`flex h-9 px-3 justify-center items-center gap-1 rounded-full border text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors ${
               selectedKeyword?.encodedKeyword === item.encodedKeyword
-                ? 'bg-[#3182F6] border-[#3182F6] text-white'
-                : 'bg-white border-[#E5E8EB] text-[#333D4B] hover:bg-[#F9FAFB]'
+                ? 'bg-primary border-primary text-white'
+                : 'bg-white border-line text-ink-body hover:bg-canvas'
             }`}
           >
             {item.koreanKeyword}
             {item.isRead === false && (
-              <div className="w-1.5 h-1.5 bg-[#F04452] rounded-full" />
+              <div className="w-1.5 h-1.5 bg-danger rounded-full" />
             )}
           </button>
         ))}

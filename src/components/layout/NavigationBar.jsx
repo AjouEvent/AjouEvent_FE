@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import PWAPrompt from 'react-ios-pwa-prompt';
 import useSubscriptionStore from '../../store/useSubscriptionStore';
 import { STORAGE_KEYS } from '../../constants/appConstants';
@@ -11,42 +11,36 @@ const items = [
     srcFilled: `${process.env.PUBLIC_URL}/icons/home.svg`,
     srcEmpty: `${process.env.PUBLIC_URL}/icons/home_border.svg`,
     label: '홈',
-    alt: 'Home',
     link: '/',
   },
   {
     srcFilled: `${process.env.PUBLIC_URL}/icons/search.svg`,
     srcEmpty: `${process.env.PUBLIC_URL}/icons/search_border.svg`,
     label: '검색',
-    alt: 'Search',
     link: '/event',
   },
   {
     srcFilled: `${process.env.PUBLIC_URL}/icons/favorite.svg`,
     srcEmpty: `${process.env.PUBLIC_URL}/icons/favorite_border.svg`,
     label: '찜',
-    alt: 'Favorites',
     link: '/liked',
   },
   {
     srcFilled: `${process.env.PUBLIC_URL}/icons/subscriptions.svg`,
     srcEmpty: `${process.env.PUBLIC_URL}/icons/subscriptions_border.svg`,
     label: '구독',
-    alt: 'Subscription',
     link: '/subscribe',
   },
   {
     srcFilled: `${process.env.PUBLIC_URL}/icons/identity.svg`,
     srcEmpty: `${process.env.PUBLIC_URL}/icons/identity_border.svg`,
     label: '프로필',
-    alt: 'Profile',
     link: '/mypage',
   },
 ];
 
 function NavigationBar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const currentPath = location.pathname;
 
   const { isSubscribedTabRead, fetchMemberStatus } = useSubscriptionStore();
@@ -68,37 +62,43 @@ function NavigationBar() {
     if (isDeviceIOS) setShouldShowPWAPrompt(true);
   }, []);
 
-  const handleNavItemClick = (link) => {
-    navigate(link);
-  };
-
   return (
     <>
-      <nav className="fixed bottom-0 left-0 z-[5] w-full bg-white/95 backdrop-blur-xl border-t border-[#F0F2F5] flex justify-center flex-col pt-1 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.25rem)' }}>
-        <ul className="flex list-none p-0 m-0 px-2">
-          {items.map((item, index) => {
-            const isActive = currentPath === item.link;
+      <nav
+        aria-label="주요 메뉴"
+        className="fixed bottom-0 left-0 z-[5] w-full bg-white/95 backdrop-blur-xl border-t border-line-subtle pt-1"
+        style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.25rem)' }}
+      >
+        <ul className="flex list-none p-0 m-0 px-2 max-w-[640px] mx-auto">
+          {items.map((item) => {
+            const isActive =
+              item.link === '/' ? currentPath === '/' : currentPath.startsWith(item.link);
+            const hasUnread = item.label === '구독' && isSubscribedTabRead === false;
             return (
-              <li
-                key={index}
-                className="flex flex-col flex-1 items-center cursor-pointer relative"
-                onClick={() => handleNavItemClick(item.link)}
-              >
-                <div className={`flex flex-col items-center justify-center gap-0.5 w-full py-2 px-1 rounded-2xl transition-all duration-200 ${
-                  isActive ? 'bg-[#EBF4FE]' : ''
-                }`}>
+              <li key={item.link} className="flex-1">
+                <Link
+                  to={item.link}
+                  aria-current={isActive ? 'page' : undefined}
+                  className="relative flex flex-col items-center justify-center gap-0.5 w-full h-[52px] rounded-2xl no-underline pressable"
+                >
                   <img
                     src={isActive ? item.srcFilled : item.srcEmpty}
-                    alt={item.alt}
-                    className={`w-[22px] h-[22px] object-cover transition-all duration-200 ${isActive ? '' : 'opacity-35'}`}
+                    alt=""
+                    className={`w-6 h-6 object-contain transition-opacity duration-200 ${isActive ? '' : 'opacity-40'}`}
                   />
-                  <span className={`text-[10px] font-bold tracking-tight transition-colors duration-200 ${
-                    isActive ? 'text-[#3182F6]' : 'text-[#B0B8C1]'
-                  }`}>{item.label}</span>
-                </div>
-                {item.label === '구독' && isSubscribedTabRead === false && (
-                  <div className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-[#F04452] rounded-full shadow-sm" />
-                )}
+                  <span
+                    className={`text-[11px] tracking-tight transition-colors duration-200 ${
+                      isActive ? 'text-primary font-bold' : 'text-ink-mute font-semibold'
+                    }`}
+                  >
+                    {item.label}
+                  </span>
+                  {hasUnread && (
+                    <span className="absolute top-1.5 left-1/2 ml-2.5 w-1.5 h-1.5 bg-danger rounded-full ring-2 ring-white">
+                      <span className="sr-only">새 글 있음</span>
+                    </span>
+                  )}
+                </Link>
               </li>
             );
           })}

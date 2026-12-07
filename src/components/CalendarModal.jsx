@@ -84,7 +84,7 @@ function CalendarModal({ setIsModalOpen, title, content }) {
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-semibold text-[#191F28]">제목</label>
+              <label className="text-sm font-semibold text-ink">제목</label>
               <Button
                 variant="destructive"
                 size="sm"
@@ -99,14 +99,14 @@ function CalendarModal({ setIsModalOpen, title, content }) {
               placeholder="제목을 입력해 주세요"
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              className="border border-[#E5E8EB]"
+              className="border border-line"
             />
-            {summaryError && <p className="text-red-500 text-xs">{summaryError}</p>}
+            {summaryError && <p className="text-danger text-xs">{summaryError}</p>}
           </div>
 
           <div className="flex flex-col gap-1.5">
             <div className="flex justify-between items-center">
-              <label className="text-sm font-semibold text-[#191F28]">내용</label>
+              <label className="text-sm font-semibold text-ink">내용</label>
               <Button
                 variant="destructive"
                 size="sm"
@@ -121,30 +121,30 @@ function CalendarModal({ setIsModalOpen, title, content }) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
-              className="w-full rounded-xl bg-[#F2F4F6] px-4 py-3 text-sm text-[#191F28] font-medium placeholder:text-[#B0B8C1] focus:outline-none focus:ring-2 focus:ring-[#3182F6] resize-none transition-all border border-[#E5E8EB]"
+              className="w-full rounded-xl bg-fill px-4 py-3 text-sm text-ink font-medium placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-all border border-line"
             />
-            {descriptionError && <p className="text-red-500 text-xs">{descriptionError}</p>}
+            {descriptionError && <p className="text-danger text-xs">{descriptionError}</p>}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-[#191F28]">시작 날짜</label>
+            <label className="text-sm font-semibold text-ink">시작 날짜</label>
             <Input
               type="datetime-local"
               value={startDate}
               onChange={handleStartDateChange}
-              className="border border-[#E5E8EB]"
+              className="border border-line"
             />
-            {startDateError && <p className="text-red-500 text-xs">{startDateError}</p>}
+            {startDateError && <p className="text-danger text-xs">{startDateError}</p>}
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-semibold text-[#191F28]">종료 날짜</label>
+            <label className="text-sm font-semibold text-ink">종료 날짜</label>
             <Input
               type="datetime-local"
               value={endDate}
               onChange={handleEndDateChange}
             />
-            {endDateError && <p className="text-red-500 text-xs">{endDateError}</p>}
+            {endDateError && <p className="text-danger text-xs">{endDateError}</p>}
           </div>
         </div>
 

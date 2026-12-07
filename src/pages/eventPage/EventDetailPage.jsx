@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { CalendarPlus, CloudOff, ExternalLink, Eye, Heart } from 'lucide-react';
 import { useParams, useLocation } from 'react-router-dom';
 import CalendarModal from '../../components/CalendarModal';
 import TabBar from '../../components/layout/TabBar';
 import { toast } from 'sonner';
 import EventBanner from './EventBanner';
 import ImageModal from './ImageModal';
+import StateMessage from '../../components/StateMessage';
+import { Button } from '../../components/ui/button';
+import { cn } from '../../lib/utils';
 import { STORAGE_KEYS } from '../../constants/appConstants';
 import { getEventDetail, getAuthEventDetail, likeEvent, unlikeEvent } from '../../services/api/event';
 import { clickNotification } from '../../services/api/notification';
@@ -30,53 +34,24 @@ const getCookie = (name) => {
   return null;
 };
 
+const BOTTOM_BAR =
+  'w-full z-[5] fixed md:static bottom-0 flex items-center gap-2 bg-white/95 backdrop-blur-xl border-t border-line-subtle px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]';
+
 function EventDetailSkeleton() {
   return (
-    <div className="w-full bg-white flex flex-col md:h-screen md:overflow-hidden">
-      <TabBar Title="공지사항" />
-
-      <div className="flex flex-col md:flex-row md:flex-1 md:overflow-hidden">
-        <div className="w-full h-[75vh] md:h-auto md:w-2/5 flex-shrink-0 bg-[#F2F4F6] animate-pulse" />
-
-        <div className="w-full md:w-3/5 flex flex-col md:overflow-hidden border-t border-[#F0F2F5] md:border-t-0 md:border-l">
-          <div className="flex-1 px-5 pt-5 pb-32 md:pb-5 space-y-3">
-            <div className="h-5 w-16 bg-[#F2F4F6] rounded-lg animate-pulse" />
-
-            <div className="space-y-2">
-              <div className="h-7 w-full bg-[#F2F4F6] rounded animate-pulse" />
-              <div className="h-7 w-3/4 bg-[#F2F4F6] rounded animate-pulse" />
-            </div>
-
-            <div className="flex items-center justify-between pt-2 pb-2">
-              <div className="h-4 w-32 bg-[#F2F4F6] rounded animate-pulse" />
-              <div className="flex gap-3">
-                <div className="h-4 w-12 bg-[#F2F4F6] rounded animate-pulse" />
-                <div className="h-4 w-12 bg-[#F2F4F6] rounded animate-pulse" />
-              </div>
-            </div>
-
-            <div className="h-px bg-[#F2F4F6]" />
-
-            <div className="space-y-2 pt-2">
-              {[100, 92, 96, 78, 88, 65, 93, 72, 85].map((w, i) => (
-                <div
-                  key={i}
-                  className="h-4 bg-[#F2F4F6] rounded animate-pulse"
-                  style={{ width: `${w}%` }}
-                />
-              ))}
-            </div>
-
-            <div className="h-3 w-28 bg-[#F2F4F6] rounded animate-pulse pt-1" />
-          </div>
+    <div aria-busy="true" aria-label="공지사항을 불러오는 중">
+      <div className="w-full h-[52dvh] bg-fill animate-pulse" />
+      <div className="px-5 pt-5 space-y-3">
+        <div className="h-5 w-16 bg-fill rounded-md animate-pulse" />
+        <div className="space-y-2">
+          <div className="h-7 w-full bg-fill rounded-md animate-pulse" />
+          <div className="h-7 w-3/4 bg-fill rounded-md animate-pulse" />
         </div>
-      </div>
-
-      <div className="w-full z-[5] fixed md:static bottom-0 flex items-center bg-white/95 backdrop-blur-xl border-t border-[#F0F2F5] px-4 py-2 gap-2 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
-        <div className="w-12 h-12 bg-[#F2F4F6] rounded-xl animate-pulse flex-shrink-0" />
-        <div className="flex gap-2 flex-1">
-          <div className="flex-1 h-12 bg-[#F2F4F6] rounded-xl animate-pulse" />
-          <div className="flex-1 h-12 bg-[#F2F4F6] rounded-xl animate-pulse" />
+        <div className="h-4 w-40 bg-fill rounded-md animate-pulse" />
+        <div className="space-y-2 pt-4">
+          {[100, 92, 96, 78].map((w, i) => (
+            <div key={i} className="h-4 bg-fill rounded-md animate-pulse" style={{ width: `${w}%` }} />
+          ))}
         </div>
       </div>
     </div>
@@ -87,6 +62,8 @@ export default function EventDetailPage() {
   const { id } = useParams();
   const location = useLocation();
   const [event, setEvent] = useState(null);
+  const [isError, setIsError] = useState(false);
+  const [likePending, setLikePending] = useState(false);
   const [content, setContent] = useState([]);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
   const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
@@ -101,41 +78,36 @@ export default function EventDetailPage() {
     }
   }, [location.state]);
 
-  useEffect(() => {
-    const fetchEvent = async () => {
-      try {
-        const accessToken = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
-        const alreadyViewClubEventNum = getCookie('AlreadyViewClubEventNum');
-        let response;
+  const fetchEvent = useCallback(async () => {
+    setIsError(false);
+    try {
+      const accessToken = localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+      const alreadyViewClubEventNum = getCookie('AlreadyViewClubEventNum');
+      let response;
 
-        if (accessToken) {
-          response = await getAuthEventDetail(id);
-        } else {
-          const config = alreadyViewClubEventNum
-            ? { headers: { Cookie: `AlreadyViewClubEventNum=${alreadyViewClubEventNum}` }, withCredentials: true }
-            : { withCredentials: true };
-          response = await getEventDetail(id, config);
-        }
-
-        if (response.data.content) setContent(response.data.content.split('\\n'));
-        setEvent(response.data);
-      } catch (error) {
-        console.error('Error fetching event:', error);
-        if (error.response && error.response.status === 401) {
-          toast.error('세션 만료', { description: '다시 로그인 해주세요.' });
-        }
+      if (accessToken) {
+        response = await getAuthEventDetail(id);
+      } else {
+        const config = alreadyViewClubEventNum
+          ? { headers: { Cookie: `AlreadyViewClubEventNum=${alreadyViewClubEventNum}` }, withCredentials: true }
+          : { withCredentials: true };
+        response = await getEventDetail(id, config);
       }
-    };
-    fetchEvent();
+
+      setContent(response.data.content ? response.data.content.split('\\n') : []);
+      setEvent(response.data);
+    } catch (error) {
+      console.error('Error fetching event:', error);
+      setIsError(true);
+      if (error.response && error.response.status === 401) {
+        toast.error('로그인이 만료됐어요', { description: '다시 로그인해 주세요.' });
+      }
+    }
   }, [id]);
 
-  const handleRedirect = () => {
-    if (event && event.url) {
-      window.location.href = event.url;
-    } else {
-      toast.warning('url 에러', { description: '바로가기 가능한 url이 없습니다.' });
-    }
-  };
+  useEffect(() => {
+    fetchEvent();
+  }, [fetchEvent]);
 
   const handleImageClick = (index) => {
     setCurrentImageIndex(index);
@@ -144,112 +116,142 @@ export default function EventDetailPage() {
 
   const handleCalendarClick = () => setIsCalendarModalOpen(true);
 
-  const handleStarClick = async () => {
+  const handleLikeClick = async () => {
+    if (likePending) return;
+    const next = !event.star;
+    const apply = (liked) =>
+      setEvent((prev) => ({
+        ...prev,
+        star: liked,
+        likesCount: prev.likesCount + (liked ? 1 : -1),
+      }));
+
+    // 응답을 기다리지 않고 먼저 반영한 뒤, 실패하면 되돌린다
+    apply(next);
+    setLikePending(true);
     try {
-      if (event.star) {
-        await unlikeEvent(id);
-        setEvent((prev) => ({ ...prev, star: false, likesCount: prev.likesCount - 1 }));
-      } else {
-        await likeEvent(id);
-        setEvent((prev) => ({ ...prev, star: true, likesCount: prev.likesCount + 1 }));
-      }
+      await (next ? likeEvent(id) : unlikeEvent(id));
     } catch (error) {
       console.error('Error toggling like:', error);
-      toast.error('좋아요 에러', { description: '로그인이 필요한 기능입니다.' });
+      apply(!next);
+      if (error.response?.status === 401 || error.response?.status === 403) {
+        toast.error('로그인이 필요해요', { description: '찜하려면 먼저 로그인해 주세요.' });
+      } else {
+        toast.error('찜하지 못했어요', { description: '잠시 후 다시 시도해 주세요.' });
+      }
+    } finally {
+      setLikePending(false);
     }
   };
 
+  const hasImages = Array.isArray(event?.imgUrl) && event.imgUrl.length > 0;
+
   return (
-    <div className="w-full bg-white flex flex-col md:h-screen md:overflow-hidden">
-      {event ? (
+    <div className="w-full min-h-[100dvh] bg-white flex flex-col md:h-screen md:overflow-hidden">
+      <TabBar Title="공지사항" />
+
+      {!event && !isError && <EventDetailSkeleton />}
+
+      {!event && isError && (
+        <StateMessage
+          className="flex-1"
+          icon={CloudOff}
+          title="공지사항을 불러오지 못했어요"
+          description="네트워크 상태를 확인한 뒤 다시 시도해 주세요."
+          action={
+            <Button variant="secondary" size="sm" onClick={fetchEvent}>
+              다시 시도
+            </Button>
+          }
+        />
+      )}
+
+      {event && (
         <>
-          <TabBar Title="공지사항" />
-
           <div className="flex flex-col md:flex-row md:flex-1 md:overflow-hidden">
-            <div className="w-full h-[75vh] md:h-full md:w-2/5 flex-shrink-0 bg-[#F8F9FA]">
-              <EventBanner images={event.imgUrl} onImageClick={handleImageClick} />
-            </div>
+            {hasImages && (
+              <div className="w-full h-[52dvh] md:h-full md:w-2/5 flex-shrink-0">
+                <EventBanner images={event.imgUrl} onImageClick={handleImageClick} />
+              </div>
+            )}
 
-            <div className="w-full md:w-3/5 flex flex-col md:overflow-hidden border-t border-[#F0F2F5] md:border-t-0 md:border-l">
-              <div className="flex-1 md:overflow-y-auto px-5 pt-5 pb-32 md:pb-5">
-                <span className="inline-flex px-2 py-0.5 rounded-lg bg-[#F2F4F6] text-xs text-[#6B7684] font-semibold mb-3">
-                  {event.subject}
-                </span>
-                <h2 className="text-[#191F28] text-xl font-bold leading-[1.4] tracking-tight mb-3">
+            <article
+              className={cn(
+                'w-full flex flex-col md:overflow-hidden',
+                hasImages && 'md:w-3/5 md:border-l border-line-subtle',
+              )}
+            >
+              <div className="flex-1 md:overflow-y-auto px-5 pt-5 pb-28 md:pb-6 md:max-w-[720px]">
+                {event.subject && (
+                  <span className="inline-flex px-2 py-0.5 rounded-md bg-fill text-xs text-ink-sub font-semibold mb-3">
+                    {event.subject}
+                  </span>
+                )}
+                <h2 className="m-0 text-ink text-[22px] font-bold leading-[1.4] tracking-tight break-keep">
                   {event.title}
                 </h2>
 
-                <div className="flex items-center justify-between mb-5">
-                  <time className="text-[#B0B8C1] text-xs font-medium">
-                    {formatDate(event.createdAt)}
-                  </time>
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-1">
-                      <img
-                        src="https://cdn.builder.io/api/v1/image/assets/TEMP/62c7bb15f5fd13739601caff1be349795102bd00b8ccfe603cd2e43498657c46?apiKey=75213697ab8e4fbfb70997e546d69efb&"
-                        alt="조회수"
-                        className="w-3 h-3 object-contain opacity-50"
-                        loading="lazy"
-                      />
-                      <span className="text-xs text-[#6B7684]">{event.viewCount}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <img
-                        src="https://cdn.builder.io/api/v1/image/assets/TEMP/52d95bd6c4badc487be46d013f44cd23b9800d5d1e753fb3a364bcb97b18044f?apiKey=75213697ab8e4fbfb70997e546d69efb&"
-                        alt="좋아요"
-                        className="w-3 h-3 object-contain opacity-50"
-                        loading="lazy"
-                      />
-                      <span className="text-xs text-[#6B7684]">{event.likesCount}</span>
-                    </div>
-                  </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[13px] text-ink-sub">
+                  {event.writer && <span className="font-medium text-ink-body">{event.writer}</span>}
+                  <time dateTime={event.createdAt}>{formatDate(event.createdAt)}</time>
+                  <span className="flex items-center gap-1 tabular-nums">
+                    <Eye className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="sr-only">조회</span>
+                    {event.viewCount}
+                  </span>
                 </div>
 
-                <div className="h-px bg-[#F2F4F6] mb-5" />
+                <div className="h-px bg-line-subtle my-5" />
 
-                <div className="text-[#333D4B] text-sm leading-relaxed mb-4">
+                <div className="text-ink-body text-[15px] leading-[1.75] break-keep [overflow-wrap:anywhere]">
                   {content.map((line, index) => (
-                    <div key={index}>{line}</div>
+                    <p key={index} className="m-0 min-h-[1.75em]">
+                      {line}
+                    </p>
                   ))}
                 </div>
-
-                <p className="text-xs text-[#B0B8C1] mt-4">작성자: {event.writer}</p>
               </div>
-            </div>
+            </article>
           </div>
 
-          <div className="w-full z-[5] fixed md:static bottom-0 flex items-center bg-white/95 backdrop-blur-xl border-t border-[#F0F2F5] px-4 py-2 gap-2 shadow-[0_-4px_24px_rgba(0,0,0,0.06)]">
+          <div className={BOTTOM_BAR}>
             <button
-              onClick={handleStarClick}
-              className={`w-12 h-12 flex items-center justify-center rounded-xl transition-colors flex-shrink-0 ${
-                event.star ? 'bg-[#FFF0F1] hover:bg-[#FFE0E3]' : 'hover:bg-[#F2F4F6] active:bg-[#E5E8EB]'
-              }`}
+              type="button"
+              onClick={handleLikeClick}
+              aria-pressed={event.star}
+              aria-label={event.star ? '찜 해제' : '찜하기'}
+              className="shrink-0 h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-fill active:bg-fill-strong transition-colors"
             >
-              <img
-                loading="lazy"
-                src={
-                  event.star
-                    ? `${process.env.PUBLIC_URL}/icons/FilledBookmarkIcon.svg`
-                    : `${process.env.PUBLIC_URL}/icons/EmptyBookmarkIcon.svg`
-                }
-                alt="Bookmark"
-                className="w-6 h-6"
+              <Heart
+                key={event.star ? 'on' : 'off'}
+                className={cn(
+                  'w-[22px] h-[22px]',
+                  event.star ? 'fill-like text-like animate-like-pop' : 'text-ink-mute',
+                )}
+                strokeWidth={1.75}
+                aria-hidden="true"
               />
+              <span className="text-[11px] font-semibold text-ink-sub tabular-nums leading-none">
+                {event.likesCount}
+              </span>
             </button>
-            <div className="flex gap-2 flex-1">
-              <button
-                onClick={handleRedirect}
-                className="flex-1 h-12 text-sm text-[#3182F6] font-bold bg-[#EBF4FE] hover:bg-[#D6ECFE] active:bg-[#C5E4FD] border-none rounded-xl cursor-pointer flex justify-center items-center transition-colors"
+            <button
+              type="button"
+              onClick={handleCalendarClick}
+              className="flex-1 h-12 gap-1.5 text-[15px] text-primary font-bold bg-primary-soft hover:bg-primary-soft-hover border-none rounded-xl cursor-pointer flex justify-center items-center pressable"
+            >
+              <CalendarPlus className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
+              캘린더에 추가
+            </button>
+            {event.url && (
+              <a
+                href={event.url}
+                className="flex-1 h-12 gap-1.5 text-[15px] text-white font-bold bg-primary hover:bg-primary-hover active:bg-primary-pressed rounded-xl no-underline flex justify-center items-center pressable"
               >
                 사이트 바로가기
-              </button>
-              <button
-                onClick={handleCalendarClick}
-                className="flex-1 h-12 text-sm text-[#003876] font-bold bg-[#EEF3FA] hover:bg-[#D5E2F2] active:bg-[#C0D5EC] border-none rounded-xl cursor-pointer flex justify-center items-center transition-colors"
-              >
-                캘린더에 추가
-              </button>
-            </div>
+                <ExternalLink className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              </a>
+            )}
           </div>
 
           {isImageModalOpen && (
@@ -267,8 +269,6 @@ export default function EventDetailPage() {
             />
           )}
         </>
-      ) : (
-        <EventDetailSkeleton />
       )}
     </div>
   );

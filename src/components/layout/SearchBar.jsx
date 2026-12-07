@@ -8,63 +8,59 @@ const SearchBar = ({
   setEvents,
   setSavedKeyword,
   setHasMore,
+  placeholder = '검색어를 입력해 주세요',
 }) => {
   const [inputTerm, setInputTerm] = useState(keyword);
 
-  const handleSearchClick = async () => {
-    await Promise.all([
-      setPage && setPage(0),
-      setHasMore && setHasMore(true),
-      setEvents && setEvents([]),
-      setKeyword(inputTerm),
-      setSavedKeyword && setSavedKeyword(inputTerm),
-    ]);
+  const search = (term) => {
+    setPage?.(0);
+    setHasMore?.(true);
+    setEvents?.([]);
+    setKeyword(term);
+    setSavedKeyword?.(term);
   };
 
-  const handleClear = async () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    search(inputTerm);
+  };
+
+  const handleClear = () => {
     setInputTerm('');
-    await Promise.all([
-      setPage && setPage(0),
-      setHasMore && setHasMore(true),
-      setEvents && setEvents([]),
-      setKeyword(''),
-      setSavedKeyword && setSavedKeyword(''),
-    ]);
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleSearchClick();
-    }
+    search('');
   };
 
   return (
-    <div className="flex flex-col items-center justify-center px-5 pt-3 pb-3 w-full">
-      <div className="flex w-full h-12 flex-row justify-between items-center bg-[#F2F4F6] rounded-xl">
+    <form role="search" onSubmit={handleSubmit} className="w-full px-5 py-3">
+      <div className="flex w-full h-12 items-center bg-fill rounded-xl transition-shadow focus-within:ring-2 focus-within:ring-primary">
         <button
-          onClick={handleSearchClick}
-          className="ml-4 flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#E5E8EB] transition-colors"
+          type="submit"
+          aria-label="검색"
+          className="ml-1.5 shrink-0 flex items-center justify-center w-10 h-10 rounded-lg text-ink-mute hover:bg-fill-strong transition-colors"
         >
-          <Search size={24} className="text-[#8B95A1]" />
+          <Search className="w-5 h-5" strokeWidth={2} aria-hidden="true" />
         </button>
         <input
-          type="text"
+          type="search"
+          enterKeyHint="search"
           value={inputTerm}
           onChange={(e) => setInputTerm(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="검색어를 입력해 주세요"
-          className="flex-1 bg-transparent border-none outline-none text-sm font-medium mx-2 text-[#191F28] placeholder:text-[#B0B8C1] tracking-tight"
+          placeholder={placeholder}
+          aria-label="검색어"
+          className="flex-1 min-w-0 h-full bg-transparent border-none outline-none focus-visible:outline-none text-[15px] font-medium text-ink placeholder:text-ink-faint tracking-tight appearance-none [&::-webkit-search-cancel-button]:hidden"
         />
         {inputTerm && (
           <button
+            type="button"
             onClick={handleClear}
-            className="mr-4 flex items-center justify-center w-8 h-8 rounded-lg hover:bg-[#E5E8EB] transition-colors"
+            aria-label="검색어 지우기"
+            className="mr-1.5 shrink-0 flex items-center justify-center w-10 h-10 rounded-lg text-ink-mute hover:bg-fill-strong transition-colors"
           >
-            <X size={18} className="text-[#8B95A1]" />
+            <X className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
           </button>
         )}
       </div>
-    </div>
+    </form>
   );
 };
 

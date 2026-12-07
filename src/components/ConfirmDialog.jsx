@@ -17,9 +17,9 @@ export default function ConfirmDialog() {
     <Dialog open={open} onOpenChange={(isOpen) => { if (!isOpen) cancel(); }}>
       <DialogContent showCloseButton={false} className="max-w-xs px-6 py-6">
         <DialogHeader className="items-center text-center gap-1.5">
-          <DialogTitle className="text-base text-[#191F28]">{title}</DialogTitle>
+          <DialogTitle className="text-base text-ink">{title}</DialogTitle>
           {text && (
-            <DialogDescription className="text-sm text-[#6B7684] leading-relaxed">
+            <DialogDescription className="text-sm text-ink-sub leading-relaxed">
               {text}
             </DialogDescription>
           )}

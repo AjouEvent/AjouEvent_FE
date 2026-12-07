@@ -159,16 +159,16 @@ const phases = [
 
 const categoryConfig = {
   Backend: {
-    badge: 'bg-[#EBF4FE] text-[#3182F6]',
-    bullet: 'bg-[#3182F6]',
+    badge: 'bg-primary-soft text-primary',
+    bullet: 'bg-primary',
   },
   Frontend: {
-    badge: 'bg-[#E6FBF6] text-[#00B493]',
-    bullet: 'bg-[#00B493]',
+    badge: 'bg-success-soft text-success',
+    bullet: 'bg-success',
   },
   Infra: {
-    badge: 'bg-[#FEF3E2] text-[#E07A12]',
-    bullet: 'bg-[#E07A12]',
+    badge: 'bg-warning-soft text-warning',
+    bullet: 'bg-warning',
   },
 };
 
@@ -187,42 +187,42 @@ const VersionPage = () => {
                 <div
                   className={`relative z-10 w-4 h-4 rounded-full mt-3.5 flex-shrink-0 ${
                     phase.isCurrent
-                      ? 'bg-[#3182F6]'
-                      : 'bg-white border-2 border-[#C5CDD6]'
+                      ? 'bg-primary'
+                      : 'bg-white border-2 border-ink-faint'
                   }`}
                 >
                   {phase.isCurrent && (
-                    <span className="absolute inset-0 rounded-full bg-[#3182F6] animate-ping opacity-40" />
+                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-40" />
                   )}
                 </div>
-                {!isLast && <div className="w-px flex-1 bg-[#E5E8EB] mt-1.5" />}
+                {!isLast && <div className="w-px flex-1 bg-fill-strong mt-1.5" />}
               </div>
 
               <div className={`flex-1 ${!isLast ? 'pb-4' : ''}`}>
                 <div className="bg-white overflow-hidden">
-                  <div className={`px-4 pt-3 pb-2.5 rounded-md ${phase.isCurrent ? 'bg-[#EBF4FE]' : ''}`}>
+                  <div className={`px-4 pt-3 pb-2.5 rounded-md ${phase.isCurrent ? 'bg-primary-soft' : ''}`}>
                     <div className="flex items-center gap-2 mb-0.5">
                       <span
                         className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                           phase.isCurrent
-                            ? 'bg-[#3182F6] text-white'
-                            : 'bg-[#E5E8EB] text-[#6B7684]'
+                            ? 'bg-primary text-white'
+                            : 'bg-fill-strong text-ink-sub'
                         }`}
                       >
                         {phase.version}
                       </span>
                       <span
                         className={`text-[14px] font-semibold tracking-tight ${
-                          phase.isCurrent ? 'text-[#3182F6]' : 'text-[#191F28]'
+                          phase.isCurrent ? 'text-primary' : 'text-ink'
                         }`}
                       >
                         {phase.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#B0B8C1] font-medium">{phase.period}</p>
+                    <p className="text-[11px] text-ink-faint font-medium">{phase.period}</p>
                   </div>
 
-                  <div className="border-t border-[#F0F2F5]" />
+                  <div className="border-t border-line-subtle" />
 
                   <div>
                     {phase.categories.map((cat) => {
@@ -240,7 +240,7 @@ const VersionPage = () => {
                                 <div
                                   className={`w-1.5 h-1.5 rounded-full mt-[5px] flex-shrink-0 ${catConfig.bullet}`}
                                 />
-                                <span className="text-[12px] text-[#333D4B] leading-relaxed">
+                                <span className="text-[12px] text-ink-body leading-relaxed">
                                   {item}
                                 </span>
                               </li>

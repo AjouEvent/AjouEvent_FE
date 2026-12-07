@@ -3,57 +3,49 @@ import TabBar from '../../components/layout/TabBar';
 import NotificationList from './NotificationList';
 import { readAllNotifications } from '../../services/api/notification';
 import dialog from '../../utils/dialog';
+import SegmentedTabs from '../../components/SegmentedTabs';
 
 const NotificationPage = () => {
   const [currentTab, setCurrentTab] = useState('topic');
   const [notifications, setNotifications] = useState(0);
 
   const handleReadAllNotifications = async () => {
-    const confirmed = await dialog.confirm('알림 읽음 처리', '정말 모든 알림을 읽음 처리할까요?');
+    const confirmed = await dialog.confirm('모든 알림을 읽음으로 표시할까요?', '읽지 않은 알림 표시가 모두 사라집니다.');
     if (!confirmed) return;
     try {
       await readAllNotifications();
-      dialog.success('읽음 처리 완료', '모든 알림을 읽음 처리했습니다.');
+      dialog.success('모두 읽음으로 표시했어요');
       setNotifications((prev) => prev + 1);
     } catch (error) {
       console.error('Error reading all notifications:', error);
-      dialog.error('오류', '알림 읽음 처리 중 오류가 발생했습니다.');
+      dialog.error('읽음으로 표시하지 못했어요', '잠시 후 다시 시도해 주세요.');
     }
   };
 
-  const handleTabChange = (tab) => setCurrentTab(tab);
-
   return (
-    <div className="flex flex-col items-center justify-start w-full min-h-screen bg-surface">
+    <div className="flex flex-col items-center justify-start w-full min-h-[100dvh] bg-white">
       <TabBar
         Title="알림"
         RightComponent={
           <button
             onClick={handleReadAllNotifications}
-            className="border border-[#D5E2F2] text-[#003876] bg-[#EEF3FA] hover:bg-[#D5E2F2] active:bg-[#C0D5EC] px-3.5 py-1.5 text-xs font-bold rounded-xl cursor-pointer transition-colors"
+            type="button"
+            className="h-9 px-3 text-sm font-semibold text-primary bg-transparent hover:bg-primary-soft active:bg-primary-soft-hover border-none rounded-lg cursor-pointer transition-colors"
           >
             모두 읽음
           </button>
         }
       />
 
-      <div className="flex w-full bg-white px-4 py-2.5 border-b border-[#F0F2F5]">
-        <div className="flex w-full bg-[#F2F4F6] rounded-xl p-1 gap-1">
-          {['topic', 'keyword'].map((tab) => (
-            <button
-              key={tab}
-              onClick={() => handleTabChange(tab)}
-              className={`flex-1 py-2 text-center text-sm border-none cursor-pointer transition-all rounded-lg font-semibold ${
-                currentTab === tab
-                  ? 'bg-white text-[#191F28] shadow-sm'
-                  : 'bg-transparent text-[#B0B8C1] hover:text-[#6B7684]'
-              }`}
-            >
-              {tab === 'topic' ? '구독 알림' : '키워드 알림'}
-            </button>
-          ))}
-        </div>
-      </div>
+      <SegmentedTabs
+        label="알림 종류"
+        value={currentTab}
+        onChange={setCurrentTab}
+        tabs={[
+          { key: 'topic', label: '구독 알림' },
+          { key: 'keyword', label: '키워드 알림' },
+        ]}
+      />
 
       {currentTab === 'topic' ? (
         <NotificationList

@@ -25,7 +25,8 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Claude Code
-.claude/
+# Claude Code: 스킬·에이전트·공용 설정은 공유하고 개인 설정만 제외한다
+.claude/settings.local.json
+.claude/worktrees/
 
 CLAUDE.md

@@ -1,4 +1,5 @@
-import EventCard, { EventCardSkeleton } from '../../components/EventCard';
+import EventCard from '../../components/EventCard';
+import ListStatus from '../../components/ListStatus';
 
 const SubscribeEvent = ({ events, bottomRef, loading, hasMore, isError }) => {
   return (
@@ -17,23 +18,13 @@ const SubscribeEvent = ({ events, bottomRef, loading, hasMore, isError }) => {
         />
       ))}
       <div ref={bottomRef} style={{ height: '1px' }} />
-      {loading && (
-        <>
-          <EventCardSkeleton />
-          <EventCardSkeleton />
-          <EventCardSkeleton />
-        </>
-      )}
-      {!loading && !hasMore && events.length === 0 && (
-        <div className="flex justify-center items-center w-full text-sm text-[#B0B8C1] font-medium p-12">
-          불러올 이벤트가 없습니다.
-        </div>
-      )}
-      {isError && (
-        <div className="flex justify-center items-center w-full text-sm text-[#F04452] font-medium p-6">
-          서버 에러
-        </div>
-      )}
+      <ListStatus
+        loading={loading}
+        isError={isError}
+        isEmpty={!hasMore && events.length === 0}
+        emptyTitle="구독한 게시판에 새 글이 없어요"
+        emptyDescription="구독 설정에서 관심 있는 게시판을 추가해 보세요."
+      />
     </div>
   );
 };

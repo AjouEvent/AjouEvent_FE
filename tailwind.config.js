@@ -4,61 +4,64 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        /* 값은 src/index.css 의 :root 토큰에서만 정의한다 */
+        canvas: 'rgb(var(--canvas) / <alpha-value>)',
+        card: { DEFAULT: 'rgb(var(--card) / <alpha-value>)', foreground: 'rgb(var(--ink) / <alpha-value>)' },
+        fill: {
+          DEFAULT: 'rgb(var(--fill) / <alpha-value>)',
+          subtle: 'rgb(var(--fill-subtle) / <alpha-value>)',
+          strong: 'rgb(var(--fill-strong) / <alpha-value>)',
+        },
+        ink: {
+          DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+          body: 'rgb(var(--ink-body) / <alpha-value>)',
+          sub: 'rgb(var(--ink-sub) / <alpha-value>)',
+          mute: 'rgb(var(--ink-mute) / <alpha-value>)',
+          faint: 'rgb(var(--ink-faint) / <alpha-value>)',
+        },
+        line: { DEFAULT: 'rgb(var(--line) / <alpha-value>)', subtle: 'rgb(var(--line-subtle) / <alpha-value>)' },
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
+          hover: 'rgb(var(--primary-hover) / <alpha-value>)',
+          pressed: 'rgb(var(--primary-pressed) / <alpha-value>)',
+          soft: 'rgb(var(--primary-soft) / <alpha-value>)',
+          'soft-hover': 'rgb(var(--primary-soft-hover) / <alpha-value>)',
+          foreground: 'rgb(var(--primary-foreground) / <alpha-value>)',
         },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
-        },
-        destructive: {
-          DEFAULT: 'hsl(var(--destructive))',
-          foreground: 'hsl(var(--destructive-foreground))',
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
-        },
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
-        },
-        /* Ajou University Brand */
         ajou: {
-          navy: '#003876',
-          'navy-dark': '#002557',
-          'navy-light': '#1a4f8a',
-          50: '#EEF3FA',
-          100: '#D5E2F2',
+          DEFAULT: 'rgb(var(--ajou) / <alpha-value>)',
+          50: 'rgb(var(--ajou-50) / <alpha-value>)',
+          100: 'rgb(var(--ajou-100) / <alpha-value>)',
+          200: 'rgb(var(--ajou-200) / <alpha-value>)',
         },
-        surface: '#F5F6F8',
-        /* Toss Design System */
-        toss: {
-          blue: '#3182F6',
-          bg: '#F9FAFB',
-          card: '#FFFFFF',
-          title: '#191F28',
-          body: '#333D4B',
-          secondary: '#6B7684',
-          disabled: '#B0B8C1',
-          border: '#E5E8EB',
-          red: '#F04452',
-          green: '#00B493',
-          'input-bg': '#F2F4F6',
-          'blue-light': '#EBF4FE',
+        danger: {
+          DEFAULT: 'rgb(var(--danger) / <alpha-value>)',
+          hover: 'rgb(var(--danger-hover) / <alpha-value>)',
+          soft: 'rgb(var(--danger-soft) / <alpha-value>)',
+          'soft-hover': 'rgb(var(--danger-soft-hover) / <alpha-value>)',
         },
+        success: { DEFAULT: 'rgb(var(--success) / <alpha-value>)', soft: 'rgb(var(--success-soft) / <alpha-value>)' },
+        warning: { DEFAULT: 'rgb(var(--warning) / <alpha-value>)', soft: 'rgb(var(--warning-soft) / <alpha-value>)' },
+        like: 'rgb(var(--like) / <alpha-value>)',
+
+        /* components/ui (Radix 기반) 가 쓰는 이름. 위 토큰을 가리키는 별칭이다 */
+        background: 'rgb(var(--canvas) / <alpha-value>)',
+        foreground: 'rgb(var(--ink) / <alpha-value>)',
+        border: 'rgb(var(--line) / <alpha-value>)',
+        input: 'rgb(var(--fill) / <alpha-value>)',
+        ring: 'rgb(var(--primary) / <alpha-value>)',
+        popover: { DEFAULT: 'rgb(var(--card) / <alpha-value>)', foreground: 'rgb(var(--ink) / <alpha-value>)' },
+        secondary: { DEFAULT: 'rgb(var(--primary-soft) / <alpha-value>)', foreground: 'rgb(var(--primary) / <alpha-value>)' },
+        destructive: { DEFAULT: 'rgb(var(--danger) / <alpha-value>)', foreground: 'rgb(var(--primary-foreground) / <alpha-value>)' },
+        muted: { DEFAULT: 'rgb(var(--fill) / <alpha-value>)', foreground: 'rgb(var(--ink-sub) / <alpha-value>)' },
+        accent: { DEFAULT: 'rgb(var(--fill) / <alpha-value>)', foreground: 'rgb(var(--ink) / <alpha-value>)' },
       },
       keyframes: {
+        'like-pop': {
+          '0%': { transform: 'scale(1)' },
+          '40%': { transform: 'scale(1.25)' },
+          '100%': { transform: 'scale(1)' },
+        },
         'dropdown-in': {
           '0%': { opacity: '0', transform: 'scale(0.95) translateY(-4px)' },
           '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
@@ -77,6 +80,7 @@ module.exports = {
         },
       },
       animation: {
+        'like-pop': 'like-pop 0.3s ease-out',
         'dropdown-in': 'dropdown-in 0.15s ease-out',
         'dropdown-out': 'dropdown-out 0.12s ease-in forwards',
         'accordion-down': 'accordion-down 0.2s ease-out',

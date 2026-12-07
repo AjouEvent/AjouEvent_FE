@@ -4,7 +4,6 @@ import NavigationBar from '../../components/layout/NavigationBar';
 import HelpBox from '../../components/layout/HelpBox';
 import GetUserPermission from '../../services/fcm/GetUserPermission';
 import { registerFcmToken } from '../../services/api/fcm';
-import LocationBar from '../../components/layout/LocationBar';
 import HomeBanner from './HomeBanner';
 import HomeHotEvent from './HomeHotEvent';
 import DailyModal from '../../components/DailyModal';
@@ -124,30 +123,30 @@ export default function HomePage() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-[#F9FAFB] overflow-hidden">
+    <div className="h-[100dvh] flex flex-col bg-white overflow-hidden">
       {showInstallPrompt && (
         <div className="fixed z-[1000] left-0 top-0 w-full h-full flex justify-center items-center bg-black/50">
           <div className="flex flex-col items-center bg-white px-6 py-8 w-[85%] max-w-[400px] rounded-2xl shadow-lg">
             <img
               src={`${process.env.PUBLIC_URL}/logo196.png`}
-              alt="Modal"
+              alt=""
               className="w-20 h-20 rounded-2xl mb-5"
             />
-            <h2 className="text-[#191F28] text-xl font-bold mb-2 text-center tracking-tight">
+            <h2 className="text-ink text-xl font-bold mb-2 text-center tracking-tight">
               AjouEvent를 설치하고<br />공지사항 알림을 받아보세요!
             </h2>
-            <p className="text-sm text-[#6B7684] mb-6 text-center leading-relaxed">
+            <p className="text-sm text-ink-sub mb-6 text-center leading-relaxed">
               앱에서 공지사항, 키워드 구독을 통해<br />푸시 알림을 받을 수 있어요.
             </p>
             <button
               onClick={handleInstallClick}
-              className="w-full py-3.5 bg-[#3182F6] hover:bg-[#1B6EE8] text-white rounded-xl font-bold text-base border-none cursor-pointer transition-colors"
+              className="w-full py-3.5 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-base border-none cursor-pointer transition-colors"
             >
               설치하기
             </button>
             <button
               onClick={handleCloseModal}
-              className="mt-4 text-[#B0B8C1] cursor-pointer text-sm bg-transparent border-none hover:text-[#6B7684] transition-colors"
+              className="mt-4 text-ink-faint cursor-pointer text-sm bg-transparent border-none hover:text-ink-sub transition-colors"
             >
               나중에 설치
             </button>
@@ -156,25 +155,25 @@ export default function HomePage() {
       )}
 
       {showPushNotificationPrompt && (
-        <div className="flex flex-col items-center justify-center min-h-screen w-screen fixed top-0 left-0 bg-white text-[#191F28] z-[1000] p-6 text-center">
+        <div className="flex flex-col items-center justify-center min-h-screen w-screen fixed top-0 left-0 bg-white text-ink z-[1000] p-6 text-center">
           <img
-            alt="알람"
+            alt=""
             src={`${process.env.PUBLIC_URL}/icons/notiOn.svg`}
             className="w-20 h-20 mb-6"
           />
           <h1 className="text-2xl font-bold tracking-tight mb-3">푸시 알림 받기</h1>
-          <p className="text-sm text-[#6B7684] leading-relaxed mb-8">
+          <p className="text-sm text-ink-sub leading-relaxed mb-8">
             푸시 알림을 설정하고 각종 공지사항,<br />키워드 알림을 받아보세요!
           </p>
           <button
             onClick={handleAllowNotifications}
-            className="w-full max-w-[300px] bg-[#3182F6] hover:bg-[#1B6EE8] text-white py-4 text-base font-bold border-none rounded-xl cursor-pointer transition-colors"
+            className="w-full max-w-[300px] bg-primary hover:bg-primary-hover text-white py-4 text-base font-bold border-none rounded-xl cursor-pointer transition-colors"
           >
             알림 받기
           </button>
           <button
             onClick={() => setShowPushNotificationPrompt(false)}
-            className="mt-4 text-[#B0B8C1] cursor-pointer text-sm bg-transparent border-none hover:text-[#6B7684] transition-colors"
+            className="mt-4 text-ink-faint cursor-pointer text-sm bg-transparent border-none hover:text-ink-sub transition-colors"
           >
             나중에 받을게요
           </button>
@@ -182,18 +181,25 @@ export default function HomePage() {
       )}
 
       <HelpBox />
-      <main className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden">
-        <div className="w-full md:w-2/5 bg-white flex-shrink-0 md:flex-shrink md:overflow-hidden border-b md:border-b-0 md:border-r border-[#F0F2F5]">
+      <main className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden bg-white">
+        <div className="w-full md:w-2/5 flex-shrink-0 md:flex-shrink md:overflow-hidden md:border-r border-line-subtle">
           <HomeBanner images={bannerImages} />
         </div>
-        <div className="w-full md:w-3/5 bg-white flex flex-col md:overflow-hidden">
-          <LocationBar location="이번주 인기글" />
+        <section
+          aria-labelledby="home-popular-heading"
+          className="w-full md:w-3/5 flex flex-col md:overflow-hidden pb-20"
+        >
+          <h2
+            id="home-popular-heading"
+            className="m-0 px-5 pt-6 pb-2 text-ink text-[19px] font-bold tracking-tight"
+          >
+            이번 주 인기 글
+          </h2>
           <div className="md:flex-1 md:overflow-y-auto md:min-h-0">
             <HomeHotEvent />
           </div>
-        </div>
+        </section>
       </main>
-      <div className="h-16 flex-shrink-0" />
       <NavigationBar />
       {showModal && <DailyModal onClose={handleCloseModal} />}
     </div>

@@ -59,7 +59,7 @@ export default function PasswordConfirmationPage() {
         <div className="flex items-center gap-3 py-4 mb-2">
           <button
             onClick={() => navigate('/mypage')}
-            className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-[#F2F4F6] transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-xl hover:bg-fill transition-colors"
           >
             <img
               loading="lazy"
@@ -68,28 +68,28 @@ export default function PasswordConfirmationPage() {
               className="w-5 aspect-square object-contain"
             />
           </button>
-          <span className="text-[#191F28] text-lg font-bold tracking-tight">마이페이지</span>
+          <span className="text-ink text-lg font-bold tracking-tight">마이페이지</span>
         </div>
 
-        <h2 className="text-[#191F28] text-xl font-bold tracking-tight mb-8">비밀번호 재확인</h2>
+        <h2 className="text-ink text-xl font-bold tracking-tight mb-8">비밀번호 재확인</h2>
 
         <form onSubmit={handleSignIn} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[#6B7684] text-xs font-semibold">이메일</label>
+            <label className="text-ink-sub text-xs font-semibold">이메일</label>
             <input
               type="text"
               placeholder="example@ajou.ac.kr"
               value={email}
               readOnly
-              className="w-full h-12 px-4 bg-[#F2F4F6] rounded-xl text-sm text-[#B0B8C1] outline-none border-0 cursor-default"
+              className="w-full h-12 px-4 bg-fill rounded-xl text-sm text-ink-faint outline-none border-0 cursor-default"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-[#6B7684] text-xs font-semibold">비밀번호</label>
+              <label className="text-ink-sub text-xs font-semibold">비밀번호</label>
               {passwordError && (
-                <span className="text-[#F04452] text-xs">{passwordError}</span>
+                <span className="text-danger text-xs">{passwordError}</span>
               )}
             </div>
             <div className="relative flex items-center">
@@ -98,7 +98,7 @@ export default function PasswordConfirmationPage() {
                 placeholder="비밀번호"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-12 pl-4 pr-12 bg-[#F2F4F6] rounded-xl text-sm text-[#191F28] outline-none border-0 focus:ring-2 focus:ring-[#3182F6] transition-all"
+                className="w-full h-12 pl-4 pr-12 bg-fill rounded-xl text-sm text-ink outline-none border-0 focus:ring-2 focus:ring-primary transition-all"
               />
               <button
                 type="button"
@@ -107,7 +107,7 @@ export default function PasswordConfirmationPage() {
               >
                 <FontAwesomeIcon
                   icon={isPasswordVisible ? faEye : faEyeSlash}
-                  className="text-[#B0B8C1]"
+                  className="text-ink-faint"
                 />
               </button>
             </div>
@@ -115,7 +115,7 @@ export default function PasswordConfirmationPage() {
 
           <button
             type="submit"
-            className="w-full h-14 bg-[#3182F6] hover:bg-[#1B6EE8] text-white rounded-xl font-bold text-base border-none cursor-pointer mt-4 transition-colors"
+            className="w-full h-14 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-base border-none cursor-pointer mt-4 transition-colors"
           >
             다음
           </button>

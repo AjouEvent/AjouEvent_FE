@@ -1,11 +1,14 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ChevronLeft } from 'lucide-react';
 
-const TabBar = ({ Title, RightComponent }) => {
+const TabBar = ({ Title, RightComponent, onBack }) => {
   const navigate = useNavigate();
 
-  const arrowBackClicked = () => {
-    if (window.history.length > 1) {
+  const handleBack = () => {
+    if (onBack) {
+      onBack();
+    } else if (window.history.length > 1) {
       window.history.back();
     } else {
       navigate('/event');
@@ -13,23 +16,20 @@ const TabBar = ({ Title, RightComponent }) => {
   };
 
   return (
-    <div className="w-full flex items-center justify-between px-4 py-1.5 bg-white border-b border-[#F0F2F5]">
-      <div className="flex items-center gap-2">
+    <header className="sticky top-0 z-10 w-full h-14 shrink-0 flex items-center justify-between pl-2 pr-4 bg-white/95 backdrop-blur-xl border-b border-line-subtle">
+      <div className="flex items-center gap-0.5 min-w-0">
         <button
-          onClick={arrowBackClicked}
-          className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-[#F2F4F6] active:bg-[#E5E8EB] transition-colors"
+          type="button"
+          onClick={handleBack}
+          aria-label="뒤로 가기"
+          className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-ink-body hover:bg-fill active:bg-fill-strong transition-colors"
         >
-          <img
-            loading="lazy"
-            src={`${process.env.PUBLIC_URL}/icons/arrow_back.svg`}
-            alt="뒤로가기"
-            className="w-5 h-5 object-contain opacity-70"
-          />
+          <ChevronLeft className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
         </button>
-        <span className="text-[#191F28] text-[17px] font-bold tracking-tight">{Title}</span>
+        <h1 className="m-0 text-ink text-[17px] font-bold tracking-tight truncate">{Title}</h1>
       </div>
-      <div className="flex items-center">{RightComponent}</div>
-    </div>
+      {RightComponent && <div className="flex items-center shrink-0">{RightComponent}</div>}
+    </header>
   );
 };
 
