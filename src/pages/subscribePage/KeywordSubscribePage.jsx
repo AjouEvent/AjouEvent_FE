@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import TabBar from '../../components/layout/TabBar';
-import NavigationBar from '../../components/layout/NavigationBar';
 import { toast } from 'sonner';
 import { getTopicSubscriptionsStatus, getUserKeywords, subscribeKeyword, unsubscribeKeyword } from '../../services/api/subscription';
 import useSubscriptionStore from '../../store/useSubscriptionStore';
@@ -283,7 +282,6 @@ export default function KeywordSubscribePage() {
       ) : (
         <LoginRequired description="로그인하면 원하는 키워드가 들어간 새 글 알림을 받을 수 있어요." />
       )}
-      <NavigationBar />
     </div>
   );
 }

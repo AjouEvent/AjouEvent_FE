@@ -74,7 +74,7 @@ const LoginSuccess = () => {
   }, [location, navigate]);
 
   return (
-    <div className="w-full h-screen flex justify-center items-center text-black text-[26px] font-bold">
+    <div className="w-full min-h-[100dvh] flex justify-center items-center text-ink text-[26px] font-bold">
       로그인 중
       <div className="w-[20%] h-auto flex justify-center items-center">
         <img src="Spinner.gif" alt="loading" className="w-1/2 h-1/2" />

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { registerInfo } from '../../services/api/user';
-import NavigationBar from '../../components/layout/NavigationBar';
 
 const departmentList = [
   '간호학과','건설시스템공학과','건축학과','경영인텔리전스학과','경영학과','경제학과',
@@ -45,7 +44,7 @@ export default function RegisterMemberInfoPage() {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white w-full overflow-x-hidden">
-      <div className="flex flex-col min-h-screen bg-white px-5 pt-10 pb-10">
+      <div className="flex flex-col min-h-[100dvh] bg-white px-5 pt-10 pb-10">
         <h1 className="text-ink text-2xl font-bold tracking-tight mb-8">학과 등록</h1>
 
         <form onSubmit={handleMajorSubmit} className="flex flex-col gap-4">
@@ -127,7 +126,6 @@ export default function RegisterMemberInfoPage() {
           </>
         )}
       </div>
-      <NavigationBar />
     </div>
   );
 }

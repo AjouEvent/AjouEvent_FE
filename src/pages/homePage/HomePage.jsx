@@ -155,7 +155,7 @@ export default function HomePage() {
       )}
 
       {showPushNotificationPrompt && (
-        <div className="flex flex-col items-center justify-center min-h-screen w-screen fixed top-0 left-0 bg-white text-ink z-[1000] p-6 text-center">
+        <div className="flex flex-col items-center justify-center min-h-[100dvh] w-screen fixed top-0 left-0 bg-white text-ink z-[1000] p-6 text-center">
           <img
             alt=""
             src={`${process.env.PUBLIC_URL}/icons/notiOn.svg`}

@@ -20,6 +20,7 @@ description: AjouEvent 화면 규칙. 화면·컴포넌트의 모양, 색상 토
 - 글자색 선택: 제목 `ink`, 본문 `ink-body`, 보조 설명 `ink-sub`, 시각·개수 `ink-mute`, placeholder·비활성 `ink-faint`.
 - 읽어야 하는 글자는 `ink-sub` 이상으로 쓴다. 일반 글자는 대비 4.5:1, 큰 글자(약 24px 이상 또는 굵은 18.5px 이상)는 3:1 이 기준이다(WCAG 2.2 1.4.3). `ink-mute` 는 3.1:1, `ink-faint` 는 2:1 이다.
 - `ajou` 네이비는 서비스 이름과 알림 출처 표시에만 쓴다. 동작을 유도하는 색은 `primary` 다.
+- `primary` 는 흰 바탕 글자로 3.6:1 이라 읽어야 하는 파란 글자(부제, 배지 글자)에는 `primary-ink`(흰 바탕 5.8:1, `primary-soft` 위 5.2:1)를 쓴다.
 
 ## 글자와 간격
 
@@ -59,15 +60,16 @@ description: AjouEvent 화면 규칙. 화면·컴포넌트의 모양, 색상 토
 | 글·알림 한 줄, 넓은 화면의 넓은 목록·홈 격자 | `components/EventCard`(`wide`, `grid`), `EventCardSkeleton`, `EVENT_GRID` |
 | 빈 화면·오류·안내 | `components/StateMessage` |
 | 무한 스크롤 목록의 로딩·오류·빈 상태 | `components/ListStatus` |
-| 로그인이 필요한 화면 | `components/LoginRequired` |
+| 로그인이 필요한 화면 (찜·구독·프로필의 로그아웃 상태) | `components/LoginRequired` |
 | 두 보기 전환 | `components/SegmentedTabs` |
 | 버튼·입력·배지·대화상자 | `components/ui/*` (Radix 기반) |
 | 확인 대화상자·토스트 | `utils/dialog` |
 
 ## 화면 구조
 
-- 넓은 화면에서 앱은 가운데 단으로 보인다(`index.css` 의 `#root`). 기본 폭은 `max-w-app`(768px)이다. 글 목록 화면(홈·검색·찜·구독)은 최상위 요소에 `layout-wide` 를 주어 `max-w-wide`(1248px)로 넓히고, lg 이상에서 홈의 인기 글만 `EVENT_GRID` 와 `<EventCard grid>` 로 3열 사진 카드 격자로 보여 준다. 검색·찜·구독은 한 줄 목록을 유지하고 `<EventCard wide>` 로 사진(200×125px)과 요약 두 줄을 키운다. 글 상세·설정·로그인 화면은 768px 단에 둔다. 단의 경계에 선이나 바탕색을 두지 않는다. 화면 아래 `fixed` 막대는 바탕과 윗선을 화면 끝까지 깔고 안쪽 내용만 `max-w-app mx-auto` 로 가운데 둔다.
+- 넓은 화면에서 앱은 가운데 단으로 보인다(`index.css` 의 `#root`). 기본 폭은 `max-w-app`(768px)이다. 하단 내비게이션이 있는 탭 화면(홈·검색·찜·구독·프로필)은 최상위 요소에 `layout-wide` 를 주어 `max-w-wide`(1248px)로 넓히고, 탭을 넘겨도 폭이 바뀌지 않게 한다. 탭 화면의 틀은 바깥 `layout-wide` → 안쪽 `pb-20` → `NavigationBar` 순서로 맞추고, 구역은 회색 띠 대신 1px 선(`border-line-subtle`)으로 나눈다. 그중 lg 이상에서 홈의 인기 글만 `EVENT_GRID` 와 `<EventCard grid>` 로 3열 사진 카드 격자로 보여 준다. 검색·찜·구독은 한 줄 목록을 유지하고 `<EventCard wide>` 로 사진(200×125px)과 요약 두 줄을 키운다. 글 상세·Tech 글·설정 하위 화면(FAQ 등)·로그인 화면은 768px 단에 둔다. 단의 경계에 선이나 바탕색을 두지 않는다. 화면 아래 `fixed` 막대는 바탕과 윗선을 화면 끝까지 깔고 안쪽 내용만 `max-w-app mx-auto` 로 가운데 둔다.
 - 화면 높이는 `100dvh` 를 쓴다. `100vh` 는 모바일 주소창 높이만큼 넘친다.
 - 하단 고정 요소는 `env(safe-area-inset-bottom)` 만큼 아래 여백을 준다.
-- 하단 내비게이션이 있는 화면은 본문 아래에 `pb-20` 을 둔다.
+- 하단 내비게이션(`NavigationBar`)은 탭 화면 다섯 개(홈·검색·찜·구독·프로필)와 로그인 화면에만 둔다. 뒤로 가기 상단 바(`TabBar`)가 있는 하위 화면과 가입 절차 화면에는 두지 않는다.
+- 하단 내비게이션이 있는 화면은 본문 아래에 `pb-20` 을 둔다. 하단 내비게이션이 없는 화면은 `pb-10` 이다.
 - 데이터를 기다리는 동안에는 최종 모양과 같은 크기의 스켈레톤을 보여 준다. 화면이 밀리지 않아야 한다(CLS 0.1 이하).

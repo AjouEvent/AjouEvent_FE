@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import TabBar from '../../components/layout/TabBar';
-import NavigationBar from '../../components/layout/NavigationBar';
 import { Input } from '../../components/ui/input';
 import { Button } from '../../components/ui/button';
 import { updateMember } from '../../services/api/user';
@@ -45,7 +44,7 @@ export default function ProfileModificationPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-start bg-white h-screen overflow-x-hidden">
+    <div className="flex flex-col items-center justify-start bg-white min-h-[100dvh] overflow-x-hidden">
       <TabBar Title="회원정보 수정" onBack={arrowBackClicked} />
       <div className="flex flex-col w-full bg-white px-5 pt-4">
 
@@ -96,7 +95,6 @@ export default function ProfileModificationPage() {
           회원 탈퇴하기
         </button>
       </div>
-      <NavigationBar />
     </div>
   );
 }

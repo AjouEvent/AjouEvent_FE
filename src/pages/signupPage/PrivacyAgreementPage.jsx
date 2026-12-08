@@ -68,7 +68,7 @@ export default function PrivacyAgreementPage() {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white overflow-x-hidden">
-      <div className="flex flex-col min-h-screen bg-white px-8 py-12">
+      <div className="flex flex-col min-h-[100dvh] bg-white px-5 py-12">
         <h1 className="text-ink text-2xl font-bold tracking-tight mb-2">
           AjouEvent 서비스 이용 약관에<br />동의해주세요
         </h1>

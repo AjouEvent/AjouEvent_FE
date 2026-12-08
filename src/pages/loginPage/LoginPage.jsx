@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white w-full h-full">
-      <div className="bg-white flex flex-col h-screen w-full items-center justify-center">
+      <div className="bg-white flex flex-col min-h-[100dvh] w-full items-center justify-center">
         {isLoading && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center text-white text-base font-medium z-[1000]">
             알림 서비스 등록 중 ...
