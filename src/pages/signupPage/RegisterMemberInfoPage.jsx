@@ -28,10 +28,10 @@ export default function RegisterMemberInfoPage() {
     if (!major) { setHasError(true); return; }
     try {
       await registerInfo({ major });
-      toast.success('학과 등록 성공', { description: '구독 페이지로 이동합니다.' });
+      toast.success('학과를 등록했어요', { description: '구독 화면으로 이동할게요.' });
       navigate('/subscribe', { state: { showGuide: true } });
     } catch (error) {
-      toast.error('등록 실패', { description: '학과 등록 중 문제가 발생했습니다.' });
+      toast.error('학과를 등록하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
       console.error(error);
     }
   };

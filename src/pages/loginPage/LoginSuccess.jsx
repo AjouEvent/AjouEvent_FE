@@ -35,7 +35,7 @@ const LoginSuccess = () => {
             localStorage.setItem(STORAGE_KEYS.NAME, name);
             localStorage.setItem(STORAGE_KEYS.MAJOR, major);
 
-            toast.success('로그인 성공');
+            toast.success('로그인했어요');
 
             if (isNewMember) {
               navigate('/privacy-agreement');
@@ -47,25 +47,25 @@ const LoginSuccess = () => {
           if (error.response) {
             if (error.response.status === 400) {
               console.error('잘못된 인가 코드:', error.response.data);
-              toast.error('로그인 실패', { description: error.response.data?.message });
+              toast.error('로그인하지 못했어요', { description: error.response.data?.message });
             } else {
               console.error('응답 에러:', error.response.data);
-              toast.warning(error.response.data?.message ?? '로그인 중 오류가 발생했습니다.');
+              toast.warning(error.response.data?.message ?? '로그인 중 문제가 생겼어요.');
             }
             navigate('/login');
           } else if (error.request) {
             console.error('응답 없음:', error.request);
-            toast.warning('서버 응답이 없습니다.');
+            toast.warning('서버가 응답하지 않아요. 잠시 뒤 다시 시도해 주세요.');
             navigate('/login');
           } else {
             console.error('요청 설정 에러:', error.message);
-            toast.warning('요청 설정 에러: ' + error.message);
+            toast.warning('로그인 요청을 보내지 못했어요.');
             navigate('/login');
           }
         }
       } else {
         console.error('Missing URL parameters');
-        toast.warning('Missing URL parameters');
+        toast.warning('로그인 정보가 없어요. 다시 로그인해 주세요.');
         navigate('/login');
       }
     };

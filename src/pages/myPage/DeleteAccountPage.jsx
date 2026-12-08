@@ -21,9 +21,9 @@ export default function DeleteAccountPage() {
     try {
       await resetTopicSubscriptions();
       setIsTopicReset(true);
-      toast.success('성공', { description: '구독한 게시판을 초기화했어요.' });
+      toast.success('구독한 게시판을 초기화했어요');
     } catch (error) {
-      toast.error('실패', { description: '게시판을 초기화하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
+      toast.error('게시판을 초기화하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsLoadingTopic(false);
     }
@@ -34,9 +34,9 @@ export default function DeleteAccountPage() {
     try {
       await resetKeywordSubscriptions();
       setIsKeywordReset(true);
-      toast.success('성공', { description: '구독한 키워드를 초기화했어요.' });
+      toast.success('구독한 키워드를 초기화했어요');
     } catch (error) {
-      toast.error('실패', { description: '키워드를 초기화하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
+      toast.error('키워드를 초기화하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsLoadingKeyword(false);
     }
@@ -47,13 +47,13 @@ export default function DeleteAccountPage() {
       try {
         await deleteUser();
         clearAuth();
-        toast.success('탈퇴 완료', { description: '그동안 아주이벤트를 써 주셔서 고마워요.' });
+        toast.success('탈퇴했어요', { description: '그동안 아주이벤트를 써 주셔서 고마워요.' });
         navigate('/login');
       } catch (error) {
-        toast.error('실패', { description: '탈퇴하지 못했어요. 잠시 뒤 다시 시도해 주세요.' });
+        toast.error('탈퇴하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
       }
     } else {
-      toast.warning('알림', { description: '게시판과 키워드를 초기화하고 탈퇴 사유를 골라야 탈퇴할 수 있어요.' });
+      toast.warning('아직 탈퇴할 수 없어요', { description: '게시판과 키워드를 초기화하고 탈퇴 사유를 골라 주세요.' });
     }
   };
 

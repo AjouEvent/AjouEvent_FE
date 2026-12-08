@@ -25,7 +25,7 @@ export default function ProfileModificationPage() {
 
   const handleSave = async () => {
     if (!name.trim()) {
-      toast.warning('이름을 입력해주세요.');
+      toast.warning('이름을 입력해 주세요.');
       return;
     }
 
@@ -34,10 +34,10 @@ export default function ProfileModificationPage() {
       await updateMember({ name: name.trim(), major: major.trim() });
       localStorage.setItem(STORAGE_KEYS.NAME, name.trim());
       localStorage.setItem(STORAGE_KEYS.MAJOR, major.trim());
-      toast.success('수정 완료', { description: '회원정보가 수정되었습니다.' });
+      toast.success('회원정보를 수정했어요');
       navigate('/mypage');
     } catch {
-      toast.error('수정 실패', { description: '회원정보 수정에 실패했습니다.' });
+      toast.error('회원정보를 수정하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsLoading(false);
     }
@@ -66,7 +66,7 @@ export default function ProfileModificationPage() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="이름을 입력해주세요"
+            placeholder="이름을 입력해 주세요"
           />
         </div>
 
@@ -76,7 +76,7 @@ export default function ProfileModificationPage() {
             type="text"
             value={major}
             onChange={(e) => setMajor(e.target.value)}
-            placeholder="학과를 입력해주세요"
+            placeholder="학과를 입력해 주세요"
           />
         </div>
 

@@ -109,11 +109,11 @@ function NavigationBar() {
         <PWAPrompt
           promptOnVisit={1}
           timesToShow={1}
-          copyTitle="AjouEvent 앱 설치하기 - 아이폰"
-          copySubtitle="홈 화면에 앱을 추가하고 각종 공지사항, 키워드 알림을 받아보세요."
-          copyDescription="AjouEvent는 앱설치 없이 홈화면에 추가를 통해 사용할 수 있습니다."
-          copyShareStep="하단 메뉴에서 '공유' 아이콘을 눌러주세요."
-          copyAddToHomeScreenStep="아래의 '홈 화면에 추가' 버튼을 눌러주세요."
+          copyTitle="iPhone에 아주이벤트 설치하기"
+          copySubtitle="홈 화면에 추가하면 새 공지와 키워드 알림을 받을 수 있어요."
+          copyDescription="앱스토어에서 설치하지 않고 홈 화면에 추가해서 쓸 수 있어요."
+          copyShareStep="아래 메뉴에서 '공유' 버튼을 눌러 주세요."
+          copyAddToHomeScreenStep="'홈 화면에 추가'를 눌러 주세요."
           appIconPath={`${process.env.PUBLIC_URL}/logo196.png`}
           isShown={shouldShowPWAPrompt}
         />

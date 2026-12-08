@@ -17,11 +17,11 @@ import LoginRequired from '../../components/LoginRequired';
 const handleError = (error) => {
   const { status, data } = error;
   switch (status) {
-    case 409: toast.error('이미 구독한 키워드', { description: data.statusMessage }); break;
-    case 400: toast.error('키워드 개수 초과', { description: data.statusMessage }); break;
-    case 404: toast.error('찾을 수 없음', { description: data.message || '찾을 수 없는 항목입니다.' }); break;
-    case 500: toast.error('서버 오류', { description: data.message || '서버 오류가 발생했습니다.' }); break;
-    default: toast.error('오류', { description: data.message || '알 수 없는 오류가 발생했습니다.' });
+    case 409: toast.error('이미 구독한 키워드예요', { description: data.statusMessage }); break;
+    case 400: toast.error('키워드는 10개까지 구독할 수 있어요', { description: data.statusMessage }); break;
+    case 404: toast.error('게시판을 찾을 수 없어요', { description: data.message }); break;
+    case 500: toast.error('서버에 문제가 생겼어요', { description: '잠시 뒤 다시 시도해 주세요.' }); break;
+    default: toast.error('키워드를 구독하지 못했어요', { description: data.message || '잠시 뒤 다시 시도해 주세요.' });
   }
 };
 
@@ -46,7 +46,7 @@ export default function KeywordSubscribePage() {
   const handleChange = (event) => {
     let value = event.target.value.replace(/^\s+/, '');
     const pattern = /^[가-힣a-zA-Z\s]*$/;
-    if (!pattern.test(value)) setErrorMessage('특수문자는 입력할 수 없습니다. 한글과 영어만 입력해 주세요.');
+    if (!pattern.test(value)) setErrorMessage('특수문자는 쓸 수 없어요. 한글과 영어만 입력해 주세요.');
     else if (value.length === 0) setErrorMessage('');
     else if (value.length < LIMITS.MIN_KEYWORD_LENGTH) setErrorMessage('두 글자 이상 입력해 주세요.');
     else setErrorMessage('');
@@ -57,19 +57,19 @@ export default function KeywordSubscribePage() {
     const pattern = /^[가-힣a-zA-Z\s]*$/;
     const finalInputValue = inputValue.trimEnd();
     if (!selectedTopic) {
-      toast.warning('게시판 선택', { description: '키워드를 구독하기 전에 게시판을 선택해 주세요.' });
+      toast.warning('게시판을 먼저 골라 주세요', { description: '키워드 알림을 받을 게시판을 선택해야 구독할 수 있어요.' });
       return;
     }
     if (finalInputValue.length < LIMITS.MIN_KEYWORD_LENGTH || !pattern.test(inputValue)) {
-      toast.error('입력 오류', { description: '2글자 이상, 한글만 입력해주세요' });
+      toast.error('키워드를 확인해 주세요', { description: '한글이나 영어로 2글자 이상 입력해 주세요.' });
       setInputValue('');
       return;
     }
     setIsProcessing(true);
     try {
-      toast.info(`키워드 '${finalInputValue}' 구독 중`);
+      toast.info(`'${finalInputValue}' 키워드를 구독하는 중이에요`);
       await subscribeKeyword(finalInputValue, selectedTopic.englishTopic);
-      toast.success('구독 성공', { description: `${finalInputValue}를 구독하셨습니다` });
+      toast.success(`'${finalInputValue}' 키워드를 구독했어요`);
       fetchUserKeywords();
       setSelectedTopic(null);
     } catch (error) {
@@ -94,12 +94,12 @@ export default function KeywordSubscribePage() {
     if (isProcessing) return;
     setIsProcessing(true);
     try {
-      toast.info(`${keyword.koreanKeyword} 구독 취소 중`);
+      toast.info(`'${keyword.koreanKeyword}' 구독을 취소하는 중이에요`);
       await unsubscribeKeyword(keyword.encodedKeyword);
-      toast.success('구독 취소 성공', { description: `${keyword.koreanKeyword}를 구독 취소하셨습니다` });
+      toast.success(`'${keyword.koreanKeyword}' 키워드 구독을 취소했어요`);
       setKeywords((prev) => prev.filter((item) => item.encodedKeyword !== keyword.encodedKeyword));
     } catch (error) {
-      toast.error('구독 실패', { description: '서버 에러' });
+      toast.error('구독을 취소하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsProcessing(false);
     }
@@ -225,7 +225,7 @@ export default function KeywordSubscribePage() {
                 <Input
                   value={inputValue}
                   onChange={handleChange}
-                  placeholder="알림 받을 키워드를 입력해주세요."
+                  placeholder="알림 받을 키워드를 입력해 주세요"
                   className="flex-1 h-10 text-sm"
                 />
                 <Button
