@@ -1,5 +1,5 @@
 import React, { useEffect, lazy, Suspense } from "react";
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import RouteChangeTracker from './RouteChangeTracker';
 import { Toaster } from './components/ui/sonner';
 import ConfirmDialog from './components/ConfirmDialog';
@@ -22,7 +22,8 @@ const RegisterMemberInfoPage = lazy(() => import('./pages/signupPage/RegisterMem
 const PrivacyAgreementPage = lazy(() => import('./pages/signupPage/PrivacyAgreementPage'));
 const NotificationPage = lazy(() => import('./pages/notificationPage/NotificationPage'));
 const EventDetailPage = lazy(() => import("./pages/eventPage/EventDetailPage"));
-const VersionPage = lazy(() => import("./pages/myPage/VersionPage"));
+const TechListPage = lazy(() => import('./pages/techPage/TechListPage'));
+const TechPostPage = lazy(() => import('./pages/techPage/TechPostPage'));
 const FAQPage = lazy(() => import("./pages/myPage/FAQPage"));
 
 const ROUTER = createBrowserRouter([
@@ -87,8 +88,17 @@ const ROUTER = createBrowserRouter([
     element: <RegisterMemberInfoPage />,
   },
   {
+    path: '/tech',
+    element: <TechListPage />,
+  },
+  {
+    path: '/tech/:slug',
+    element: <TechPostPage />,
+  },
+  {
+    // 옛 '버전 & 히스토리' 주소는 Tech 목록으로 보낸다
     path: '/version',
-    element: <VersionPage />,
+    element: <Navigate to="/tech" replace />,
   },
   {
     path: '/faq',
