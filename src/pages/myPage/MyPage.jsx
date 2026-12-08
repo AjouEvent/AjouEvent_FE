@@ -96,7 +96,7 @@ const MyPage = () => {
           <div className="flex-1 min-w-0">
             <p className="text-ink font-bold text-[17px] m-0 mb-0.5 tracking-tight">{user.name || '-'}</p>
             <p className="text-ink-sub text-sm m-0 mb-0.5 truncate">{user.major || '-'}</p>
-            <p className="text-ink-mute text-[13px] m-0 truncate">{user.email || '-'}</p>
+            <p className="text-ink-mute text-[14px] m-0 truncate">{user.email || '-'}</p>
           </div>
         </div>
       </div>
@@ -110,7 +110,7 @@ const MyPage = () => {
                 onClick={onClick}
                 className="w-full h-14 px-5 flex justify-between items-center bg-transparent border-none cursor-pointer text-left hover:bg-canvas active:bg-fill-subtle transition-colors"
               >
-                <span className="text-ink-body text-[15px] font-medium">{label}</span>
+                <span className="text-ink-body text-[16px] font-medium">{label}</span>
                 <ChevronRight className="w-[18px] h-[18px] text-ink-faint" aria-hidden="true" />
               </button>
             </li>

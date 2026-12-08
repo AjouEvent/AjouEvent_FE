@@ -17,6 +17,15 @@ BROWSER=none PORT=3100 npm start
 - `.env` 는 운영 빌드와 같은 공개 설정값이다. 원본은 GitHub Actions 변수다.
 - 터치 기기 UA(iPhone)로 열면 PWA 설치 안내가 화면을 덮는다.
 
+## 가상 데이터로 직접 눌러 보기
+
+운영 API 가 localhost 를 거부해서 개발 서버만 띄우면 목록이 비어 있다. 개발 서버를 띄운 상태에서 아래를 실행하면 가상 데이터를 끼운 Chrome 창이 열린다. 창을 닫으면 끝나고, 코드를 고치면 창에서 새로고침한다.
+
+```sh
+node .claude/skills/ajouevent-run/preview.mjs /event
+GUEST=1 node .claude/skills/ajouevent-run/preview.mjs /liked   # 로그아웃 상태
+```
+
 ## 화면 촬영
 
 개발 서버를 띄운 상태에서 실행한다. API 응답을 가상 데이터로 바꿔 끼우고 Pixel 5 크기로 찍는다.
@@ -25,10 +34,11 @@ BROWSER=none PORT=3100 npm start
 node .claude/skills/ajouevent-run/shot.mjs <출력 폴더> <경로...>
 node .claude/skills/ajouevent-run/shot.mjs /tmp/shots / /event /event/2 /subscribe /mypage
 GUEST=1 node .claude/skills/ajouevent-run/shot.mjs /tmp/shots /liked     # 로그아웃 상태
+WIDE=1 node .claude/skills/ajouevent-run/shot.mjs /tmp/shots / /event       # 1440×900 데스크톱
 node .claude/skills/ajouevent-run/shot.mjs /tmp/shots /faq@full          # 전체 페이지
 ```
 
-- 새 API 를 쓰는 화면이면 `shot.mjs` 의 `routes` 에 가상 응답을 추가한다. 빠진 주소는 "가상 데이터 없음"으로 출력된다.
+- 가상 데이터는 `mock.mjs` 한 곳에 있고 촬영과 미리 보기가 함께 쓴다. 새 API 를 쓰는 화면이면 `mock.mjs` 의 `routes` 에 가상 응답을 추가한다. 빠진 주소는 "가상 데이터 없음"으로 출력된다.
 - 설치된 Playwright 와 내려받은 브라우저의 버전이 다르면 스크립트가 캐시의 headless shell 을 대신 쓴다.
 - 찍은 이미지는 반드시 열어 본다. 수정 전 화면도 같은 방법으로 찍어 두면 비교할 수 있다.
 

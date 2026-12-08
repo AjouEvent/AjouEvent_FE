@@ -1,7 +1,7 @@
 import React from 'react';
 import { CloudOff, Inbox } from 'lucide-react';
 import StateMessage from './StateMessage';
-import { EventCardSkeleton } from './EventCard';
+import { EventCardSkeleton, EVENT_GRID } from './EventCard';
 
 /**
  * 무한 스크롤 목록의 아래쪽 상태: 불러오는 중, 오류, 빈 목록.
@@ -15,13 +15,14 @@ export default function ListStatus({
   emptyTitle = '표시할 글이 없어요',
   emptyDescription,
   errorTitle = '글을 불러오지 못했어요',
+  grid = false,
 }) {
   if (loading) {
     return (
-      <div aria-busy="true">
-        <EventCardSkeleton />
-        <EventCardSkeleton />
-        <EventCardSkeleton />
+      <div aria-busy="true" className={grid ? EVENT_GRID : undefined}>
+        <EventCardSkeleton grid={grid} />
+        <EventCardSkeleton grid={grid} />
+        <EventCardSkeleton grid={grid} />
       </div>
     );
   }

@@ -19,7 +19,7 @@ export default function StateMessage({ icon: Icon, title, description, action, c
           <Icon className="w-6 h-6 text-ink-mute" strokeWidth={1.75} aria-hidden="true" />
         </div>
       )}
-      <p className="m-0 text-[15px] font-semibold text-ink-body">{title}</p>
+      <p className="m-0 text-[16px] font-semibold text-ink-body">{title}</p>
       {description && (
         <p className="m-0 mt-1.5 text-sm text-ink-sub leading-relaxed break-keep">{description}</p>
       )}

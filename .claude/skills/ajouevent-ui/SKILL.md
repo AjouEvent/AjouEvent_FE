@@ -24,7 +24,7 @@ description: AjouEvent 화면 규칙. 화면·컴포넌트의 모양, 색상 토
 ## 글자와 간격
 
 - 화면 좌우 여백은 `px-5`(20px).
-- 크기: 탭 화면 제목 22px bold, 상단 바 제목 17px bold, 카드 제목 15px semibold, 본문 15px, 보조 13px, 부가 정보 12px. 11px 미만은 쓰지 않는다.
+- 크기: 탭 화면 제목 22px bold, 상단 바 제목 17px bold, 글 상세 제목 24px bold, 글 상세 본문 17px, 카드 제목 16px semibold, 목록·설정 본문 15px(`text-sm`), 보조 14px, 부가 정보 13px(`text-xs`). 12px 미만은 쓰지 않는다. `tailwind.config.js` 가 `text-xs`·`text-sm` 을 기본값보다 한 단계 크게 정의한다.
 - 한국어 제목과 본문에는 `break-keep` 을 쓴다. 긴 URL 이 들어올 수 있는 본문은 `[overflow-wrap:anywhere]` 를 함께 쓴다.
 - 숫자가 바뀌는 자리(조회 수, 배지)는 `tabular-nums`.
 - 입력창 글자는 터치 기기에서 16px 이상이어야 한다. 그보다 작으면 iOS Safari 가 화면을 확대한다. `index.css` 가 전역으로 처리하고 있으니 덮어쓰지 않는다.
@@ -40,7 +40,7 @@ description: AjouEvent 화면 규칙. 화면·컴포넌트의 모양, 색상 토
 
 ## 움직임
 
-사용자 동작에 대한 응답(찜 `animate-like-pop`, 드롭다운, 아코디언)에만 쓴다. 자동 재생은 `prefers-reduced-motion` 에서 멈춘다(`HomeBanner` 참고).
+사용자 동작에 대한 응답(찜 `animate-like-pop`, 드롭다운, 아코디언, 마우스를 올린 카드·배너 사진의 `hover-zoom`)에만 쓴다. 자동 재생은 `prefers-reduced-motion` 에서 멈춘다(`HomeBanner` 참고).
 
 ## 문구
 
@@ -56,7 +56,7 @@ description: AjouEvent 화면 규칙. 화면·컴포넌트의 모양, 색상 토
 | --- | --- |
 | 뒤로 가기가 있는 상단 바 | `components/layout/TabBar` (`onBack`, `RightComponent`) |
 | 탭 화면 제목 줄 | `components/layout/LocationBar` (`RightComponent`) |
-| 글·알림 한 줄 | `components/EventCard`, `EventCardSkeleton` |
+| 글·알림 한 줄, 넓은 화면의 넓은 목록·홈 격자 | `components/EventCard`(`wide`, `grid`), `EventCardSkeleton`, `EVENT_GRID` |
 | 빈 화면·오류·안내 | `components/StateMessage` |
 | 무한 스크롤 목록의 로딩·오류·빈 상태 | `components/ListStatus` |
 | 로그인이 필요한 화면 | `components/LoginRequired` |
@@ -66,6 +66,7 @@ description: AjouEvent 화면 규칙. 화면·컴포넌트의 모양, 색상 토
 
 ## 화면 구조
 
+- 넓은 화면에서 앱은 가운데 단으로 보인다(`index.css` 의 `#root`). 기본 폭은 `max-w-app`(768px)이다. 글 목록 화면(홈·검색·찜·구독)은 최상위 요소에 `layout-wide` 를 주어 `max-w-wide`(1248px)로 넓히고, lg 이상에서 홈의 인기 글만 `EVENT_GRID` 와 `<EventCard grid>` 로 3열 사진 카드 격자로 보여 준다. 검색·찜·구독은 한 줄 목록을 유지하고 `<EventCard wide>` 로 사진(200×125px)과 요약 두 줄을 키운다. 글 상세·설정·로그인 화면은 768px 단에 둔다. 단의 경계에 선이나 바탕색을 두지 않는다. 화면 아래 `fixed` 막대는 바탕과 윗선을 화면 끝까지 깔고 안쪽 내용만 `max-w-app mx-auto` 로 가운데 둔다.
 - 화면 높이는 `100dvh` 를 쓴다. `100vh` 는 모바일 주소창 높이만큼 넘친다.
 - 하단 고정 요소는 `env(safe-area-inset-bottom)` 만큼 아래 여백을 준다.
 - 하단 내비게이션이 있는 화면은 본문 아래에 `pb-20` 을 둔다.

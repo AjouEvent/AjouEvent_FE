@@ -47,7 +47,7 @@ const SearchBar = ({
           onChange={(e) => setInputTerm(e.target.value)}
           placeholder={placeholder}
           aria-label="검색어"
-          className="flex-1 min-w-0 h-full bg-transparent border-none outline-none focus-visible:outline-none text-[15px] font-medium text-ink placeholder:text-ink-faint tracking-tight appearance-none [&::-webkit-search-cancel-button]:hidden"
+          className="flex-1 min-w-0 h-full bg-transparent border-none outline-none focus-visible:outline-none text-[16px] font-medium text-ink placeholder:text-ink-faint tracking-tight appearance-none [&::-webkit-search-cancel-button]:hidden"
         />
         {inputTerm && (
           <button

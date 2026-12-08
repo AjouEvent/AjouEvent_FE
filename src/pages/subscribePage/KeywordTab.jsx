@@ -66,6 +66,7 @@ export default function KeywordTab({ showGuide }) {
             id={event.eventId}
             keyword={event.keyword}
             {...event}
+            wide
           />
         ))}
       </div>
