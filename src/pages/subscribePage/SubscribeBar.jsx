@@ -96,7 +96,7 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
         )
       );
     } catch (error) {
-      toast.error('구독 실패', { description: '서버 에러' });
+      toast.error('구독을 바꾸지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsProcessing(false);
     }
@@ -212,7 +212,7 @@ const SubscribeBar = ({ onTopicSelect, showGuide }) => {
               </button>
             ))
           ) : (
-            <p className="text-sm text-ink-faint">구독 항목이 없습니다</p>
+            <p className="text-sm text-ink-sub">구독한 게시판을 불러오지 못했어요</p>
           )}
         </div>
       </div>

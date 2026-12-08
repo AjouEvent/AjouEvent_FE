@@ -37,6 +37,7 @@ module.exports = {
           hover: 'rgb(var(--primary-hover) / <alpha-value>)',
           pressed: 'rgb(var(--primary-pressed) / <alpha-value>)',
           soft: 'rgb(var(--primary-soft) / <alpha-value>)',
+          ink: 'rgb(var(--primary-ink) / <alpha-value>)',
           'soft-hover': 'rgb(var(--primary-soft-hover) / <alpha-value>)',
           foreground: 'rgb(var(--primary-foreground) / <alpha-value>)',
         },

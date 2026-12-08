@@ -15,7 +15,7 @@ export default function LoginPage() {
   const handleGoogleButtonClicked = () => {
     const fcmToken = localStorage.getItem(STORAGE_KEYS.FCM_TOKEN);
     if (!fcmToken) {
-      toast.error('알림 토큰 미등록', { description: "'홈화면에 추가'를 통해 설치 / 알림 설정(허용)을 확인해주세요" });
+      toast.error('알림을 켜야 로그인할 수 있어요', { description: '홈 화면에 추가한 뒤 알림을 허용해 주세요.' });
       return;
     }
     const redirectUri = `${window.location.origin}/loginSuccess`;
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white w-full h-full">
-      <div className="bg-white flex flex-col h-screen w-full items-center justify-center">
+      <div className="bg-white flex flex-col min-h-[100dvh] w-full items-center justify-center">
         {isLoading && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center text-white text-base font-medium z-[1000]">
             알림 서비스 등록 중 ...
@@ -49,7 +49,7 @@ export default function LoginPage() {
           <h1 className="text-ink text-3xl font-bold tracking-tight mb-2 w-full">로그인</h1>
           <p className="text-ink-sub text-sm leading-relaxed w-full mb-6">
             기본 로그인이{' '}
-            <span className="text-primary font-semibold">구글 로그인</span>으로 통합되었습니다.
+            <span className="text-primary font-semibold">구글 로그인</span>으로 통합됐어요.
           </p>
 
           <button

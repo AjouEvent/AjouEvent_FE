@@ -34,6 +34,7 @@
     --primary-soft: 235 244 254;
     --primary-soft-hover: 214 236 254;
     --primary-foreground: 255 255 255;
+    --primary-ink: 23 96 209;         /* 흰 바탕 위 primary 글자 (5.8:1) */
 
     /* 아주대 네이비 */
     --ajou: 0 56 118;

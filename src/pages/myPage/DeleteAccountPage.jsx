@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { resetTopicSubscriptions, resetKeywordSubscriptions } from '../../services/api/subscription';
 import { deleteUser } from '../../services/api/user';
 import { clearAuth } from '../../utils/auth';
-import NavigationBar from '../../components/layout/NavigationBar';
+import TabBar from '../../components/layout/TabBar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
 
 export default function DeleteAccountPage() {
@@ -21,9 +21,9 @@ export default function DeleteAccountPage() {
     try {
       await resetTopicSubscriptions();
       setIsTopicReset(true);
-      toast.success('성공', { description: '구독한 토픽이 초기화되었습니다.' });
+      toast.success('구독한 게시판을 초기화했어요');
     } catch (error) {
-      toast.error('실패', { description: '토픽 초기화에 실패했습니다.' });
+      toast.error('게시판을 초기화하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsLoadingTopic(false);
     }
@@ -34,9 +34,9 @@ export default function DeleteAccountPage() {
     try {
       await resetKeywordSubscriptions();
       setIsKeywordReset(true);
-      toast.success('성공', { description: '구독한 키워드가 초기화되었습니다.' });
+      toast.success('구독한 키워드를 초기화했어요');
     } catch (error) {
-      toast.error('실패', { description: '키워드 초기화에 실패했습니다.' });
+      toast.error('키워드를 초기화하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     } finally {
       setIsLoadingKeyword(false);
     }
@@ -47,26 +47,28 @@ export default function DeleteAccountPage() {
       try {
         await deleteUser();
         clearAuth();
-        toast.success('탈퇴 완료', { description: '정상적으로 탈퇴되었습니다.' });
+        toast.success('탈퇴했어요', { description: '그동안 아주이벤트를 써 주셔서 고마워요.' });
         navigate('/login');
       } catch (error) {
-        toast.error('실패', { description: '탈퇴에 실패했습니다.' });
+        toast.error('탈퇴하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
       }
     } else {
-      toast.warning('알림', { description: '모든 조건을 충족해야 탈퇴할 수 있습니다.' });
+      toast.warning('아직 탈퇴할 수 없어요', { description: '게시판과 키워드를 초기화하고 탈퇴 사유를 골라 주세요.' });
     }
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-white overflow-x-hidden">
-      <div className="flex flex-col min-h-screen justify-center bg-white px-5 pt-4">
+    <div className="flex flex-col min-h-[100dvh] bg-white">
+      <TabBar Title="회원 탈퇴" />
+      <div className="flex flex-col w-full px-5 pt-8 pb-10">
         {!nextStep ? (
           <div className="flex flex-col gap-5">
             <h2 className="text-ink text-xl font-bold tracking-tight m-0">정말 떠나시는 건가요?</h2>
             <p className="text-ink-sub text-sm leading-relaxed m-0">
-              알림이 자주 온다면 필요없는 토픽, 키워드 구독을 해지해보시는 게 어떤가요?
+              알림이 너무 많다면 탈퇴 대신 구독 화면에서 게시판 알림을 "알림 없음"으로 바꾸거나, 필요 없는 키워드 구독을 취소해 보세요.
             </p>
             <button
+              type="button"
               onClick={() => setNextStep(true)}
               className="w-full h-14 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold text-base border-none cursor-pointer transition-colors mt-20"
             >
@@ -77,11 +79,12 @@ export default function DeleteAccountPage() {
           <div className="flex flex-col gap-5">
             <h2 className="text-ink text-xl font-bold tracking-tight m-0">탈퇴 절차</h2>
             <p className="text-ink-sub text-sm leading-relaxed m-0">
-              탈퇴 전 구독 중인 토픽과 키워드를 초기화하고, 탈퇴 사유를 선택해주세요.
+              탈퇴하기 전에 구독한 게시판과 키워드를 초기화하고, 탈퇴 사유를 골라 주세요.
             </p>
 
             <div className="flex flex-col gap-3">
               <button
+                type="button"
                 onClick={handleTopicReset}
                 disabled={isTopicReset || isLoadingTopic}
                 className={`w-full h-12 rounded-xl font-semibold text-sm border-none cursor-pointer transition-colors ${
@@ -92,10 +95,11 @@ export default function DeleteAccountPage() {
                     : 'bg-primary-soft text-primary hover:bg-primary-soft-hover'
                 }`}
               >
-                {isLoadingTopic ? '토픽 초기화 중...' : isTopicReset ? '✓ 토픽 초기화 완료' : '구독한 토픽 초기화'}
+                {isLoadingTopic ? '게시판 초기화 중...' : isTopicReset ? '게시판 초기화 완료' : '구독한 게시판 초기화'}
               </button>
 
               <button
+                type="button"
                 onClick={handleKeywordReset}
                 disabled={isKeywordReset || isLoadingKeyword}
                 className={`w-full h-12 rounded-xl font-semibold text-sm border-none cursor-pointer transition-colors ${
@@ -106,12 +110,12 @@ export default function DeleteAccountPage() {
                     : 'bg-primary-soft text-primary hover:bg-primary-soft-hover'
                 }`}
               >
-                {isLoadingKeyword ? '키워드 초기화 중...' : isKeywordReset ? '✓ 키워드 초기화 완료' : '구독한 키워드 초기화'}
+                {isLoadingKeyword ? '키워드 초기화 중...' : isKeywordReset ? '키워드 초기화 완료' : '구독한 키워드 초기화'}
               </button>
 
               <Select value={reason} onValueChange={setReason}>
                 <SelectTrigger className="w-full h-12">
-                  <SelectValue placeholder="탈퇴 사유를 선택하세요" />
+                  <SelectValue placeholder="탈퇴 사유를 골라 주세요" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="알림이 너무 많음">알림이 너무 많음</SelectItem>
@@ -122,6 +126,7 @@ export default function DeleteAccountPage() {
             </div>
 
             <button
+              type="button"
               onClick={handleAccountDeletion}
               disabled={!isTopicReset || !isKeywordReset || !reason}
               className={`w-full h-14 rounded-xl font-bold text-base border-none cursor-pointer transition-colors mt-10 ${
@@ -135,7 +140,6 @@ export default function DeleteAccountPage() {
           </div>
         )}
       </div>
-      <NavigationBar />
     </div>
   );
 }

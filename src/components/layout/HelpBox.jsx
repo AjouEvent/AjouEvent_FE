@@ -4,7 +4,6 @@ import { Bell, Download } from 'lucide-react';
 import useNotificationStore from '../../store/useNotificationStore';
 import { LIMITS } from '../../constants/appConstants';
 
-const INSTALL_GUIDE_URL = 'https://frill-cactus-d3c.notion.site/?pvs=74';
 const ICON_BUTTON =
   'relative w-11 h-11 flex items-center justify-center rounded-full text-ink-body hover:bg-fill active:bg-fill-strong transition-colors';
 
@@ -41,9 +40,9 @@ const HelpBox = () => {
             </span>
           )}
         </Link>
-        <a href={INSTALL_GUIDE_URL} aria-label="앱 설치 안내" className={ICON_BUTTON}>
+        <Link to="/guide" aria-label="앱 설치 안내" className={ICON_BUTTON}>
           <Download className="w-[22px] h-[22px]" strokeWidth={1.9} aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </header>
   );

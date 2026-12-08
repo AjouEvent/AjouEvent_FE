@@ -34,7 +34,7 @@ export default function PrivacyAgreementPage() {
     if (isChecked14 && isCheckedTerms && isCheckedPrivacy) {
       navigate('/');
     } else {
-      toast.warning('동의 필요', { description: '모든 필수 항목에 동의해 주세요.' });
+      toast.warning('필수 항목에 모두 동의해 주세요');
     }
   };
 
@@ -47,7 +47,7 @@ export default function PrivacyAgreementPage() {
       setCurrentSetter(() => setter);
       setIsModalOpen(true);
     } catch (error) {
-      toast.error('문서 로드 오류', { description: '약관을 불러오는데 문제가 발생했습니다.' });
+      toast.error('약관을 불러오지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
     }
   };
 
@@ -68,7 +68,7 @@ export default function PrivacyAgreementPage() {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white overflow-x-hidden">
-      <div className="flex flex-col min-h-screen bg-white px-8 py-12">
+      <div className="flex flex-col min-h-[100dvh] bg-white px-5 py-12">
         <h1 className="text-ink text-2xl font-bold tracking-tight mb-2">
           AjouEvent 서비스 이용 약관에<br />동의해주세요
         </h1>
@@ -100,17 +100,19 @@ export default function PrivacyAgreementPage() {
                 onChange={(e) => setter(e.target.checked)}
                 className="w-5 h-5 accent-primary cursor-pointer flex-shrink-0"
               />
-              <label htmlFor={id} className="flex items-center flex-1 text-sm text-ink-body cursor-pointer">
+              <label htmlFor={id} className="flex-1 text-sm text-ink-body cursor-pointer">
                 {label}
-                {filePath && (
-                  <span
-                    onClick={(e) => openModal(e, filePath, setter)}
-                    className="ml-auto text-primary text-xs cursor-pointer font-medium"
-                  >
-                    보기
-                  </span>
-                )}
               </label>
+              {filePath && (
+                <button
+                  type="button"
+                  onClick={(e) => openModal(e, filePath, setter)}
+                  aria-label={`${label} 전문 보기`}
+                  className="min-h-11 px-2 -mr-2 bg-transparent border-none text-primary-ink text-sm cursor-pointer font-medium"
+                >
+                  보기
+                </button>
+              )}
             </div>
           ))}
 

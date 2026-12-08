@@ -10,7 +10,7 @@ const NotificationPage = () => {
   const [notifications, setNotifications] = useState(0);
 
   const handleReadAllNotifications = async () => {
-    const confirmed = await dialog.confirm('모든 알림을 읽음으로 표시할까요?', '읽지 않은 알림 표시가 모두 사라집니다.');
+    const confirmed = await dialog.confirm('모든 알림을 읽음으로 표시할까요?', '읽지 않은 알림 표시가 모두 사라져요.');
     if (!confirmed) return;
     try {
       await readAllNotifications();

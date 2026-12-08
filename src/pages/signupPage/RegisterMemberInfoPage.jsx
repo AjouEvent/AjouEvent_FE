@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { registerInfo } from '../../services/api/user';
-import NavigationBar from '../../components/layout/NavigationBar';
 
 const departmentList = [
   '간호학과','건설시스템공학과','건축학과','경영인텔리전스학과','경영학과','경제학과',
@@ -29,10 +28,10 @@ export default function RegisterMemberInfoPage() {
     if (!major) { setHasError(true); return; }
     try {
       await registerInfo({ major });
-      toast.success('학과 등록 성공', { description: '구독 페이지로 이동합니다.' });
+      toast.success('학과를 등록했어요', { description: '구독 화면으로 이동할게요.' });
       navigate('/subscribe', { state: { showGuide: true } });
     } catch (error) {
-      toast.error('등록 실패', { description: '학과 등록 중 문제가 발생했습니다.' });
+      toast.error('학과를 등록하지 못했어요', { description: '잠시 뒤 다시 시도해 주세요.' });
       console.error(error);
     }
   };
@@ -45,7 +44,7 @@ export default function RegisterMemberInfoPage() {
 
   return (
     <div className="flex flex-col items-center justify-center bg-white w-full overflow-x-hidden">
-      <div className="flex flex-col min-h-screen bg-white px-5 pt-10 pb-10">
+      <div className="flex flex-col min-h-[100dvh] bg-white px-5 pt-10 pb-10">
         <h1 className="text-ink text-2xl font-bold tracking-tight mb-8">학과 등록</h1>
 
         <form onSubmit={handleMajorSubmit} className="flex flex-col gap-4">
@@ -127,7 +126,6 @@ export default function RegisterMemberInfoPage() {
           </>
         )}
       </div>
-      <NavigationBar />
     </div>
   );
 }
