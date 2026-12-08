@@ -19,7 +19,7 @@ const TechListPage = () => {
 
   return (
     <div className="flex flex-col min-h-[100dvh] bg-white pb-10">
-      <TabBar Title="Tech" />
+      <TabBar Title="개발 기록" />
 
       <div className="px-5 pt-6 pb-2">
         <h2 className="m-0 text-[22px] font-bold text-ink tracking-tight">아주이벤트를 만든 기록</h2>

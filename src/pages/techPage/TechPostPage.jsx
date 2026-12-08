@@ -26,7 +26,7 @@ const TechPostPage = () => {
   if (!post) {
     return (
       <div className="flex flex-col min-h-[100dvh] bg-white">
-        <TabBar Title="Tech" onBack={handleBack} />
+        <TabBar Title="개발 기록" onBack={handleBack} />
         <StateMessage
           className="flex-1"
           icon={FileQuestion}
@@ -34,7 +34,7 @@ const TechPostPage = () => {
           description="주소가 바뀌었거나 지워진 글이에요. 목록에서 다시 골라 주세요."
           action={
             <Link to="/tech" className={buttonVariants({ variant: 'secondary', size: 'sm' }) + ' no-underline'}>
-              Tech 목록으로
+              개발 기록 목록으로
             </Link>
           }
         />
@@ -47,7 +47,7 @@ const TechPostPage = () => {
 
   return (
     <div className="flex flex-col min-h-[100dvh] bg-white">
-      <TabBar Title="Tech" onBack={handleBack} />
+      <TabBar Title="개발 기록" onBack={handleBack} />
 
       <article className="px-5 pt-6 pb-10">
         <div className="flex items-center gap-2 mb-3">

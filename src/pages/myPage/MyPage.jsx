@@ -33,6 +33,7 @@ const MyPage = () => {
 
   const handleFAQClick = () => navigate('/faq');
 
+  const handleGuideClick = () => navigate('/guide');
   const handleTechClick = () => navigate('/tech');
 
   const handleFeedBackClick = () => {
@@ -64,7 +65,8 @@ const MyPage = () => {
   const menuItems = [
     { label: '회원정보 수정', onClick: handleEditClick },
     { label: 'FAQ', onClick: handleFAQClick },
-    { label: 'Tech', onClick: handleTechClick },
+    { label: '사용 가이드', onClick: handleGuideClick },
+    { label: '개발 기록', onClick: handleTechClick },
     { label: '피드백 / 오류 제보', onClick: handleFeedBackClick },
     { label: '팀소개', onClick: handleTeamInfoClick },
   ];

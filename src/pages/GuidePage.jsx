@@ -1,74 +1,7 @@
 import React, { useState } from 'react';
-import {
-  Bell,
-  Download,
-  EllipsisVertical,
-  Home,
-  Info,
-  Lock,
-  Menu,
-  Plus,
-  Share,
-  SquarePlus,
-  Star,
-} from 'lucide-react';
+import { Bell, Info } from 'lucide-react';
 import TabBar from '../components/layout/TabBar';
 import SegmentedTabs from '../components/SegmentedTabs';
-
-const SITE = 'www.ajouevent.com';
-
-/* ---------- 브라우저 화면을 흉내 낸 작은 그림 ---------- */
-
-// 단계 그림의 회색 바탕. 눌러야 할 곳만 흰 칩으로 띄운다
-function Mock({ children, className = '' }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={`mt-3 flex items-center gap-3 h-14 px-3 rounded-xl bg-fill-strong text-ink-mute ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Target({ children, className = '' }) {
-  return (
-    <span
-      className={`shrink-0 inline-flex items-center justify-center gap-1.5 h-10 min-w-10 px-2.5 rounded-lg bg-white text-ink shadow-sm ring-2 ring-primary ${className}`}
-    >
-      {children}
-    </span>
-  );
-}
-
-function AddressBar({ right }) {
-  return (
-    <Mock>
-      <Lock className="w-4 h-4 shrink-0" />
-      <span className="flex-1 min-w-0 truncate text-sm">{SITE}</span>
-      {right}
-    </Mock>
-  );
-}
-
-function AppIcon() {
-  return (
-    <Mock className="justify-center bg-gradient-to-r from-ajou to-primary">
-      <span className="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center overflow-hidden">
-        <img src={`${process.env.PUBLIC_URL}/logo196.png`} alt="" className="w-9 h-9" />
-      </span>
-    </Mock>
-  );
-}
-
-function AllowNotification() {
-  return (
-    <Mock className="justify-between">
-      <span className="text-sm pl-1">허용 안 함</span>
-      <Target className="px-4 text-sm font-bold">허용</Target>
-    </Mock>
-  );
-}
 
 /* ---------- 단계 내용 ---------- */
 
@@ -82,16 +15,11 @@ const GUIDES = {
         steps: [
           {
             text: '주소창 오른쪽의 **더 보기(⋮)** 버튼을 눌러요.',
-            mock: <AddressBar right={<Target><EllipsisVertical className="w-5 h-5" /></Target>} />,
+            img: 'android-chrome-1',
           },
           {
             text: '**홈 화면에 추가** 또는 **앱 설치**를 눌러 설치해요.',
-            mock: (
-              <Mock className="justify-center gap-2">
-                <Target className="text-[13px] font-semibold"><SquarePlus className="w-4 h-4" />홈 화면에 추가</Target>
-                <Target className="text-[13px] font-semibold"><Download className="w-4 h-4" />앱 설치</Target>
-              </Mock>
-            ),
+            img: 'android-chrome-2',
           },
         ],
       },
@@ -100,26 +28,15 @@ const GUIDES = {
         steps: [
           {
             text: '주소창 오른쪽의 **설치(↓)** 버튼을 눌러요. 버튼이 없으면 다음 단계로 넘어가요.',
-            mock: <AddressBar right={<Target><Download className="w-5 h-5" /></Target>} />,
+            img: 'android-samsung-1',
           },
           {
             text: '화면 아래 오른쪽의 **메뉴(≡)**를 누르고 **현재 페이지 추가**를 눌러요.',
-            mock: (
-              <Mock className="justify-between">
-                <Home className="w-5 h-5" />
-                <Star className="w-5 h-5" />
-                <Target><Menu className="w-5 h-5" /></Target>
-                <Target className="text-[13px] font-semibold"><Plus className="w-4 h-4" />현재 페이지 추가</Target>
-              </Mock>
-            ),
+            img: 'android-samsung-2',
           },
           {
             text: '추가할 곳으로 **홈 화면**을 골라요.',
-            mock: (
-              <Mock>
-                <Target className="text-[13px] font-semibold"><Home className="w-4 h-4" />홈 화면</Target>
-              </Mock>
-            ),
+            img: 'android-samsung-3',
           },
         ],
       },
@@ -135,18 +52,11 @@ const GUIDES = {
         steps: [
           {
             text: '**공유** 버튼을 눌러요. Safari는 화면 아래, Chrome은 주소창 오른쪽에 있어요.',
-            mock: <AddressBar right={<Target><Share className="w-5 h-5" /></Target>} />,
+            img: 'ios-1',
           },
           {
             text: '목록에서 **홈 화면에 추가**를 골라요.',
-            mock: (
-              <Mock>
-                <Target className="flex-1 justify-between px-4 text-sm font-semibold">
-                  홈 화면에 추가
-                  <SquarePlus className="w-5 h-5" />
-                </Target>
-              </Mock>
-            ),
+            img: 'ios-2',
           },
         ],
       },
@@ -155,8 +65,8 @@ const GUIDES = {
 };
 
 const FINISH_STEPS = [
-  { text: '홈 화면에 생긴 **아주이벤트**를 눌러 열어요.', mock: <AppIcon /> },
-  { text: '처음 열 때 나오는 알림 요청에서 **허용**을 눌러요.', mock: <AllowNotification /> },
+  { text: '홈 화면에 생긴 **아주이벤트**를 눌러 열어요.', img: 'finish-1' },
+  { text: '처음 열 때 나오는 알림 요청에서 **허용**을 눌러요.', img: 'finish-2' },
 ];
 
 /* ---------- 화면 ---------- */
@@ -192,7 +102,14 @@ function StepList({ steps, start = 1 }) {
               <StepText text={step.text} />
             </div>
           </div>
-          {step.mock}
+          <img
+            src={`${process.env.PUBLIC_URL}/image/guide/${step.img}.png`}
+            alt=""
+            width={640}
+            height={380}
+            loading="lazy"
+            className="mt-3 w-full h-auto rounded-xl"
+          />
         </li>
       ))}
     </ol>

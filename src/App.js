@@ -96,7 +96,7 @@ const ROUTER = createBrowserRouter([
     element: <TechPostPage />,
   },
   {
-    // 옛 '버전 & 히스토리' 주소는 Tech 목록으로 보낸다
+    // 옛 '버전 & 히스토리' 주소는 개발 기록(Tech) 목록으로 보낸다
     path: '/version',
     element: <Navigate to="/tech" replace />,
   },
