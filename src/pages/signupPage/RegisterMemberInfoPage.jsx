@@ -44,7 +44,7 @@ export default function RegisterMemberInfoPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-white w-screen overflow-x-hidden">
+    <div className="flex flex-col items-center justify-center bg-white w-full overflow-x-hidden">
       <div className="flex flex-col min-h-screen bg-white px-5 pt-10 pb-10">
         <h1 className="text-ink text-2xl font-bold tracking-tight mb-8">학과 등록</h1>
 

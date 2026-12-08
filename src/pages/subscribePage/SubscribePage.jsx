@@ -36,7 +36,7 @@ export default function SubscribePage() {
       : '아직 구독한 게시판이 없어요. 아래 구독 설정에서 관심 있는 게시판을 골라 보세요.';
 
   return (
-    <div className="flex items-center flex-col bg-white min-h-[100dvh]">
+    <div className="layout-wide flex items-center flex-col bg-white min-h-[100dvh]">
       {accessToken ? (
         <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
           <LocationBar location="구독" />

@@ -69,7 +69,7 @@ function NavigationBar() {
         className="fixed bottom-0 left-0 z-[5] w-full bg-white/95 backdrop-blur-xl border-t border-line-subtle pt-1"
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.25rem)' }}
       >
-        <ul className="flex list-none p-0 m-0 px-2 max-w-[640px] mx-auto">
+        <ul className="flex list-none p-0 m-0 px-2 max-w-app mx-auto">
           {items.map((item) => {
             const isActive =
               item.link === '/' ? currentPath === '/' : currentPath.startsWith(item.link);
@@ -87,7 +87,7 @@ function NavigationBar() {
                     className={`w-6 h-6 object-contain transition-opacity duration-200 ${isActive ? '' : 'opacity-40'}`}
                   />
                   <span
-                    className={`text-[11px] tracking-tight transition-colors duration-200 ${
+                    className={`text-[12px] tracking-tight transition-colors duration-200 ${
                       isActive ? 'text-primary font-bold' : 'text-ink-mute font-semibold'
                     }`}
                   >

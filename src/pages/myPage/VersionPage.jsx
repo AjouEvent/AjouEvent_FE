@@ -203,7 +203,7 @@ const VersionPage = () => {
                   <div className={`px-4 pt-3 pb-2.5 rounded-md ${phase.isCurrent ? 'bg-primary-soft' : ''}`}>
                     <div className="flex items-center gap-2 mb-0.5">
                       <span
-                        className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-[12px] font-bold px-2 py-0.5 rounded-full ${
                           phase.isCurrent
                             ? 'bg-primary text-white'
                             : 'bg-fill-strong text-ink-sub'
@@ -212,14 +212,14 @@ const VersionPage = () => {
                         {phase.version}
                       </span>
                       <span
-                        className={`text-[14px] font-semibold tracking-tight ${
+                        className={`text-[15px] font-semibold tracking-tight ${
                           phase.isCurrent ? 'text-primary' : 'text-ink'
                         }`}
                       >
                         {phase.title}
                       </span>
                     </div>
-                    <p className="text-[11px] text-ink-faint font-medium">{phase.period}</p>
+                    <p className="text-[12px] text-ink-faint font-medium">{phase.period}</p>
                   </div>
 
                   <div className="border-t border-line-subtle" />
@@ -230,7 +230,7 @@ const VersionPage = () => {
                       return (
                         <div key={cat.label} className="px-4 py-3">
                           <span
-                            className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-2 ${catConfig.badge}`}
+                            className={`inline-block text-[12px] font-bold px-2 py-0.5 rounded-full mb-2 ${catConfig.badge}`}
                           >
                             {cat.label}
                           </span>
@@ -240,7 +240,7 @@ const VersionPage = () => {
                                 <div
                                   className={`w-1.5 h-1.5 rounded-full mt-[5px] flex-shrink-0 ${catConfig.bullet}`}
                                 />
-                                <span className="text-[12px] text-ink-body leading-relaxed">
+                                <span className="text-[13px] text-ink-body leading-relaxed">
                                   {item}
                                 </span>
                               </li>

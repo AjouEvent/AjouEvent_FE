@@ -41,7 +41,7 @@ function Thumbnail({ src, className }) {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover hover-zoom"
         />
       ) : (
         <ImageOff className="w-5 h-5 text-ink-faint" strokeWidth={1.75} aria-hidden="true" />
@@ -65,7 +65,16 @@ function Stat({ icon: Icon, value, label }) {
 const STRETCHED_LINK =
   'no-underline after:absolute after:inset-0 after:content-[""] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary';
 
-const ROW = 'relative isolate flex w-full gap-3.5 px-5 py-4 border-b border-line-subtle transition-colors hover:bg-canvas active:bg-fill-subtle';
+// 넓은 화면(lg)에서 홈의 글 목록을 3열 사진 카드로 보여 주는 격자. 카드에는 grid 속성을 함께 준다.
+export const EVENT_GRID = 'w-full lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10 lg:px-5 lg:py-6';
+
+// grid 카드: 사진을 위에 크게, 글을 아래에 두고, 찜 버튼은 사진 위 오른쪽에 띄운다
+const GRID_CARD = 'lg:flex-col lg:items-stretch lg:gap-3 lg:p-0 lg:border-b-0 lg:hover:bg-transparent lg:active:bg-transparent';
+
+// wide 카드: 넓은 화면(lg)의 한 줄 목록. 사진을 키우고 요약을 두 줄까지 보여 준다
+const WIDE_ROW = 'lg:gap-6 lg:py-6';
+
+const ROW = 'group relative isolate flex w-full gap-3.5 px-5 py-4 border-b border-line-subtle transition-colors hover:bg-canvas active:bg-fill-subtle';
 
 function NotificationCard({ id, title, imageUrl, isRead: initialIsRead, topicName, keywordName, notifiedAt, clickUrl }) {
   const [isRead, setIsRead] = useState(initialIsRead);
@@ -86,7 +95,7 @@ function NotificationCard({ id, title, imageUrl, isRead: initialIsRead, topicNam
           onClick={() => setIsRead(true)}
           className={cn(
             STRETCHED_LINK,
-            'text-[15px] font-semibold leading-snug line-clamp-2 break-keep',
+            'text-[16px] font-semibold leading-snug line-clamp-2 break-keep',
             isRead ? 'text-ink-body' : 'text-ink',
           )}
         >
@@ -101,7 +110,7 @@ function NotificationCard({ id, title, imageUrl, isRead: initialIsRead, topicNam
   );
 }
 
-function PostCard({ id, title, subject, content, imgUrl, likesCount, viewCount, star }) {
+function PostCard({ id, title, subject, content, imgUrl, likesCount, viewCount, star, grid = false, wide = false }) {
   const [liked, setLiked] = useState(star);
   const [likes, setLikes] = useState(likesCount);
   const [pending, setPending] = useState(false);
@@ -132,20 +141,40 @@ function PostCard({ id, title, subject, content, imgUrl, likesCount, viewCount, 
   const summary = content ? content.replace(/\\n/g, ' ') : '';
 
   return (
-    <article className={cn(ROW, 'items-center')}>
-      <Thumbnail src={imgUrl} className="w-16 h-16 rounded-xl" />
+    <article className={cn(ROW, 'items-center', grid && GRID_CARD, wide && WIDE_ROW)}>
+      <Thumbnail
+        src={imgUrl}
+        className={cn(
+          'w-16 h-16 rounded-xl',
+          grid && 'lg:w-full lg:h-auto lg:aspect-[16/10] lg:rounded-2xl',
+          wide && 'lg:w-[200px] lg:h-[125px] lg:rounded-2xl',
+        )}
+      />
 
-      <div className="flex flex-col flex-1 min-w-0 gap-1">
+      <div className={cn('flex flex-col flex-1 min-w-0 gap-1', grid && 'lg:px-1 lg:gap-1.5', wide && 'lg:gap-2')}>
         <Link
           to={`/event/${id}`}
-          className={cn(STRETCHED_LINK, 'text-ink font-semibold text-[15px] leading-[1.4] line-clamp-2 break-keep')}
+          className={cn(
+            STRETCHED_LINK,
+            'text-ink font-semibold text-[16px] leading-[1.4] line-clamp-2 break-keep',
+            (grid || wide) && 'lg:text-[18px] lg:font-bold lg:tracking-tight',
+          )}
         >
           {title}
         </Link>
-        {summary && <p className="m-0 text-ink-sub text-[13px] truncate leading-snug">{summary}</p>}
+        {summary && (
+          <p
+            className={cn(
+              'm-0 text-ink-sub text-[14px] truncate leading-snug',
+              (grid || wide) && 'lg:whitespace-normal lg:line-clamp-2 lg:leading-normal',
+            )}
+          >
+            {summary}
+          </p>
+        )}
         <div className="flex items-center gap-2.5 mt-0.5 min-w-0">
           {subject && (
-            <span className="inline-flex shrink min-w-0 px-1.5 py-0.5 rounded-md bg-fill text-[11px] text-ink-sub font-semibold">
+            <span className="inline-flex shrink min-w-0 px-1.5 py-0.5 rounded-md bg-fill text-[12px] text-ink-sub font-semibold">
               <span className="truncate">{subject}</span>
             </span>
           )}
@@ -159,7 +188,10 @@ function PostCard({ id, title, subject, content, imgUrl, likesCount, viewCount, 
         onClick={handleLikeClick}
         aria-pressed={liked}
         aria-label={liked ? '찜 해제' : '찜하기'}
-        className="relative z-10 shrink-0 -mr-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-fill active:bg-fill-strong transition-colors"
+        className={cn(
+          'relative z-10 shrink-0 -mr-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-fill active:bg-fill-strong transition-colors',
+          grid && 'lg:absolute lg:top-2.5 lg:right-2.5 lg:mr-0 lg:bg-white/90 lg:backdrop-blur-sm lg:shadow-sm lg:hover:bg-white',
+        )}
       >
         <Heart
           key={liked ? 'on' : 'off'}
@@ -178,9 +210,24 @@ const EventCard = (props) => {
   return <PostCard {...props} imgUrl={props.imgUrl || props.imageUrl} />;
 };
 
-export function EventCardSkeleton() {
+export function EventCardSkeleton({ grid = false }) {
   return (
-    <div className="flex items-center gap-3.5 w-full py-4 border-b border-line-subtle px-5" aria-hidden="true">
+    <>
+      {grid && (
+        <div className="hidden lg:flex flex-col gap-3" aria-hidden="true">
+          <div className="w-full aspect-[16/10] rounded-2xl bg-fill animate-pulse" />
+          <div className="h-5 bg-fill rounded-md animate-pulse w-4/5 mx-1" />
+          <div className="h-4 bg-fill rounded-md animate-pulse w-3/5 mx-1" />
+        </div>
+      )}
+      <EventRowSkeleton className={grid ? 'lg:hidden' : undefined} />
+    </>
+  );
+}
+
+function EventRowSkeleton({ className }) {
+  return (
+    <div className={cn('flex items-center gap-3.5 w-full py-4 border-b border-line-subtle px-5', className)} aria-hidden="true">
       <div className="w-16 h-16 shrink-0 rounded-xl bg-fill animate-pulse" />
       <div className="flex flex-col flex-1 min-w-0 gap-2">
         <div className="h-4 bg-fill rounded-md animate-pulse w-4/5" />

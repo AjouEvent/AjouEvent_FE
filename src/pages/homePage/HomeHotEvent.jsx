@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { CloudOff, Newspaper } from 'lucide-react';
-import EventCard, { EventCardSkeleton } from '../../components/EventCard';
+import EventCard, { EventCardSkeleton, EVENT_GRID } from '../../components/EventCard';
 import StateMessage from '../../components/StateMessage';
 import { Button } from '../../components/ui/button';
 import { getPopularEvents } from '../../services/api/event';
@@ -27,9 +27,9 @@ export default function HomeHotEvent() {
 
   if (status === 'loading') {
     return (
-      <div className="w-full" aria-busy="true">
+      <div className={EVENT_GRID} aria-busy="true">
         {[1, 2, 3, 4].map((i) => (
-          <EventCardSkeleton key={i} />
+          <EventCardSkeleton key={i} grid />
         ))}
       </div>
     );
@@ -61,7 +61,7 @@ export default function HomeHotEvent() {
   }
 
   return (
-    <div className="w-full">
+    <div className={EVENT_GRID}>
       {events.map((event) => (
         <EventCard
           key={event.eventId}
@@ -73,6 +73,7 @@ export default function HomeHotEvent() {
           likesCount={event.likesCount}
           viewCount={event.viewCount}
           star={event.star}
+          grid
         />
       ))}
     </div>

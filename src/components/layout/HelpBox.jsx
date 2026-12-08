@@ -35,7 +35,7 @@ const HelpBox = () => {
           {hasUnread && (
             <span
               aria-hidden="true"
-              className="absolute top-1.5 right-1 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-danger text-white text-[10px] font-bold leading-none ring-2 ring-white tabular-nums"
+              className="absolute top-1.5 right-1 min-w-[20px] h-[20px] px-1 flex items-center justify-center rounded-full bg-danger text-white text-[12px] font-bold leading-none ring-2 ring-white tabular-nums"
             >
               {badgeText}
             </span>

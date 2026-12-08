@@ -123,7 +123,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="h-[100dvh] flex flex-col bg-white overflow-hidden">
+    <div className="layout-wide h-[100dvh] flex flex-col bg-white overflow-hidden">
       {showInstallPrompt && (
         <div className="fixed z-[1000] left-0 top-0 w-full h-full flex justify-center items-center bg-black/50">
           <div className="flex flex-col items-center bg-white px-6 py-8 w-[85%] max-w-[400px] rounded-2xl shadow-lg">
@@ -181,13 +181,13 @@ export default function HomePage() {
       )}
 
       <HelpBox />
-      <main className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden bg-white">
-        <div className="w-full md:w-2/5 flex-shrink-0 md:flex-shrink md:overflow-hidden md:border-r border-line-subtle">
+      <main className="flex flex-col flex-1 min-h-0 overflow-y-auto bg-white">
+        <div className="w-full">
           <HomeBanner images={bannerImages} />
         </div>
         <section
           aria-labelledby="home-popular-heading"
-          className="w-full md:w-3/5 flex flex-col md:overflow-hidden pb-20"
+          className="w-full flex flex-col pb-20"
         >
           <h2
             id="home-popular-heading"
@@ -195,9 +195,7 @@ export default function HomePage() {
           >
             이번 주 인기 글
           </h2>
-          <div className="md:flex-1 md:overflow-y-auto md:min-h-0">
-            <HomeHotEvent />
-          </div>
+          <HomeHotEvent />
         </section>
       </main>
       <NavigationBar />

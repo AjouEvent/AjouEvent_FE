@@ -54,7 +54,7 @@ export default function PasswordConfirmationPage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center bg-white w-screen overflow-x-hidden">
+    <div className="flex flex-col items-center justify-center bg-white w-full overflow-x-hidden">
       <div className="flex flex-col min-h-screen bg-white px-5 pt-4">
         <div className="flex items-center gap-3 py-4 mb-2">
           <button

@@ -43,7 +43,7 @@ const KeywordBar = ({ onKeywordSelect, showGuide }) => {
           <span>키워드 설정</span>
         </button>
         {showGuide && (
-          <span className="bg-primary text-white px-2 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap">
+          <span className="bg-primary text-white px-2 py-1 rounded-lg text-[12px] font-bold whitespace-nowrap">
             눌러서 구독하기
           </span>
         )}

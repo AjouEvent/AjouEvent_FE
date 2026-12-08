@@ -59,7 +59,7 @@ export default function LikedEventPage() {
   }, [loading, hasMore, fetchData]);
 
   return (
-    <div className="flex items-center flex-col bg-white min-h-[100dvh]">
+    <div className="layout-wide flex items-center flex-col bg-white min-h-[100dvh]">
       {accessToken ? (
         <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
           <LocationBar location="찜한 글" />
@@ -75,19 +75,22 @@ export default function LikedEventPage() {
             />
           </div>
           <div className="w-full bg-white border-t border-line-subtle">
-            {events.map((event, index) => (
-              <EventCard
-                key={`${event.eventId}-${index}`}
-                id={event.eventId}
-                title={event.title}
-                subject={event.subject}
-                content={event.content}
-                imgUrl={event.imgUrl}
-                likesCount={event.likesCount}
-                viewCount={event.viewCount}
-                star={event.star}
-              />
-            ))}
+            <div className="w-full">
+              {events.map((event, index) => (
+                <EventCard
+                  key={`${event.eventId}-${index}`}
+                  id={event.eventId}
+                  title={event.title}
+                  subject={event.subject}
+                  content={event.content}
+                  imgUrl={event.imgUrl}
+                  likesCount={event.likesCount}
+                  viewCount={event.viewCount}
+                  star={event.star}
+                  wide
+                />
+              ))}
+            </div>
             <div ref={bottomRef} style={{ height: '1px' }} />
             <ListStatus
               loading={loading}

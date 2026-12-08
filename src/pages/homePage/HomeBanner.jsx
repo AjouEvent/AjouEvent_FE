@@ -47,7 +47,7 @@ export default function HomeBanner({ images }) {
   if (count === 0) {
     return (
       <div className="w-full px-5 pt-1 pb-1">
-        <div className="w-full aspect-square md:aspect-[4/3] bg-fill rounded-2xl animate-pulse" />
+        <div className="w-full aspect-square max-h-[56dvh] lg:aspect-auto lg:h-[420px] lg:max-h-none bg-fill rounded-2xl animate-pulse" />
       </div>
     );
   }
@@ -58,7 +58,7 @@ export default function HomeBanner({ images }) {
         role="region"
         aria-roledescription="캐러셀"
         aria-label="주요 행사 배너"
-        className="relative h-full w-full aspect-square md:aspect-[4/3] overflow-hidden rounded-2xl bg-fill"
+        className="relative h-full w-full aspect-square max-h-[56dvh] lg:aspect-auto lg:h-[420px] lg:max-h-none overflow-hidden rounded-2xl bg-fill"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -73,12 +73,20 @@ export default function HomeBanner({ images }) {
               aria-label={`배너 ${idx + 1} / ${count} 자세히 보기`}
               aria-hidden={idx !== index}
               tabIndex={idx === index ? 0 : -1}
-              className="block min-w-full h-full flex-shrink-0"
+              className="group relative block min-w-full h-full flex-shrink-0 overflow-hidden"
             >
+              {/* 넓은 화면에서는 포스터를 자르지 않고 가운데 두고, 같은 사진을 흐리게 깔아 빈 곳을 채운다 */}
               <img
                 src={image.imgUrl}
                 alt=""
-                className="w-full h-full object-cover"
+                aria-hidden="true"
+                className="hidden lg:block absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-70"
+                loading="lazy"
+              />
+              <img
+                src={image.imgUrl}
+                alt=""
+                className="relative w-full h-full object-cover lg:object-contain hover-zoom"
                 fetchpriority={idx === 0 ? 'high' : 'low'}
                 loading={idx === 0 ? 'eager' : 'lazy'}
               />

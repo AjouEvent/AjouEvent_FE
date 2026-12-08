@@ -77,7 +77,7 @@ export default function SearchEventPage() {
   }, [loading, hasMore, fetchData]);
 
   return (
-    <div className="flex items-center flex-col bg-white min-h-[100dvh]">
+    <div className="layout-wide flex items-center flex-col bg-white min-h-[100dvh]">
       <div className="flex w-full overflow-x-hidden items-center flex-col pb-20">
         <LocationBar location="공지사항 검색" />
         <div className="w-full bg-white">
@@ -121,8 +121,11 @@ export default function SearchEventPage() {
                 likesCount={event.likesCount}
                 viewCount={event.viewCount}
                 star={event.star}
+                wide
               />
             ))}
+          </div>
+          <div className="w-full">
             <div ref={bottomRef} style={{ height: '1px' }} />
             <ListStatus
               loading={loading}

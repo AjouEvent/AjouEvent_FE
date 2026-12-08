@@ -46,6 +46,7 @@
     --danger-hover: 217 55 70;
     --danger-soft: 255 240 241;
     --danger-soft-hover: 255 224 227;
+    --danger-ink: 196 36 52;          /* danger-soft 위의 글자 (5.2:1) */
     --success: 0 180 147;
     --success-soft: 230 251 246;
     --warning: 224 122 18;
@@ -78,6 +79,29 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
     /* padding-bottom: calc(env(safe-area-inset-bottom) + 4rem); */
+  }
+
+  /*
+   * 앱 틀: 넓은 화면에서도 내용은 max-w-app 폭의 가운데 단에 둔다.
+   * 단의 경계는 선이나 바탕색으로 나누지 않는다. 바깥도 같은 흰 바탕이다.
+   * 화면 아래 고정 막대는 바탕·윗선을 화면 끝까지 깔고, 안쪽 내용만 max-w-app 으로 가운데 둔다.
+   */
+  #root {
+    max-width: theme('maxWidth.app');
+    min-height: 100dvh;
+    margin-inline: auto;
+    background-color: rgb(var(--card));
+  }
+
+  /* 글 목록 화면(최상위에 layout-wide)은 넓은 화면에서 격자로 보여 주므로 단을 넓힌다 */
+  #root:has(.layout-wide) {
+    max-width: theme('maxWidth.wide');
+  }
+
+  @media (min-width: 769px) {
+    body {
+      background-color: rgb(var(--card));
+    }
   }
 
   body::-webkit-scrollbar {
@@ -120,6 +144,19 @@
 }
 
 @layer utilities {
+  /*
+   * 마우스를 올리면 사진이 살짝 커지는 반응. 사진을 감싼 카드에 group 을, 사진에 hover-zoom 을 준다.
+   * 사진의 부모는 overflow-hidden 이어야 한다. 터치 기기와 움직임 줄이기 설정에서는 동작하지 않는다.
+   */
+  .hover-zoom {
+    transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover .hover-zoom {
+      transform: scale(1.08);
+    }
+  }
+
   /* 누르면 살짝 줄어드는 반응. 버튼·카드처럼 눌리는 요소에 쓴다 */
   .pressable {
     transition: transform 0.12s ease-out, background-color 0.15s ease-out;

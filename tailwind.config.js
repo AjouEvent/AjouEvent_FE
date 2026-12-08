@@ -2,7 +2,19 @@
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
+    /* 글자 크기: 기본값보다 한 단계 크게 쓴다 (xs 12→13, sm 14→15) */
+    fontSize: {
+      xs: ['13px', { lineHeight: '18px' }],
+      sm: ['15px', { lineHeight: '22px' }],
+      base: ['16px', { lineHeight: '24px' }],
+      lg: ['18px', { lineHeight: '28px' }],
+      xl: ['20px', { lineHeight: '28px' }],
+      '2xl': ['24px', { lineHeight: '32px' }],
+      '3xl': ['30px', { lineHeight: '36px' }],
+    },
     extend: {
+      /* 넓은 화면에서도 앱은 이 폭의 가운데 단으로 보인다 */
+      maxWidth: { app: '768px', wide: '1248px' },
       colors: {
         /* 값은 src/index.css 의 :root 토큰에서만 정의한다 */
         canvas: 'rgb(var(--canvas) / <alpha-value>)',
@@ -39,6 +51,7 @@ module.exports = {
           hover: 'rgb(var(--danger-hover) / <alpha-value>)',
           soft: 'rgb(var(--danger-soft) / <alpha-value>)',
           'soft-hover': 'rgb(var(--danger-soft-hover) / <alpha-value>)',
+          ink: 'rgb(var(--danger-ink) / <alpha-value>)',
         },
         success: { DEFAULT: 'rgb(var(--success) / <alpha-value>)', soft: 'rgb(var(--success-soft) / <alpha-value>)' },
         warning: { DEFAULT: 'rgb(var(--warning) / <alpha-value>)', soft: 'rgb(var(--warning-soft) / <alpha-value>)' },

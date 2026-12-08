@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarPlus, CloudOff, ExternalLink, Eye, Heart } from 'lucide-react';
 import { useParams, useLocation } from 'react-router-dom';
 import CalendarModal from '../../components/CalendarModal';
@@ -6,6 +6,8 @@ import TabBar from '../../components/layout/TabBar';
 import { toast } from 'sonner';
 import EventBanner from './EventBanner';
 import ImageModal from './ImageModal';
+import EventSummary, { DeadlineChip } from './EventSummary';
+import { extractFields, findDeadline } from './noticeSummary';
 import StateMessage from '../../components/StateMessage';
 import { Button } from '../../components/ui/button';
 import { cn } from '../../lib/utils';
@@ -35,12 +37,13 @@ const getCookie = (name) => {
 };
 
 const BOTTOM_BAR =
-  'w-full z-[5] fixed md:static bottom-0 flex items-center gap-2 bg-white/95 backdrop-blur-xl border-t border-line-subtle px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]';
+  'fixed bottom-0 left-0 w-full z-[5] bg-white/95 backdrop-blur-xl border-t border-line-subtle pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]';
+const BOTTOM_BAR_INNER = 'max-w-app mx-auto px-4 flex items-center gap-2';
 
 function EventDetailSkeleton() {
   return (
     <div aria-busy="true" aria-label="공지사항을 불러오는 중">
-      <div className="w-full h-[52dvh] bg-fill animate-pulse" />
+      <div className="w-full aspect-[4/5] max-h-[60dvh] bg-fill animate-pulse" />
       <div className="px-5 pt-5 space-y-3">
         <div className="h-5 w-16 bg-fill rounded-md animate-pulse" />
         <div className="space-y-2">
@@ -145,9 +148,14 @@ export default function EventDetailPage() {
   };
 
   const hasImages = Array.isArray(event?.imgUrl) && event.imgUrl.length > 0;
+  const fields = useMemo(() => extractFields(content), [content]);
+  const deadline = useMemo(
+    () => (event ? findDeadline(event.title, content, event.createdAt) : null),
+    [event, content],
+  );
 
   return (
-    <div className="w-full min-h-[100dvh] bg-white flex flex-col md:h-screen md:overflow-hidden">
+    <div className="w-full min-h-[100dvh] bg-white flex flex-col">
       <TabBar Title="공지사항" />
 
       {!event && !isError && <EventDetailSkeleton />}
@@ -168,90 +176,90 @@ export default function EventDetailPage() {
 
       {event && (
         <>
-          <div className="flex flex-col md:flex-row md:flex-1 md:overflow-hidden">
-            {hasImages && (
-              <div className="w-full h-[52dvh] md:h-full md:w-2/5 flex-shrink-0">
-                <EventBanner images={event.imgUrl} onImageClick={handleImageClick} />
-              </div>
-            )}
+          {hasImages && (
+            <div className="w-full aspect-[4/5] max-h-[60dvh] bg-fill">
+              <EventBanner images={event.imgUrl} onImageClick={handleImageClick} />
+            </div>
+          )}
 
-            <article
-              className={cn(
-                'w-full flex flex-col md:overflow-hidden',
-                hasImages && 'md:w-3/5 md:border-l border-line-subtle',
-              )}
-            >
-              <div className="flex-1 md:overflow-y-auto px-5 pt-5 pb-28 md:pb-6 md:max-w-[720px]">
+          <article className="px-5 pt-6 pb-32">
+            {(event.subject || deadline) && (
+              <div className="flex flex-wrap items-center gap-1.5 mb-3">
                 {event.subject && (
-                  <span className="inline-flex px-2 py-0.5 rounded-md bg-fill text-xs text-ink-sub font-semibold mb-3">
+                  <span className="inline-flex px-2 py-0.5 rounded-md bg-fill text-xs text-ink-sub font-semibold">
                     {event.subject}
                   </span>
                 )}
-                <h2 className="m-0 text-ink text-[22px] font-bold leading-[1.4] tracking-tight break-keep">
-                  {event.title}
-                </h2>
-
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[13px] text-ink-sub">
-                  {event.writer && <span className="font-medium text-ink-body">{event.writer}</span>}
-                  <time dateTime={event.createdAt}>{formatDate(event.createdAt)}</time>
-                  <span className="flex items-center gap-1 tabular-nums">
-                    <Eye className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    <span className="sr-only">조회</span>
-                    {event.viewCount}
-                  </span>
-                </div>
-
-                <div className="h-px bg-line-subtle my-5" />
-
-                <div className="text-ink-body text-[15px] leading-[1.75] break-keep [overflow-wrap:anywhere]">
-                  {content.map((line, index) => (
-                    <p key={index} className="m-0 min-h-[1.75em]">
-                      {line}
-                    </p>
-                  ))}
-                </div>
+                <DeadlineChip deadline={deadline} />
               </div>
-            </article>
-          </div>
+            )}
+            <h2 className="m-0 text-ink text-[24px] font-bold leading-[1.4] tracking-tight break-keep">
+              {event.title}
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-[14px] text-ink-sub">
+              {event.writer && <span className="font-medium text-ink-body">{event.writer}</span>}
+              <time dateTime={event.createdAt}>{formatDate(event.createdAt)}</time>
+              <span className="flex items-center gap-1 tabular-nums">
+                <Eye className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                <span className="sr-only">조회</span>
+                {event.viewCount}
+              </span>
+            </div>
+
+            <EventSummary fields={fields} deadline={deadline} />
+
+            <div className="h-px bg-line-subtle my-6" />
+
+            <div className="text-ink-body text-[17px] leading-[1.75] break-keep [overflow-wrap:anywhere]">
+              {content.map((line, index) => (
+                <p key={index} className="m-0 min-h-[1.75em]">
+                  {line}
+                </p>
+              ))}
+            </div>
+          </article>
 
           <div className={BOTTOM_BAR}>
-            <button
-              type="button"
-              onClick={handleLikeClick}
-              aria-pressed={event.star}
-              aria-label={event.star ? '찜 해제' : '찜하기'}
-              className="shrink-0 h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-fill active:bg-fill-strong transition-colors"
-            >
-              <Heart
-                key={event.star ? 'on' : 'off'}
-                className={cn(
-                  'w-[22px] h-[22px]',
-                  event.star ? 'fill-like text-like animate-like-pop' : 'text-ink-mute',
-                )}
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span className="text-[11px] font-semibold text-ink-sub tabular-nums leading-none">
-                {event.likesCount}
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={handleCalendarClick}
-              className="flex-1 h-12 gap-1.5 text-[15px] text-primary font-bold bg-primary-soft hover:bg-primary-soft-hover border-none rounded-xl cursor-pointer flex justify-center items-center pressable"
-            >
-              <CalendarPlus className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
-              캘린더에 추가
-            </button>
-            {event.url && (
-              <a
-                href={event.url}
-                className="flex-1 h-12 gap-1.5 text-[15px] text-white font-bold bg-primary hover:bg-primary-hover active:bg-primary-pressed rounded-xl no-underline flex justify-center items-center pressable"
+            <div className={BOTTOM_BAR_INNER}>
+              <button
+                type="button"
+                onClick={handleLikeClick}
+                aria-pressed={event.star}
+                aria-label={event.star ? '찜 해제' : '찜하기'}
+                className="shrink-0 h-12 min-w-12 px-2 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:bg-fill active:bg-fill-strong transition-colors"
               >
-                사이트 바로가기
-                <ExternalLink className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              </a>
-            )}
+                <Heart
+                  key={event.star ? 'on' : 'off'}
+                  className={cn(
+                    'w-[22px] h-[22px]',
+                    event.star ? 'fill-like text-like animate-like-pop' : 'text-ink-mute',
+                  )}
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <span className="text-[12px] font-semibold text-ink-sub tabular-nums leading-none">
+                  {event.likesCount}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={handleCalendarClick}
+                className="flex-1 h-12 gap-1.5 text-[16px] text-primary font-bold bg-primary-soft hover:bg-primary-soft-hover border-none rounded-xl cursor-pointer flex justify-center items-center pressable"
+              >
+                <CalendarPlus className="w-[18px] h-[18px]" strokeWidth={2} aria-hidden="true" />
+                캘린더에 추가
+              </button>
+              {event.url && (
+                <a
+                  href={event.url}
+                  className="flex-1 h-12 gap-1.5 text-[16px] text-white font-bold bg-primary hover:bg-primary-hover active:bg-primary-pressed rounded-xl no-underline flex justify-center items-center pressable"
+                >
+                  사이트 바로가기
+                  <ExternalLink className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
 
           {isImageModalOpen && (

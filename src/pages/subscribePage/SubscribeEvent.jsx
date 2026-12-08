@@ -4,19 +4,22 @@ import ListStatus from '../../components/ListStatus';
 const SubscribeEvent = ({ events, bottomRef, loading, hasMore, isError }) => {
   return (
     <div className="w-full">
-      {events.map((event, index) => (
-        <EventCard
-          key={`${event.eventId}-${index}`}
-          id={event.eventId}
-          title={event.title}
-          subject={event.subject}
-          content={event.content}
-          imgUrl={event.imgUrl}
-          likesCount={event.likesCount}
-          viewCount={event.viewCount}
-          star={event.star}
-        />
-      ))}
+      <div className="w-full">
+        {events.map((event, index) => (
+          <EventCard
+            key={`${event.eventId}-${index}`}
+            id={event.eventId}
+            title={event.title}
+            subject={event.subject}
+            content={event.content}
+            imgUrl={event.imgUrl}
+            likesCount={event.likesCount}
+            viewCount={event.viewCount}
+            star={event.star}
+            wide
+          />
+        ))}
+      </div>
       <div ref={bottomRef} style={{ height: '1px' }} />
       <ListStatus
         loading={loading}
